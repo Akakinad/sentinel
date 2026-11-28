@@ -3408,6 +3408,7 @@ dependencies = [
     { name = "kaggle" },
     { name = "lightgbm" },
     { name = "pandas" },
+    { name = "python-dotenv" },
     { name = "scikit-learn" },
     { name = "six" },
 ]
@@ -3424,6 +3425,7 @@ requires-dist = [
     { name = "kaggle", specifier = ">=2.2.5" },
     { name = "lightgbm", specifier = ">=4.7.0" },
     { name = "pandas", specifier = ">=3.1.1" },
+    { name = "python-dotenv", specifier = ">=1.2.4" },
     { name = "scikit-learn", specifier = ">=1.9.1" },
     { name = "six", specifier = ">=1.17.0" },
 ]
