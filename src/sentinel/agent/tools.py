@@ -14,7 +14,7 @@ POLICY_RESULTS = 5  # k chosen in step 9d
 
 def open_read_only(db_path: Path) -> sqlite3.Connection:
     """Open the history database so that nothing can be written."""
-    return sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+    return sqlite3.connect(f"file:{db_path}?mode=ro", uri=True, check_same_thread=False)
 
 
 def clean_merchant(name: str) -> str:
