@@ -55,3 +55,13 @@ class ScoreResponse(BaseModel):
     features: dict
     report: RiskReport | None = None
     investigation_error: str | None = None
+class Decision(BaseModel):
+    """One stored decision, as recorded by the replay."""
+
+    trans_num: str
+    cc_num: int
+    trans_date_trans_time: str
+    amt: float
+    score: float
+    zone: str
+    scored_at: str

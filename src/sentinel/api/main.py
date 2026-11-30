@@ -2,16 +2,18 @@
 
 import logging
 from contextlib import asynccontextmanager
+from typing import Literal
 
 import pandas as pd
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Query, Request
 
 from sentinel.agent.investigator import ainvestigate
 from sentinel.agent.tools import open_read_only
-from sentinel.api.schemas import ScoreResponse, Transaction
+from sentinel.api.schemas import Decision, ScoreResponse, Transaction
 from sentinel.data_sources import HISTORY_DB_PATH, MODEL_DIR, POLICY_INDEX_DIR
 from sentinel.model.artifacts import load_model
 from sentinel.scoring import score_transaction
+from sentinel.storage.history import DECISIONS_TABLE
 
 logger = logging.getLogger("sentinel.api")
 
@@ -82,3 +84,25 @@ async def score(transaction: Transaction, request: Request) -> ScoreResponse:
         report=report,
         investigation_error=error,
     )
+
+
+@app.get("/decisions", response_model=list[Decision])
+def decisions(
+    limit: int = Query(50, ge=1, le=500),
+    zone: Literal["approve", "investigate", "block"] | None = None,
+) -> list[Decision]:
+    """The most recent decisions, newest first, optionally filtered by zone."""
+    query = f"SELECT * FROM {DECISIONS_TABLE}"
+    params: list = []
+    if zone is not None:
+        query += " WHERE zone = ?"
+        params.append(zone)
+    query += " ORDER BY trans_date_trans_time DESC LIMIT ?"
+    params.append(limit)
+
+    conn = open_read_only(HISTORY_DB_PATH)
+    try:
+        rows = pd.read_sql_query(query, conn, params=params)
+    finally:
+        conn.close()
+    return [Decision(**row) for row in rows.to_dict("records")]
