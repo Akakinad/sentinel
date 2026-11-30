@@ -1,16 +1,19 @@
-
 """Sentinel's web service: health check, scoring and decisions."""
 
+import logging
 from contextlib import asynccontextmanager
 
 import pandas as pd
 from fastapi import FastAPI, Request
 
+from sentinel.agent.investigator import ainvestigate
 from sentinel.agent.tools import open_read_only
 from sentinel.api.schemas import ScoreResponse, Transaction
 from sentinel.data_sources import HISTORY_DB_PATH, MODEL_DIR, POLICY_INDEX_DIR
 from sentinel.model.artifacts import load_model
 from sentinel.scoring import score_transaction
+
+logger = logging.getLogger("sentinel.api")
 
 
 @asynccontextmanager
@@ -50,19 +53,32 @@ def health(request: Request) -> dict:
 
 
 @app.post("/score", response_model=ScoreResponse)
-def score(transaction: Transaction, request: Request) -> ScoreResponse:
-    """Score one transaction from its customer's history (read-only)."""
+async def score(transaction: Transaction, request: Request) -> ScoreResponse:
+    """Score one transaction; investigate it with the agent if it lands in the middle band."""
     tx = transaction.model_dump()
+    report, error = None, None
+
     conn = open_read_only(HISTORY_DB_PATH)
     try:
         result = score_transaction(
             conn, tx, request.app.state.booster, request.app.state.metadata
         )
+        if result["zone"] == "investigate":
+            try:
+                report = await ainvestigate(
+                    conn, tx, result["score"], result["features"], POLICY_INDEX_DIR
+                )
+            except Exception as exc:  # the score must still reach the caller
+                logger.exception("Investigation failed for %s", tx["trans_num"])
+                error = f"investigation failed: {type(exc).__name__}"
     finally:
         conn.close()
+
     return ScoreResponse(
         trans_num=result["trans_num"],
         score=result["score"],
         zone=result["zone"],
         features=json_safe(result["features"]),
+        report=report,
+        investigation_error=error,
     )

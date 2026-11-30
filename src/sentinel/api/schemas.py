@@ -5,8 +5,8 @@ from datetime import datetime
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+from sentinel.agent.schema import RiskReport
 from sentinel.features.pipeline import CATEGORIES
-
 
 class Transaction(BaseModel):
     """An incoming card transaction, validated before it reaches the model."""
@@ -47,9 +47,11 @@ class Transaction(BaseModel):
 
 
 class ScoreResponse(BaseModel):
-    """The model's verdict on one transaction."""
+    """The model's verdict, plus the agent's report for the investigate band."""
 
     trans_num: str
     score: float
     zone: str
     features: dict
+    report: RiskReport | None = None
+    investigation_error: str | None = None
