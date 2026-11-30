@@ -1,4 +1,3 @@
-
 """Sentinel analyst dashboard (Streamlit). It talks only to the API."""
 
 import os
@@ -33,6 +32,18 @@ st.success(
     f"block from {health['thresholds']['block']:.3f}"
 )
 
+# --- KPI tiles -------------------------------------------------------------
+stats = api_get("/stats")
+counts = stats["counts"]
+
+col1, col2, col3, col4 = st.columns(4)
+col1.metric("Scored", f"{stats['total']:,}")
+col2.metric("Approved", f"{counts['approve']:,}")
+col3.metric("Investigated (AI)", f"{counts['investigate']:,}")
+col4.metric("Blocked", f"{counts['block']:,}")
+st.caption(f"{stats['llm_share']:.1%} of scored traffic reached the AI investigator.")
+
+# --- Decision feed ---------------------------------------------------------
 st.subheader("Decision feed")
 zone = st.selectbox("Zone", ["all", "approve", "investigate", "block"])
 params = {"limit": 50} if zone == "all" else {"limit": 50, "zone": zone}

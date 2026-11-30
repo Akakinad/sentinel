@@ -106,3 +106,21 @@ def decisions(
     finally:
         conn.close()
     return [Decision(**row) for row in rows.to_dict("records")]
+
+@app.get("/stats")
+def stats() -> dict:
+    """Decision counts per zone, counted in the database, and the share sent to the LLM."""
+    conn = open_read_only(HISTORY_DB_PATH)
+    try:
+        rows = conn.execute(
+            f"SELECT zone, COUNT(*) FROM {DECISIONS_TABLE} GROUP BY zone"
+        ).fetchall()
+    finally:
+        conn.close()
+    counts = {"approve": 0, "investigate": 0, "block": 0, **dict(rows)}
+    total = sum(counts.values())
+    return {
+        "total": total,
+        "counts": counts,
+        "llm_share": counts["investigate"] / total if total else 0.0,
+    }
