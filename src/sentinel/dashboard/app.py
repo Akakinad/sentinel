@@ -50,6 +50,17 @@ def api_post(path: str, payload: dict, timeout: float = 60):
     return response.json()
 
 
+def show_report(report: dict) -> None:
+    """Draw one agent report: used for live and stored reports alike."""
+    st.markdown(f"**Agent report: {report['recommended_action']}** · confidence {report['confidence']}")
+    st.write(report["summary"])
+    st.markdown("**Evidence**")
+    for item in report["evidence"]:
+        st.markdown(f"- *{item['source']}*: {item['finding']}")
+    st.markdown("**Cited policies**")
+    for policy in report["cited_policies"]:
+        st.markdown(f"- **{policy['policy_id']}**: {policy['reason']}")
+
 try:
     health = api_get("/health")
 except httpx.HTTPError as error:
@@ -118,13 +129,25 @@ if submitted:
 
     report = result.get("report")
     if report:
-        st.markdown(f"**Agent report: {report['recommended_action']}** · confidence {report['confidence']}")
-        st.write(report["summary"])
-        st.markdown("**Evidence**")
-        for item in report["evidence"]:
-            st.markdown(f"- *{item['source']}*: {item['finding']}")
-        st.markdown("**Cited policies**")
-        for policy in report["cited_policies"]:
-            st.markdown(f"- **{policy['policy_id']}**: {policy['reason']}")
+        show_report(report)
     elif result.get("investigation_error"):
         st.warning(f"The AI investigation failed ({result['investigation_error']}); the score above still stands.")
+
+# --- Investigation reports -------------------------------------------------
+st.subheader("Investigation reports")
+cases = api_get("/decisions", zone="investigate", limit=500)
+if not cases:
+    st.info("No investigate cases yet.")
+else:
+    labels = {
+        case["trans_num"]: f"{case['trans_date_trans_time']} · ${case['amt']:,.2f} · score {case['score']:.3f}"
+        for case in cases
+    }
+    chosen = st.selectbox("Case", list(labels), format_func=labels.get)
+    try:
+        show_report(api_get(f"/reports/{chosen}"))
+    except httpx.HTTPStatusError as error:
+        if error.response.status_code == 404:
+            st.info("Not investigated yet. Run `uv run python scripts/investigate_pending.py`.")
+        else:
+            st.error(f"Could not load the report: {error}")
