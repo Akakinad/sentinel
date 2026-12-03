@@ -119,3 +119,49 @@ def record_decision(conn: sqlite3.Connection, tx: dict, score: float, zone: str)
             pd.Timestamp.now().strftime(TIME_FORMAT),
         ),
     )
+
+
+REPORTS_TABLE = "reports"
+
+
+def ensure_reports_table(conn: sqlite3.Connection) -> None:
+    """Create the reports table if it does not exist yet."""
+    conn.execute(
+        f"""
+        CREATE TABLE IF NOT EXISTS {REPORTS_TABLE} (
+            trans_num TEXT PRIMARY KEY REFERENCES {DECISIONS_TABLE} (trans_num),
+            report_json TEXT NOT NULL,
+            model TEXT NOT NULL,
+            created_at TEXT NOT NULL
+        )
+        """
+    )
+    conn.commit()
+
+
+def save_report(conn: sqlite3.Connection, trans_num: str, report_json: str, model: str) -> None:
+    """Insert one report. The caller commits."""
+    conn.execute(
+        f"INSERT INTO {REPORTS_TABLE} (trans_num, report_json, model, created_at) "
+        f"VALUES (?, ?, ?, ?)",
+        (trans_num, report_json, model, pd.Timestamp.now().strftime(TIME_FORMAT)),
+    )
+
+
+def load_report(conn: sqlite3.Connection, trans_num: str) -> str | None:
+    """Return the stored report JSON for a transaction, or None if there is none."""
+    row = conn.execute(
+        f"SELECT report_json FROM {REPORTS_TABLE} WHERE trans_num = ?", (trans_num,)
+    ).fetchone()
+    return row[0] if row else None
+
+
+def pending_investigations(conn: sqlite3.Connection) -> list[str]:
+    """Investigate decisions that have no stored report yet, oldest first."""
+    rows = conn.execute(
+        f"SELECT d.trans_num FROM {DECISIONS_TABLE} d "
+        f"LEFT JOIN {REPORTS_TABLE} r ON d.trans_num = r.trans_num "
+        f"WHERE d.zone = 'investigate' AND r.trans_num IS NULL "
+        f"ORDER BY d.{TIME_COL}"
+    ).fetchall()
+    return [row[0] for row in rows]
