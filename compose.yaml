@@ -1,0 +1,29 @@
+# Sentinel: the API and the dashboard, started together with `docker compose up`.
+services:
+  api:
+    build: .
+    image: sentinel:dev
+    env_file: .env
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models:ro
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  dashboard:
+    image: sentinel:dev
+    command: ["streamlit", "run", "src/sentinel/dashboard/app.py",
+              "--server.address", "0.0.0.0", "--server.port", "8501"]
+    environment:
+      SENTINEL_API_URL: http://api:8000
+    ports:
+      - "127.0.0.1:8501:8501"
+    depends_on:
+      api:
+        condition: service_healthy
