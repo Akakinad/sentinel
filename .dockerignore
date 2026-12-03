@@ -1,0 +1,15 @@
+# Secrets: never inside an image
+.env
+
+# Large or generated: mounted at run time instead
+data/
+models/
+mlruns/
+
+# Local environment and clutter
+.venv/
+.git/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+notebooks/
