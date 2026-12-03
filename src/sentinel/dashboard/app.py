@@ -2,7 +2,7 @@
 
 import os
 import uuid
-from datetime import date, datetime, time
+from datetime import date, datetime
 
 import httpx
 import pandas as pd
@@ -60,6 +60,7 @@ def show_report(report: dict) -> None:
     st.markdown("**Cited policies**")
     for policy in report["cited_policies"]:
         st.markdown(f"- **{policy['policy_id']}**: {policy['reason']}")
+
 
 try:
     health = api_get("/health")
