@@ -6,14 +6,16 @@ from typing import Literal
 
 import pandas as pd
 from fastapi import FastAPI, Query, Request
+from fastapi import FastAPI, HTTPException, Query, Request
 
 from sentinel.agent.investigator import ainvestigate
+from sentinel.agent.schema import RiskReport
 from sentinel.agent.tools import open_read_only
 from sentinel.api.schemas import Decision, ScoreResponse, Transaction
 from sentinel.data_sources import HISTORY_DB_PATH, MODEL_DIR, POLICY_INDEX_DIR
 from sentinel.model.artifacts import load_model
 from sentinel.scoring import score_transaction
-from sentinel.storage.history import DECISIONS_TABLE
+from sentinel.storage.history import DECISIONS_TABLE, REPORTS_TABLE, load_report
 
 logger = logging.getLogger("sentinel.api")
 
@@ -124,3 +126,19 @@ def stats() -> dict:
         "counts": counts,
         "llm_share": counts["investigate"] / total if total else 0.0,
     }
+
+
+@app.get("/reports/{trans_num}", response_model=RiskReport)
+def get_report(trans_num: str) -> RiskReport:
+    """The stored investigation report for one transaction."""
+    conn = open_read_only(HISTORY_DB_PATH)
+    try:
+        has_table = conn.execute(
+            "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?", (REPORTS_TABLE,)
+        ).fetchone()
+        raw = load_report(conn, trans_num) if has_table else None
+    finally:
+        conn.close()
+    if raw is None:
+        raise HTTPException(status_code=404, detail=f"No report for transaction {trans_num}")
+    return RiskReport.model_validate_json(raw)
