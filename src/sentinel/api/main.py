@@ -5,7 +5,6 @@ from contextlib import asynccontextmanager
 from typing import Literal
 
 import pandas as pd
-from fastapi import FastAPI, Query, Request
 from fastapi import FastAPI, HTTPException, Query, Request
 
 from sentinel.agent.investigator import ainvestigate
