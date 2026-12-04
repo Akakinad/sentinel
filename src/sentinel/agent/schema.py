@@ -34,10 +34,10 @@ class Investigation(BaseModel):
     cited_policies: list[CitedPolicy] = Field(
         min_length=1,
         description=(
-            "Only policies whose conditions are met by this transaction and that "
-            "support the recommended action. Do not list policies that were checked "
-            "and ruled out; mention those in the summary instead. If no condition "
-            "policy is met, cite POL-002 (the investigation band)."
+            "Every condition policy that the policy checks mark as met, plus any "
+            "procedural policy the recommendation relies on (e.g. POL-002). Do not "
+            "list policies marked not met; mention relevant ones in the summary. The "
+            "policy checks are computed by the system and are authoritative."
         ),
     )
     confidence: Literal["low", "medium", "high"] = Field(
