@@ -1,0 +1,224 @@
+{
+  "summary": {
+    "hit@1": 0.833,
+    "hit@3": 0.833,
+    "hit@5": 0.917,
+    "multi_recall@5": 1.0
+  },
+  "cases": [
+    {
+      "query": "the model is extremely sure this payment is fraudulent, decline it right away",
+      "expected": [
+        "POL-001"
+      ],
+      "top5": [
+        "POL-006",
+        "POL-003",
+        "POL-004",
+        "POL-001",
+        "POL-009"
+      ]
+    },
+    {
+      "query": "the model can't decide, so a person should look at it",
+      "expected": [
+        "POL-002"
+      ],
+      "top5": [
+        "POL-010",
+        "POL-008",
+        "POL-012",
+        "POL-004",
+        "POL-003"
+      ]
+    },
+    {
+      "query": "this shopper is spending far more than they normally do",
+      "expected": [
+        "POL-003"
+      ],
+      "top5": [
+        "POL-003",
+        "POL-007",
+        "POL-004",
+        "POL-006",
+        "POL-008"
+      ]
+    },
+    {
+      "query": "a pricey internet order with nothing comparable in the past month",
+      "expected": [
+        "POL-004"
+      ],
+      "top5": [
+        "POL-004",
+        "POL-003",
+        "POL-007",
+        "POL-006",
+        "POL-009"
+      ]
+    },
+    {
+      "query": "the same card swiped many times within a few minutes",
+      "expected": [
+        "POL-005"
+      ],
+      "top5": [
+        "POL-005",
+        "POL-006",
+        "POL-009",
+        "POL-011",
+        "POL-001"
+      ]
+    },
+    {
+      "query": "a tiny charge of a couple of dollars, then an expensive purchase",
+      "expected": [
+        "POL-006"
+      ],
+      "top5": [
+        "POL-006",
+        "POL-004",
+        "POL-003",
+        "POL-007",
+        "POL-011"
+      ]
+    },
+    {
+      "query": "an internet order placed in the middle of the night",
+      "expected": [
+        "POL-007"
+      ],
+      "top5": [
+        "POL-007",
+        "POL-011",
+        "POL-005",
+        "POL-001",
+        "POL-003"
+      ]
+    },
+    {
+      "query": "the merchant type has a lot of fraud",
+      "expected": [
+        "POL-008"
+      ],
+      "top5": [
+        "POL-008",
+        "POL-004",
+        "POL-003",
+        "POL-006",
+        "POL-010"
+      ]
+    },
+    {
+      "query": "a brand-new card we know nothing about",
+      "expected": [
+        "POL-009"
+      ],
+      "top5": [
+        "POL-009",
+        "POL-006",
+        "POL-011",
+        "POL-005",
+        "POL-001"
+      ]
+    },
+    {
+      "query": "can the customer's age or job be used as a signal",
+      "expected": [
+        "POL-010"
+      ],
+      "top5": [
+        "POL-010",
+        "POL-009",
+        "POL-011",
+        "POL-002",
+        "POL-001"
+      ]
+    },
+    {
+      "query": "how quickly must we phone the customer after freezing a payment",
+      "expected": [
+        "POL-011"
+      ],
+      "top5": [
+        "POL-011",
+        "POL-003",
+        "POL-006",
+        "POL-005",
+        "POL-004"
+      ]
+    },
+    {
+      "query": "what must a recommendation document so it can be reviewed later",
+      "expected": [
+        "POL-012"
+      ],
+      "top5": [
+        "POL-012",
+        "POL-003",
+        "POL-004",
+        "POL-010",
+        "POL-002"
+      ]
+    },
+    {
+      "query": "a 1,500 dollar internet order at 2am, twenty times the usual amount",
+      "expected": [
+        "POL-003",
+        "POL-004",
+        "POL-007"
+      ],
+      "top5": [
+        "POL-007",
+        "POL-004",
+        "POL-003",
+        "POL-006",
+        "POL-005"
+      ]
+    },
+    {
+      "query": "a 2 dollar charge, then a 700 dollar web order late at night",
+      "expected": [
+        "POL-006",
+        "POL-007"
+      ],
+      "top5": [
+        "POL-007",
+        "POL-004",
+        "POL-006",
+        "POL-003",
+        "POL-011"
+      ]
+    },
+    {
+      "query": "four purchases within ten minutes on a card with no earlier activity",
+      "expected": [
+        "POL-005",
+        "POL-009"
+      ],
+      "top5": [
+        "POL-005",
+        "POL-009",
+        "POL-006",
+        "POL-003",
+        "POL-011"
+      ]
+    },
+    {
+      "query": "an expensive misc_net order at 1am, far above the customer's normal spending",
+      "expected": [
+        "POL-003",
+        "POL-007",
+        "POL-008"
+      ],
+      "top5": [
+        "POL-007",
+        "POL-003",
+        "POL-006",
+        "POL-004",
+        "POL-008"
+      ]
+    }
+  ]
+}
