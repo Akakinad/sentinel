@@ -20,7 +20,10 @@ def build_online_features(conn: sqlite3.Connection, tx: dict) -> pd.DataFrame:
     Returns a one-row table with every feature column.
     """
     history = fetch_customer_history(conn, tx["cc_num"], tx[TIME_COL], days=HISTORY_DAYS)
-    frame = pd.concat([history, pd.DataFrame([tx])], ignore_index=True)
+    new_row = pd.DataFrame([tx])
+    # An empty history has untyped (object) columns: concatenating it would make
+    # numeric columns object and break the features. A new customer is just the row.
+    frame = new_row if history.empty else pd.concat([history, new_row], ignore_index=True)
     features = build_features(frame)
     return features[features["trans_num"] == tx["trans_num"]]
 
