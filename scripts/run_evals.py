@@ -1,12 +1,13 @@
-"""Evaluate the investigator agent against the gold set.
+"""Evaluate the investigator agent against a labelled case file.
 
 Runs the agent several times on every labelled case and compares its cited
 condition policies (POL-003 to POL-009) and its action with the human labels.
 Results are saved to evals/results/ so runs can be compared over time.
 
 Usage:
-    uv run python scripts/run_evals.py                      # 3 runs per case
-    uv run python scripts/run_evals.py --runs 1 --limit 2   # quick check
+    uv run python scripts/run_evals.py                                   # gold set, 3 runs per case
+    uv run python scripts/run_evals.py --cases evals/holdout_cases.csv   # held-out set
+    uv run python scripts/run_evals.py --runs 1 --limit 2                # quick check
 """
 
 import argparse
@@ -16,6 +17,7 @@ import subprocess
 import time
 from collections import Counter
 from datetime import datetime
+from pathlib import Path
 
 from sentinel.agent.investigator import MODEL_NAME, investigate
 from sentinel.agent.tools import open_read_only
@@ -34,8 +36,8 @@ def ratio(part: int, whole: int) -> float:
     return round(part / whole, 3) if whole else 0.0
 
 
-def load_gold() -> list[dict]:
-    with GOLD_PATH.open(newline="") as f:
+def load_cases(path: Path) -> list[dict]:
+    with path.open(newline="") as f:
         return [
             {
                 "trans_num": row["trans_num"],
@@ -111,25 +113,27 @@ def summarise(cases: list[dict]) -> dict:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Evaluate the agent against the gold set.")
+    parser = argparse.ArgumentParser(description="Evaluate the agent against labelled cases.")
+    parser.add_argument("--cases", type=Path, default=GOLD_PATH, help="the labelled case file")
     parser.add_argument("--runs", type=int, default=3, help="agent runs per case")
     parser.add_argument("--limit", type=int, default=None, help="only the first N cases")
     args = parser.parse_args()
 
-    gold = load_gold()[: args.limit]
+    cases_path = args.cases.resolve()
+    cases = load_cases(cases_path)[: args.limit]
     booster, metadata = load_model(MODEL_DIR)
     conn = open_read_only(HISTORY_DB_PATH)
-    print(f"Evaluating {MODEL_NAME}: {len(gold)} cases x {args.runs} runs")
+    print(f"Evaluating {MODEL_NAME} on {cases_path.name}: {len(cases)} cases x {args.runs} runs")
 
     try:
-        for n, case in enumerate(gold, start=1):
+        for n, case in enumerate(cases, start=1):
             case["runs"] = run_case(conn, booster, metadata, case, args.runs)
             given = ", ".join(r.get("action", "ERROR") for r in case["runs"])
-            print(f"  {n:2}/{len(gold)}  {case['trans_num'][:8]}  expected {case['expected_action']:7}  got {given}")
+            print(f"  {n:2}/{len(cases)}  {case['trans_num'][:8]}  expected {case['expected_action']:7}  got {given}")
     finally:
         conn.close()
 
-    summary = summarise(gold)
+    summary = summarise(cases)
     commit = subprocess.run(
         ["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True
     ).stdout.strip()
@@ -137,12 +141,13 @@ def main() -> None:
         "created": datetime.now().isoformat(timespec="seconds"),
         "model": MODEL_NAME,
         "git_commit": commit,
+        "cases_file": str(cases_path.relative_to(PROJECT_ROOT)),
         "runs_per_case": args.runs,
         "summary": summary,
-        "cases": gold,
+        "cases": cases,
     }
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
-    out = RESULTS_DIR / f"{datetime.now():%Y%m%d-%H%M}_{MODEL_NAME}.json"
+    out = RESULTS_DIR / f"{datetime.now():%Y%m%d-%H%M}_{MODEL_NAME}_{cases_path.stem}.json"
     out.write_text(json.dumps(result, indent=2))
 
     print(json.dumps(summary, indent=2))
