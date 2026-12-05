@@ -1,29 +1,36 @@
-"""Check that the coded policy definitions reproduce the human gold labels.
+"""Check that the coded policy definitions reproduce the human labels.
 
-No LLM involved: for every gold case, the policies the code finds met must be
+No LLM involved: for every case, the policies the code finds met must be
 exactly the policies the human labelled.
 
 Usage:
-    uv run python scripts/verify_policy_checks.py
+    uv run python scripts/verify_policy_checks.py                                  # gold set
+    uv run python scripts/verify_policy_checks.py --file evals/holdout_cases.csv   # held-out set
 """
 
+import argparse
 import csv
 import sqlite3
+from pathlib import Path
 
 from sentinel.agent.policy_checks import check_policies
 from sentinel.data_sources import HISTORY_DB_PATH, PROJECT_ROOT
 from sentinel.storage.history import TABLE, TIME_COL
 
-GOLD_PATH = PROJECT_ROOT / "evals" / "gold_cases.csv"
+DEFAULT_FILE = PROJECT_ROOT / "evals" / "gold_cases.csv"
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Verify the coded policy checks.")
+    parser.add_argument("--file", type=Path, default=DEFAULT_FILE, help="the labelled case file")
+    args = parser.parse_args()
+
     conn = sqlite3.connect(f"file:{HISTORY_DB_PATH}?mode=ro", uri=True)
-    with GOLD_PATH.open(newline="") as f:
-        gold = list(csv.DictReader(f))
+    with args.file.open(newline="") as f:
+        cases = list(csv.DictReader(f))
 
     agree = 0
-    for row in gold:
+    for row in cases:
         cur = conn.execute(
             f"SELECT trans_num, cc_num, {TIME_COL}, amt, category FROM {TABLE} WHERE trans_num = ?",
             (row["trans_num"],),
@@ -37,7 +44,7 @@ def main() -> None:
         else:
             print(f"  XX  {row['trans_num'][:8]}  code {sorted(found)}  vs  label {sorted(expected)}")
     conn.close()
-    print(f"\n{agree}/{len(gold)} cases agree")
+    print(f"\n{agree}/{len(cases)} cases agree")
 
 
 if __name__ == "__main__":
