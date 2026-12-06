@@ -1,0 +1,49 @@
+"""Record training runs with MLflow: parameters, metrics, model files and the Git commit.
+
+Runs are stored locally in mlruns/ (git-ignored). Browse them with:
+    uv run mlflow ui --backend-store-uri sqlite:///mlruns/mlflow.db --port 5001
+"""
+
+import subprocess
+from pathlib import Path
+
+import mlflow
+
+from sentinel.data_sources import PROJECT_ROOT
+
+MLFLOW_DIR = PROJECT_ROOT / "mlruns"
+TRACKING_URI = f"sqlite:///{MLFLOW_DIR / 'mlflow.db'}"
+EXPERIMENT = "sentinel-fraud-model"
+METRICS = ["validation_pr_auc", "test_pr_auc", "best_iteration", "low_threshold", "high_threshold"]
+
+
+def _git(*args: str) -> str:
+    result = subprocess.run(["git", *args], capture_output=True, text=True, cwd=PROJECT_ROOT)
+    return result.stdout.strip()
+
+
+def git_commit() -> str:
+    """The short hash of the code that trained the model."""
+    return _git("rev-parse", "--short", "HEAD") or "unknown"
+
+
+def git_dirty() -> bool:
+    """True if tracked files had uncommitted changes: the commit alone does not describe the code."""
+    return bool(_git("status", "--porcelain", "--untracked-files=no"))
+
+
+def log_training_run(params: dict, metadata: dict, model_dir: Path) -> str:
+    """Record one training run and return its MLflow run ID."""
+    MLFLOW_DIR.mkdir(exist_ok=True)
+    mlflow.set_tracking_uri(TRACKING_URI)
+    if mlflow.get_experiment_by_name(EXPERIMENT) is None:
+        mlflow.create_experiment(EXPERIMENT, artifact_location=(MLFLOW_DIR / "artifacts").as_uri())
+    mlflow.set_experiment(EXPERIMENT)
+
+    with mlflow.start_run() as run:
+        mlflow.set_tags({"git_commit": git_commit(), "git_dirty": str(git_dirty()).lower()})
+        mlflow.log_params(params)
+        mlflow.log_param("trained_on", metadata["trained_on"])
+        mlflow.log_metrics({name: metadata[name] for name in METRICS})
+        mlflow.log_artifacts(str(model_dir), artifact_path="model")
+        return run.info.run_id
