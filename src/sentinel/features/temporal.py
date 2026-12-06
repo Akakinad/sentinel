@@ -17,5 +17,5 @@ def add_time_features(df: pd.DataFrame, time_col: str = "trans_date_trans_time")
     out["is_night"] = ((out["hour"] >= NIGHT_START_HOUR) | (out["hour"] < NIGHT_END_HOUR)).astype(
         int
     )
-    out["day_of_week"] = timestamps.dt.dayofweek
+    out["day_of_week"] = timestamps.dt.day_of_week
     return out
