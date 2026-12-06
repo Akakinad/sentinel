@@ -22,10 +22,12 @@ def test_new_customer_without_history_does_not_crash(history_db, make_tx):
 
 
 def test_features_only_use_earlier_transactions(history_db, make_tx):
-    conn = history_db([
-        make_tx("2020-07-03 11:30:00", 20.0, n=1),  # 30 minutes before: counts
-        make_tx("2020-07-03 12:30:00", 20.0, n=2),  # 30 minutes after: must not count
-    ])
+    conn = history_db(
+        [
+            make_tx("2020-07-03 11:30:00", 20.0, n=1),  # 30 minutes before: counts
+            make_tx("2020-07-03 12:30:00", 20.0, n=2),  # 30 minutes after: must not count
+        ]
+    )
 
     row = build_online_features(conn, make_tx("2020-07-03 12:00:00", 50.0, n=3))
 
@@ -33,11 +35,13 @@ def test_features_only_use_earlier_transactions(history_db, make_tx):
 
 
 def test_amount_ratio_uses_the_30_day_average(history_db, make_tx):
-    conn = history_db([
-        make_tx("2020-06-20 10:00:00", 20.0, n=1),
-        make_tx("2020-06-25 10:00:00", 20.0, n=2),
-        make_tx("2020-07-01 10:00:00", 20.0, n=3),
-    ])
+    conn = history_db(
+        [
+            make_tx("2020-06-20 10:00:00", 20.0, n=1),
+            make_tx("2020-06-25 10:00:00", 20.0, n=2),
+            make_tx("2020-07-01 10:00:00", 20.0, n=3),
+        ]
+    )
 
     row = build_online_features(conn, make_tx("2020-07-03 12:00:00", 100.0, n=4))
 
