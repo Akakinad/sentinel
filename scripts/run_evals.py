@@ -52,7 +52,7 @@ def load_transaction(conn, trans_num: str) -> dict:
     cur = conn.execute(
         f"SELECT {', '.join(CASE_COLUMNS)} FROM {TABLE} WHERE trans_num = ?", (trans_num,)
     )
-    return dict(zip(CASE_COLUMNS, cur.fetchone()))
+    return dict(zip(CASE_COLUMNS, cur.fetchone(), strict=True))
 
 
 def run_case(conn, booster, metadata, case: dict, runs: int) -> list[dict]:

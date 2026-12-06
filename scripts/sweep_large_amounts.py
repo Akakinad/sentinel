@@ -39,7 +39,7 @@ def main() -> None:
 
     model_zones, final_zones = Counter(), Counter()
     for row in rows:
-        tx = dict(zip(CASE_COLUMNS, row)) | {"amt": args.amount}
+        tx = dict(zip(CASE_COLUMNS, row, strict=True)) | {"amt": args.amount}
         result = score_transaction(conn, tx, booster, metadata)
         model_zone = assign_zone(
             result["score"], metadata["low_threshold"], metadata["high_threshold"]

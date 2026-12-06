@@ -35,5 +35,6 @@ def retrieve_policies(case: str, index_dir: Path, k: int = 3) -> list[dict]:
             result["documents"][0],
             result["metadatas"][0],
             result["distances"][0],
+            strict=True,
         )
     ]

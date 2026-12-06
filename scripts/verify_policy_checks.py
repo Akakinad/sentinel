@@ -35,7 +35,7 @@ def main() -> None:
             f"SELECT trans_num, cc_num, {TIME_COL}, amt, category FROM {TABLE} WHERE trans_num = ?",
             (row["trans_num"],),
         )
-        tx = dict(zip([d[0] for d in cur.description], cur.fetchone()))
+        tx = dict(zip([d[0] for d in cur.description], cur.fetchone(), strict=True))
         found = {c.policy_id for c in check_policies(conn, tx) if c.met}
         expected = set(filter(None, row["expected_policies"].split(";")))
         if found == expected:

@@ -41,7 +41,7 @@ def load_case(conn: sqlite3.Connection, trans_num: str) -> tuple[dict, float]:
     row = cur.fetchone()
     if row is None:
         raise LookupError(f"transaction {trans_num} not found")
-    tx = dict(zip(CASE_COLUMNS, row))
+    tx = dict(zip(CASE_COLUMNS, row, strict=True))
     (stored_score,) = conn.execute(
         f"SELECT score FROM {DECISIONS_TABLE} WHERE trans_num = ?", (trans_num,)
     ).fetchone()
