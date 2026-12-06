@@ -1,4 +1,3 @@
-
 """Request and response shapes for the API."""
 
 from datetime import datetime
@@ -8,22 +7,27 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 from sentinel.agent.schema import RiskReport
 from sentinel.features.pipeline import CATEGORIES
 
+
 class Transaction(BaseModel):
     """An incoming card transaction, validated before it reaches the model."""
 
-    model_config = ConfigDict(json_schema_extra={"example": {
-        "trans_num": "demo-0001",
-        "cc_num": 2703186189652095,
-        "trans_date_trans_time": "2020-07-02T23:14:00",
-        "amt": 390.0,
-        "category": "shopping_net",
-        "merchant": "fraud_Kilback LLC",
-        "city_pop": 3495,
-        "lat": 36.0788,
-        "long": -81.1781,
-        "merch_lat": 36.5,
-        "merch_long": -81.6,
-    }})
+    model_config = ConfigDict(
+        json_schema_extra={
+            "example": {
+                "trans_num": "demo-0001",
+                "cc_num": 2703186189652095,
+                "trans_date_trans_time": "2020-07-02T23:14:00",
+                "amt": 390.0,
+                "category": "shopping_net",
+                "merchant": "fraud_Kilback LLC",
+                "city_pop": 3495,
+                "lat": 36.0788,
+                "long": -81.1781,
+                "merch_lat": 36.5,
+                "merch_long": -81.6,
+            }
+        }
+    )
 
     trans_num: str = Field(min_length=1, max_length=64)
     cc_num: int = Field(gt=0)
@@ -55,6 +59,8 @@ class ScoreResponse(BaseModel):
     features: dict
     report: RiskReport | None = None
     investigation_error: str | None = None
+
+
 class Decision(BaseModel):
     """One stored decision, as recorded by the replay."""
 

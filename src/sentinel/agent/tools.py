@@ -1,4 +1,3 @@
-
 """The agent's tools: plain functions that return compact, safe summaries."""
 
 import sqlite3

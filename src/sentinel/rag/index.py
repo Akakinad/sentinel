@@ -1,4 +1,3 @@
-
 """Vector index of the policies (ChromaDB, stored locally as files)."""
 
 import shutil
@@ -32,7 +31,9 @@ def retrieve_policies(case: str, index_dir: Path, k: int = 3) -> list[dict]:
     return [
         {"policy_id": pid, "title": meta["title"], "text": doc, "distance": dist}
         for pid, doc, meta, dist in zip(
-            result["ids"][0], result["documents"][0],
-            result["metadatas"][0], result["distances"][0],
+            result["ids"][0],
+            result["documents"][0],
+            result["metadatas"][0],
+            result["distances"][0],
         )
     ]

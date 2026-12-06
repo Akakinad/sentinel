@@ -1,4 +1,3 @@
-
 """Train the fraud model end to end and save it to models/.
 
 Usage:
@@ -39,7 +38,9 @@ def main() -> None:
         "categories": CATEGORIES,
         "best_iteration": int(booster.best_iteration),
         "trained_on": " to ".join(SPLITS["train"]),
-        "validation_pr_auc": round(float(average_precision_score(validate[TARGET_COL], val_scores)), 4),
+        "validation_pr_auc": round(
+            float(average_precision_score(validate[TARGET_COL], val_scores)), 4
+        ),
         "test_pr_auc": round(float(average_precision_score(test[TARGET_COL], test_scores)), 4),
     }
 
@@ -47,8 +48,13 @@ def main() -> None:
     save_model(booster, metadata, MODEL_DIR)
 
     print(f"Done. Saved to {MODEL_DIR}")
-    for key in ("best_iteration", "low_threshold", "high_threshold",
-                "validation_pr_auc", "test_pr_auc"):
+    for key in (
+        "best_iteration",
+        "low_threshold",
+        "high_threshold",
+        "validation_pr_auc",
+        "test_pr_auc",
+    ):
         print(f"  {key}: {metadata[key]}")
 
 

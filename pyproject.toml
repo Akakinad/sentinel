@@ -31,4 +31,13 @@ build-backend = "uv_build"
 dev = [
     "ipykernel>=7.4.0",
     "matplotlib>=3.11.2",
+    "ruff>=0.17.6",
 ]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

@@ -1,4 +1,3 @@
-
 """Score one incoming transaction the way production does."""
 
 import sqlite3

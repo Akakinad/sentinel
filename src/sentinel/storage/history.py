@@ -1,4 +1,3 @@
-
 """Transaction history database (SQLite): seeded once, then grown by the replay."""
 
 import sqlite3
@@ -12,8 +11,18 @@ TIME_FORMAT = "%Y-%m-%d %H:%M:%S"  # text that sorts in time order
 
 # Only what scoring and the agent need; personal fields stay out.
 COLUMNS = [
-    "trans_num", "cc_num", TIME_COL, "amt", "category", "merchant",
-    "city_pop", "lat", "long", "merch_lat", "merch_long", "is_fraud",
+    "trans_num",
+    "cc_num",
+    TIME_COL,
+    "amt",
+    "category",
+    "merchant",
+    "city_pop",
+    "lat",
+    "long",
+    "merch_lat",
+    "merch_long",
+    "is_fraud",
 ]
 
 
@@ -33,13 +42,12 @@ def create_history_db(df: pd.DataFrame, db_path: Path, before: str) -> int:
     try:
         history.to_sql(TABLE, conn, index=False)
         conn.execute(f"CREATE UNIQUE INDEX idx_trans_num ON {TABLE} (trans_num)")
-        conn.execute(
-            f"CREATE INDEX idx_customer_time ON {TABLE} (cc_num, {TIME_COL})"
-        )
+        conn.execute(f"CREATE INDEX idx_customer_time ON {TABLE} (cc_num, {TIME_COL})")
         conn.commit()
     finally:
         conn.close()
     return len(history)
+
 
 def _plain(value):
     """Convert numpy numbers to plain Python values that SQLite accepts."""
@@ -73,6 +81,7 @@ def add_transaction(conn: sqlite3.Connection, tx: dict) -> None:
         f"INSERT INTO {TABLE} ({', '.join(COLUMNS)}) VALUES ({placeholders})",
         values,
     )
+
 
 DECISIONS_TABLE = "decisions"
 

@@ -1,4 +1,3 @@
-
 """Project paths and raw-data loading, defined once for every script."""
 
 from pathlib import Path
@@ -20,8 +19,6 @@ def load_raw() -> pd.DataFrame:
     """Load and combine the two Sparkov CSVs; stop if they are missing."""
     for name in RAW_FILES:
         if not (RAW_DIR / name).exists():
-            raise SystemExit(
-                f"ERROR: {name} not found. Run scripts/download_data.py first."
-            )
+            raise SystemExit(f"ERROR: {name} not found. Run scripts/download_data.py first.")
     tables = [pd.read_csv(RAW_DIR / name, index_col=0) for name in RAW_FILES]
     return pd.concat(tables, ignore_index=True)

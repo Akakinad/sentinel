@@ -1,4 +1,3 @@
-
 """Build the transaction history database (data/history.db).
 
 Seeds it with every transaction before the replay period starts.

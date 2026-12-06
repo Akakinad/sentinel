@@ -63,9 +63,7 @@ async def score(transaction: Transaction, request: Request) -> ScoreResponse:
 
     conn = open_read_only(HISTORY_DB_PATH)
     try:
-        result = score_transaction(
-            conn, tx, request.app.state.booster, request.app.state.metadata
-        )
+        result = score_transaction(conn, tx, request.app.state.booster, request.app.state.metadata)
         if result["zone"] == "investigate":
             try:
                 report = await ainvestigate(
@@ -107,6 +105,7 @@ def decisions(
     finally:
         conn.close()
     return [Decision(**row) for row in rows.to_dict("records")]
+
 
 @app.get("/stats")
 def stats() -> dict:

@@ -1,4 +1,3 @@
-
 """Train the LightGBM fraud model with early stopping on the validation set."""
 
 import lightgbm as lgb

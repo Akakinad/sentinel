@@ -1,4 +1,3 @@
-
 """Feature pipeline: builds every model feature in one place.
 
 Training and the API both call build_features(), so features are always
@@ -15,9 +14,20 @@ TIME_COL = "trans_date_trans_time"
 
 # The fixed list of purchase categories seen in the data.
 CATEGORIES = [
-    "entertainment", "food_dining", "gas_transport", "grocery_net",
-    "grocery_pos", "health_fitness", "home", "kids_pets", "misc_net",
-    "misc_pos", "personal_care", "shopping_net", "shopping_pos", "travel",
+    "entertainment",
+    "food_dining",
+    "gas_transport",
+    "grocery_net",
+    "grocery_pos",
+    "health_fitness",
+    "home",
+    "kids_pets",
+    "misc_net",
+    "misc_pos",
+    "personal_care",
+    "shopping_net",
+    "shopping_pos",
+    "travel",
 ]
 CATEGORY_TYPE = pd.CategoricalDtype(categories=CATEGORIES)
 

@@ -1,4 +1,3 @@
-
 """The investigator agent: instructions + tools + schema, wired together."""
 
 import os
@@ -65,18 +64,22 @@ def cited_policies_exist(ctx: RunContext[CaseContext], output: Investigation) ->
 def describe_case(tx: dict, score: float, features: dict) -> str:
     """The case as the agent first sees it: facts only, with numbers."""
     ratio = features["amt_ratio_30d"]
-    ratio_text = "unknown (no purchases in the previous 30 days)" if pd.isna(ratio) else f"{ratio:.1f}x"
-    return "\n".join([
-        "Transaction under investigation:",
-        f"- time: {tx['trans_date_trans_time']}",
-        f"- amount: {float(tx['amt']):.2f} USD",
-        f"- category: {tx['category']}",
-        f"- merchant: {clean_merchant(tx['merchant'])}",
-        f"- model fraud score: {score:.3f}",
-        f"- amount compared with 30-day average: {ratio_text}",
-        f"- purchases on this card in the previous hour: {int(features['tx_count_1h'])}",
-        f"- purchases on this card in the previous 24 hours: {int(features['tx_count_24h'])}",
-    ])
+    ratio_text = (
+        "unknown (no purchases in the previous 30 days)" if pd.isna(ratio) else f"{ratio:.1f}x"
+    )
+    return "\n".join(
+        [
+            "Transaction under investigation:",
+            f"- time: {tx['trans_date_trans_time']}",
+            f"- amount: {float(tx['amt']):.2f} USD",
+            f"- category: {tx['category']}",
+            f"- merchant: {clean_merchant(tx['merchant'])}",
+            f"- model fraud score: {score:.3f}",
+            f"- amount compared with 30-day average: {ratio_text}",
+            f"- purchases on this card in the previous hour: {int(features['tx_count_1h'])}",
+            f"- purchases on this card in the previous 24 hours: {int(features['tx_count_24h'])}",
+        ]
+    )
 
 
 def _case_context(conn: sqlite3.Connection, tx: dict, index_dir: Path) -> CaseContext:

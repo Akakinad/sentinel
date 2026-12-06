@@ -50,7 +50,9 @@ def load_case(conn: sqlite3.Connection, trans_num: str) -> tuple[dict, float]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--limit", type=int, default=None, help="investigate at most this many cases")
+    parser.add_argument(
+        "--limit", type=int, default=None, help="investigate at most this many cases"
+    )
     args = parser.parse_args()
     logging.basicConfig()
 

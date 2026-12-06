@@ -1,4 +1,3 @@
-
 """Download the Sparkov fraud dataset from Kaggle into data/raw/.
 
 Usage:
@@ -35,6 +34,7 @@ def files_already_present() -> bool:
             return False
     return True
 
+
 def download_dataset() -> None:
     """Download the dataset from Kaggle and unzip it into RAW_DIR."""
     # Imported here, not at the top, so the file check above
@@ -48,6 +48,7 @@ def download_dataset() -> None:
     print(f"Downloading {DATASET_ID} into {RAW_DIR} ...")
     api.dataset_download_files(DATASET_ID, path=str(RAW_DIR), unzip=True, quiet=False)
 
+
 def verify_files() -> None:
     """Stop with an error unless every expected CSV exists with its exact size."""
     for name, expected_size in EXPECTED_FILES.items():
@@ -56,10 +57,9 @@ def verify_files() -> None:
             raise SystemExit(f"ERROR: {name} is missing from {RAW_DIR}")
         actual_size = path.stat().st_size
         if actual_size != expected_size:
-            raise SystemExit(
-                f"ERROR: {name} is {actual_size:,} bytes, expected {expected_size:,}"
-            )
+            raise SystemExit(f"ERROR: {name} is {actual_size:,} bytes, expected {expected_size:,}")
         print(f"OK  {name}  ({actual_size:,} bytes)")
+
 
 def main() -> None:
     """Download the dataset unless it is already present, then verify it."""

@@ -10,23 +10,46 @@ import streamlit as st
 
 API_URL = os.environ.get("SENTINEL_API_URL", "http://127.0.0.1:8000")
 CATEGORIES = [
-    "entertainment", "food_dining", "gas_transport", "grocery_net",
-    "grocery_pos", "health_fitness", "home", "kids_pets", "misc_net",
-    "misc_pos", "personal_care", "shopping_net", "shopping_pos", "travel",
+    "entertainment",
+    "food_dining",
+    "gas_transport",
+    "grocery_net",
+    "grocery_pos",
+    "health_fitness",
+    "home",
+    "kids_pets",
+    "misc_net",
+    "misc_pos",
+    "personal_care",
+    "shopping_net",
+    "shopping_pos",
+    "travel",
 ]
 
 # Real customers from the data, so the API finds a purchase history.
 SCENARIOS = {
     "Night purchase, misc_net (investigate)": {
-        "cc_num": 374930071163758, "amt": 579.55, "category": "misc_net",
-        "merchant": "fraud_Lehner, Mosciski and King", "city_pop": 31515,
-        "lat": 42.2203, "long": -83.3583, "merch_lat": 41.572272, "merch_long": -83.620336,
+        "cc_num": 374930071163758,
+        "amt": 579.55,
+        "category": "misc_net",
+        "merchant": "fraud_Lehner, Mosciski and King",
+        "city_pop": 31515,
+        "lat": 42.2203,
+        "long": -83.3583,
+        "merch_lat": 41.572272,
+        "merch_long": -83.620336,
         "when": datetime(2020, 7, 1, 1, 43, 17),
     },
     "Evening online shopping (approve)": {
-        "cc_num": 2703186189652095, "amt": 390.0, "category": "shopping_net",
-        "merchant": "fraud_Kilback LLC", "city_pop": 3495,
-        "lat": 36.0788, "long": -81.1781, "merch_lat": 36.5, "merch_long": -81.6,
+        "cc_num": 2703186189652095,
+        "amt": 390.0,
+        "category": "shopping_net",
+        "merchant": "fraud_Kilback LLC",
+        "city_pop": 3495,
+        "lat": 36.0788,
+        "long": -81.1781,
+        "merch_lat": 36.5,
+        "merch_long": -81.6,
         "when": datetime(2020, 7, 2, 23, 14, 0),
     },
 }
@@ -52,7 +75,9 @@ def api_post(path: str, payload: dict, timeout: float = 60):
 
 def show_report(report: dict) -> None:
     """Draw one agent report: used for live and stored reports alike."""
-    st.markdown(f"**Agent report: {report['recommended_action']}** · confidence {report['confidence']}")
+    st.markdown(
+        f"**Agent report: {report['recommended_action']}** · confidence {report['confidence']}"
+    )
     st.write(report["summary"])
     st.markdown("**Evidence**")
     for item in report["evidence"]:
@@ -101,19 +126,25 @@ with st.form("simulate"):
     c1, c2, c3, c4 = st.columns(4)
     amount = c1.number_input("Amount (USD)", min_value=0.01, value=scenario["amt"], step=10.0)
     category = c2.selectbox("Category", CATEGORIES, index=CATEGORIES.index(scenario["category"]))
-    day = c3.date_input("Date", value=scenario["when"].date(),
-                        min_value=date(2020, 7, 1), max_value=date(2020, 12, 31))
+    day = c3.date_input(
+        "Date",
+        value=scenario["when"].date(),
+        min_value=date(2020, 7, 1),
+        max_value=date(2020, 12, 31),
+    )
     clock = c4.time_input("Time", value=scenario["when"].time(), step=60)
     submitted = st.form_submit_button("Score transaction")
 
 if submitted:
     tx = {k: v for k, v in scenario.items() if k != "when"}
-    tx.update({
-        "trans_num": f"sim-{uuid.uuid4().hex[:12]}",
-        "amt": amount,
-        "category": category,
-        "trans_date_trans_time": datetime.combine(day, clock).isoformat(),
-    })
+    tx.update(
+        {
+            "trans_num": f"sim-{uuid.uuid4().hex[:12]}",
+            "amt": amount,
+            "category": category,
+            "trans_date_trans_time": datetime.combine(day, clock).isoformat(),
+        }
+    )
 
     with st.spinner("Scoring, and investigating if needed ..."):
         try:
@@ -132,7 +163,9 @@ if submitted:
     if report:
         show_report(report)
     elif result.get("investigation_error"):
-        st.warning(f"The AI investigation failed ({result['investigation_error']}); the score above still stands.")
+        st.warning(
+            f"The AI investigation failed ({result['investigation_error']}); the score above still stands."
+        )
 
 # --- Investigation reports -------------------------------------------------
 st.subheader("Investigation reports")
@@ -141,7 +174,9 @@ if not cases:
     st.info("No investigate cases yet.")
 else:
     labels = {
-        case["trans_num"]: f"{case['trans_date_trans_time']} · ${case['amt']:,.2f} · score {case['score']:.3f}"
+        case[
+            "trans_num"
+        ]: f"{case['trans_date_trans_time']} · ${case['amt']:,.2f} · score {case['score']:.3f}"
         for case in cases
     }
     chosen = st.selectbox("Case", list(labels), format_func=labels.get)

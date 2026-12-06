@@ -1,4 +1,3 @@
-
 """Policy manual: split into one chunk per policy."""
 
 import re
@@ -26,6 +25,6 @@ def load_policies(path: Path) -> list[Policy]:
     policies = []
     for i, heading in enumerate(headings):
         end = headings[i + 1].start() if i + 1 < len(headings) else len(manual)
-        body = manual[heading.end():end].strip()
+        body = manual[heading.end() : end].strip()
         policies.append(Policy(heading.group(1), heading.group(2).strip(), body))
     return policies

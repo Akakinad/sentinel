@@ -1,4 +1,3 @@
-
 """Build the policy vector index (data/policy_index) from the policy manual.
 
 Usage:

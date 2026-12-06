@@ -54,7 +54,9 @@ def main() -> None:
         writer.writerows(rows)
 
     labelled = sum(1 for r in rows if r["expected_action"])
-    print(f"{row['trans_num'][:8]}  {row['expected_policies'] or '(none)'}  {action}   [{labelled}/{len(rows)} labelled]")
+    print(
+        f"{row['trans_num'][:8]}  {row['expected_policies'] or '(none)'}  {action}   [{labelled}/{len(rows)} labelled]"
+    )
 
 
 if __name__ == "__main__":

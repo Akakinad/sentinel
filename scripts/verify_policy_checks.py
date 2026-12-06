@@ -42,7 +42,9 @@ def main() -> None:
             agree += 1
             print(f"  ok  {row['trans_num'][:8]}  {', '.join(sorted(found)) or '(none)'}")
         else:
-            print(f"  XX  {row['trans_num'][:8]}  code {sorted(found)}  vs  label {sorted(expected)}")
+            print(
+                f"  XX  {row['trans_num'][:8]}  code {sorted(found)}  vs  label {sorted(expected)}"
+            )
     conn.close()
     print(f"\n{agree}/{len(cases)} cases agree")
 

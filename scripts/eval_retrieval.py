@@ -34,10 +34,19 @@ SINGLE = [
 
 # Multi-policy: one description that touches several policies at once.
 MULTI = [
-    ("a 1,500 dollar internet order at 2am, twenty times the usual amount", {"POL-003", "POL-004", "POL-007"}),
+    (
+        "a 1,500 dollar internet order at 2am, twenty times the usual amount",
+        {"POL-003", "POL-004", "POL-007"},
+    ),
     ("a 2 dollar charge, then a 700 dollar web order late at night", {"POL-006", "POL-007"}),
-    ("four purchases within ten minutes on a card with no earlier activity", {"POL-005", "POL-009"}),
-    ("an expensive misc_net order at 1am, far above the customer's normal spending", {"POL-003", "POL-007", "POL-008"}),
+    (
+        "four purchases within ten minutes on a card with no earlier activity",
+        {"POL-005", "POL-009"},
+    ),
+    (
+        "an expensive misc_net order at 1am, far above the customer's normal spending",
+        {"POL-003", "POL-007", "POL-008"},
+    ),
 ]
 
 

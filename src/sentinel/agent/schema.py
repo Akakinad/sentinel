@@ -26,8 +26,7 @@ class Investigation(BaseModel):
     summary: str = Field(
         max_length=600,
         description=(
-            "Two or three sentences for the analyst, including any policies "
-            "checked and ruled out."
+            "Two or three sentences for the analyst, including any policies checked and ruled out."
         ),
     )
     evidence: list[Evidence] = Field(min_length=1)

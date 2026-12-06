@@ -13,12 +13,12 @@ import pandas as pd
 
 from sentinel.storage.history import TABLE, TIME_COL, TIME_FORMAT
 
-RATIO_THRESHOLD = 5.0       # POL-003: 5x the 30-day average or more
+RATIO_THRESHOLD = 5.0  # POL-003: 5x the 30-day average or more
 HIGH_VALUE_ONLINE = 1000.0  # POL-004: online purchase above 1,000 USD
-SIMILAR_SHARE = 0.8         # POL-004: an earlier purchase of at least 80% counts as "similar"
-RAPID_PREVIOUS = 2          # POL-005: 2 earlier + this one = 3 within one hour
-TEST_CHARGE_MAX = 5.0       # POL-006: a "very small" charge is under 5 USD
-LARGE_PURCHASE = 200.0      # POL-006 and POL-007: "large" / "high-value" is above 200 USD
+SIMILAR_SHARE = 0.8  # POL-004: an earlier purchase of at least 80% counts as "similar"
+RAPID_PREVIOUS = 2  # POL-005: 2 earlier + this one = 3 within one hour
+TEST_CHARGE_MAX = 5.0  # POL-006: a "very small" charge is under 5 USD
+LARGE_PURCHASE = 200.0  # POL-006 and POL-007: "large" / "high-value" is above 200 USD
 NIGHT_START, NIGHT_END = 22, 4  # POL-007: from 22:00:00 up to, not including, 04:00:00
 HIGH_RISK_CATEGORIES = {"shopping_net", "misc_net", "grocery_pos"}  # POL-008
 

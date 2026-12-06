@@ -1,4 +1,3 @@
-
 """Save and load the trained model together with its metadata."""
 
 import json

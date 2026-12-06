@@ -20,14 +20,28 @@ from sentinel.storage.history import DECISIONS_TABLE, TABLE, TIME_COL, TIME_FORM
 
 DEFAULT_OUT = PROJECT_ROOT / "evals" / "gold_cases.csv"
 FIELDS = [
-    "trans_num", "time", "amount", "category", "online", "score",
-    "n_30d", "avg_30d", "ratio_30d", "max_30d",
-    "n_prev_1h", "min_prev_24h", "n_under_5_prev_24h",
-    "expected_policies", "expected_action", "notes",
+    "trans_num",
+    "time",
+    "amount",
+    "category",
+    "online",
+    "score",
+    "n_30d",
+    "avg_30d",
+    "ratio_30d",
+    "max_30d",
+    "n_prev_1h",
+    "min_prev_24h",
+    "n_under_5_prev_24h",
+    "expected_policies",
+    "expected_action",
+    "notes",
 ]
 
 
-def amounts_before(conn: sqlite3.Connection, cc_num: int, end: datetime, span: timedelta) -> list[float]:
+def amounts_before(
+    conn: sqlite3.Connection, cc_num: int, end: datetime, span: timedelta
+) -> list[float]:
     """Amounts on this card in [end - span, end): strictly before the transaction."""
     rows = conn.execute(
         f"SELECT amt FROM {TABLE} WHERE cc_num = ? AND {TIME_COL} >= ? AND {TIME_COL} < ?",
@@ -72,21 +86,23 @@ def main() -> None:
         hour = amounts_before(conn, cc_num, when, timedelta(hours=1))
         day = amounts_before(conn, cc_num, when, timedelta(hours=24))
         avg = sum(month) / len(month) if month else None
-        rows.append({
-            "trans_num": trans_num,
-            "time": time_text,
-            "amount": f"{amt:.2f}",
-            "category": category,
-            "online": category.endswith("_net"),
-            "score": f"{score:.3f}",
-            "n_30d": len(month),
-            "avg_30d": f"{avg:.2f}" if avg else "",
-            "ratio_30d": f"{amt / avg:.1f}" if avg else "",
-            "max_30d": f"{max(month):.2f}" if month else "",
-            "n_prev_1h": len(hour),
-            "min_prev_24h": f"{min(day):.2f}" if day else "",
-            "n_under_5_prev_24h": sum(1 for a in day if a < 5),
-        })
+        rows.append(
+            {
+                "trans_num": trans_num,
+                "time": time_text,
+                "amount": f"{amt:.2f}",
+                "category": category,
+                "online": category.endswith("_net"),
+                "score": f"{score:.3f}",
+                "n_30d": len(month),
+                "avg_30d": f"{avg:.2f}" if avg else "",
+                "ratio_30d": f"{amt / avg:.1f}" if avg else "",
+                "max_30d": f"{max(month):.2f}" if month else "",
+                "n_prev_1h": len(hour),
+                "min_prev_24h": f"{min(day):.2f}" if day else "",
+                "n_under_5_prev_24h": sum(1 for a in day if a < 5),
+            }
+        )
     conn.close()
 
     out_path.parent.mkdir(exist_ok=True)
@@ -94,7 +110,9 @@ def main() -> None:
         writer = csv.DictWriter(f, fieldnames=FIELDS)
         writer.writeheader()
         writer.writerows(rows)
-    print(f"Wrote {len(rows)} cases to {out_path.relative_to(PROJECT_ROOT)} ({len(skip)} known cases skipped)")
+    print(
+        f"Wrote {len(rows)} cases to {out_path.relative_to(PROJECT_ROOT)} ({len(skip)} known cases skipped)"
+    )
 
 
 if __name__ == "__main__":

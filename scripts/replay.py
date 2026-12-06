@@ -1,4 +1,3 @@
-
 """Replay July-December 2020 through the scorer, one transaction at a time.
 
 Each transaction is scored using only the history before it, then stored
@@ -44,8 +43,9 @@ def pending_transactions(df: pd.DataFrame, conn: sqlite3.Connection) -> pd.DataF
 def main() -> None:
     """Score the next pending transactions and store each with its decision."""
     parser = argparse.ArgumentParser(description="Replay transactions through the scorer.")
-    parser.add_argument("--limit", type=int, default=DEFAULT_LIMIT,
-                        help="how many transactions to replay this run")
+    parser.add_argument(
+        "--limit", type=int, default=DEFAULT_LIMIT, help="how many transactions to replay this run"
+    )
     args = parser.parse_args()
 
     if not HISTORY_DB_PATH.exists():

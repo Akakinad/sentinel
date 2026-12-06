@@ -1,4 +1,3 @@
-
 """Location features: distance from the customer's home to the merchant."""
 
 import numpy as np
@@ -22,7 +21,5 @@ def haversine_km(lat1, lon1, lat2, lon2):
 def add_distance_feature(df: pd.DataFrame) -> pd.DataFrame:
     """Return a copy of df with distance_km (customer home to merchant) added."""
     out = df.copy()
-    out["distance_km"] = haversine_km(
-        out["lat"], out["long"], out["merch_lat"], out["merch_long"]
-    )
+    out["distance_km"] = haversine_km(out["lat"], out["long"], out["merch_lat"], out["merch_long"])
     return out

@@ -1,4 +1,3 @@
-
 """Behaviour features: per-customer activity in past time windows."""
 
 import pandas as pd
@@ -32,6 +31,7 @@ def add_count_features(df: pd.DataFrame) -> pd.DataFrame:
         out[name] = counts.fillna(0).astype(int).to_numpy()
 
     return out
+
 
 AMOUNT_WINDOW = "30D"
 

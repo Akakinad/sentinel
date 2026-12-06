@@ -68,13 +68,15 @@ def run_case(conn, booster, metadata, case: dict, runs: int) -> list[dict]:
             results.append({"run": i, "error": f"{type(exc).__name__}: {exc}"})
             continue
         cited = {p.policy_id for p in report.cited_policies} & CONDITION_POLICIES
-        results.append({
-            "run": i,
-            "seconds": round(time.perf_counter() - start, 1),
-            "cited": sorted(cited),
-            "action": report.recommended_action,
-            "confidence": report.confidence,
-        })
+        results.append(
+            {
+                "run": i,
+                "seconds": round(time.perf_counter() - start, 1),
+                "cited": sorted(cited),
+                "action": report.recommended_action,
+                "confidence": report.confidence,
+            }
+        )
     return results
 
 
@@ -129,7 +131,9 @@ def main() -> None:
         for n, case in enumerate(cases, start=1):
             case["runs"] = run_case(conn, booster, metadata, case, args.runs)
             given = ", ".join(r.get("action", "ERROR") for r in case["runs"])
-            print(f"  {n:2}/{len(cases)}  {case['trans_num'][:8]}  expected {case['expected_action']:7}  got {given}")
+            print(
+                f"  {n:2}/{len(cases)}  {case['trans_num'][:8]}  expected {case['expected_action']:7}  got {given}"
+            )
     finally:
         conn.close()
 
