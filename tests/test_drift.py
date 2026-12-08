@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from sentinel.monitoring.drift import psi
+from sentinel.monitoring.drift import category_psi, psi
 
 
 def test_identical_samples_have_zero_psi():
@@ -36,3 +36,15 @@ def test_missing_values_are_ignored():
 def test_a_sample_without_values_is_an_error():
     with pytest.raises(ValueError):
         psi([1.0, 2.0], [np.nan])
+
+
+def test_category_psi_matches_the_hand_calculation():
+    reference = ["grocery_pos"] * 70 + ["misc_net"] * 30
+    current = ["grocery_pos"] * 40 + ["misc_net"] * 60
+    assert category_psi(reference, current) == pytest.approx(0.376, abs=0.001)
+
+
+def test_a_new_category_counts_as_drift():
+    reference = ["grocery_pos"] * 100
+    current = ["grocery_pos"] * 50 + ["crypto"] * 50  # never seen in training
+    assert category_psi(reference, current) > 0.25
