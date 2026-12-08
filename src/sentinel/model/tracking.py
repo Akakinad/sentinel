@@ -5,6 +5,8 @@ Runs are stored locally in mlruns/ (git-ignored). Browse them with:
 """
 
 import subprocess
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
 
 import mlflow
@@ -32,18 +34,29 @@ def git_dirty() -> bool:
     return bool(_git("status", "--porcelain", "--untracked-files=no"))
 
 
-def log_training_run(params: dict, metadata: dict, model_dir: Path) -> str:
-    """Record one training run and return its MLflow run ID."""
+def _use_experiment() -> None:
     MLFLOW_DIR.mkdir(exist_ok=True)
     mlflow.set_tracking_uri(TRACKING_URI)
     if mlflow.get_experiment_by_name(EXPERIMENT) is None:
         mlflow.create_experiment(EXPERIMENT, artifact_location=(MLFLOW_DIR / "artifacts").as_uri())
     mlflow.set_experiment(EXPERIMENT)
 
+
+@contextmanager
+def training_run() -> Iterator[mlflow.ActiveRun]:
+    """Wrap a whole training in one MLflow run, so its duration is the real training time.
+
+    If training fails inside the block, MLflow marks the run FAILED.
+    """
+    _use_experiment()
     with mlflow.start_run() as run:
         mlflow.set_tags({"git_commit": git_commit(), "git_dirty": str(git_dirty()).lower()})
-        mlflow.log_params(params)
-        mlflow.log_param("trained_on", metadata["trained_on"])
-        mlflow.log_metrics({name: metadata[name] for name in METRICS})
-        mlflow.log_artifacts(str(model_dir), artifact_path="model")
-        return run.info.run_id
+        yield run
+
+
+def log_results(params: dict, metadata: dict, model_dir: Path) -> None:
+    """Record the settings, metrics and model files of the active run."""
+    mlflow.log_params(params)
+    mlflow.log_param("trained_on", metadata["trained_on"])
+    mlflow.log_metrics({name: metadata[name] for name in METRICS})
+    mlflow.log_artifacts(str(model_dir), artifact_path="model")
