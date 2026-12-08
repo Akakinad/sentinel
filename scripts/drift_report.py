@@ -1,8 +1,9 @@
 """Drift report: each month of the replay period compared with the training data.
 
 Reference is the training period (2019). For every month from July 2020 it shows
-the PSI of each model feature and of the model score, plus the fraud rate.
-The PSI rows need no fraud labels; the fraud rate is context.
+the PSI of each model feature and of the model score (no labels needed), then the
+fraud rate and the model's performance on that month (labels needed: in
+production these arrive weeks later, once fraud is confirmed).
 
 Usage:
     uv run python scripts/drift_report.py
@@ -10,7 +11,9 @@ Usage:
 
 from datetime import datetime
 
+import numpy as np
 import pandas as pd
+from sklearn.metrics import average_precision_score
 
 from sentinel.data_sources import MODEL_DIR, PROJECT_ROOT, load_raw
 from sentinel.features.pipeline import FEATURE_COLUMNS, build_features
@@ -31,8 +34,14 @@ def feature_psi(reference: pd.Series, current: pd.Series) -> float:
     return psi(reference, current)
 
 
+def share(part, whole) -> float:
+    """A percentage, or NaN when there is nothing to divide by."""
+    return 100 * part / whole if whole else float("nan")
+
+
 def main() -> None:
-    booster, _ = load_model(MODEL_DIR)
+    booster, metadata = load_model(MODEL_DIR)
+    low, high = metadata["low_threshold"], metadata["high_threshold"]
 
     print("Loading data and building features ...")
     features = build_features(load_raw())
@@ -46,16 +55,26 @@ def main() -> None:
 
     report = {}
     for month, current in replay.groupby(months):
+        scores = booster.predict(current[FEATURE_COLUMNS])
+        fraud = current[TARGET_COL].to_numpy() == 1
         column = {name: feature_psi(reference[name], current[name]) for name in FEATURE_COLUMNS}
-        column["model_score"] = psi(reference_scores, booster.predict(current[FEATURE_COLUMNS]))
-        column["fraud_rate_%"] = 100 * current[TARGET_COL].mean()
+        column["model_score"] = psi(reference_scores, scores)
+        column["fraud_rate_%"] = share(fraud.sum(), len(current))
+        column["pr_auc"] = average_precision_score(fraud, scores)
+        column["recall_at_investigate_%"] = share((scores[fraud] >= low).sum(), fraud.sum())
+        column["precision_at_block_%"] = share(fraud[scores >= high].sum(), (scores >= high).sum())
+        column["investigate_share_%"] = share(
+            ((scores >= low) & (scores < high)).sum(), len(current)
+        )
         column["transactions"] = len(current)
         report[str(month)] = column
     table = pd.DataFrame(report)
 
     print(f"\nReference: training period, fraud rate {100 * reference[TARGET_COL].mean():.2f}%")
+    print(f"Thresholds: investigate from {low:.3f}, block from {high:.3f}")
     print("PSI: below 0.1 stable, 0.1-0.25 moderate, above 0.25 significant\n")
-    print(table.round(3).to_string())
+    with np.errstate(invalid="ignore"):
+        print(table.round(3).to_string())
 
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     out = RESULTS_DIR / f"{datetime.now():%Y%m%d-%H%M}_drift.csv"
