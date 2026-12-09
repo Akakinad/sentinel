@@ -119,7 +119,14 @@ def main() -> None:
     parser.add_argument("--cases", type=Path, default=GOLD_PATH, help="the labelled case file")
     parser.add_argument("--runs", type=int, default=3, help="agent runs per case")
     parser.add_argument("--limit", type=int, default=None, help="only the first N cases")
+    parser.add_argument(
+        "--trace", action="store_true", help="record every agent run as an MLflow trace"
+    )
     args = parser.parse_args()
+    if args.trace:
+        from sentinel.model.tracking import enable_agent_tracing
+
+        enable_agent_tracing()
 
     cases_path = args.cases.resolve()
     cases = load_cases(cases_path)[: args.limit]

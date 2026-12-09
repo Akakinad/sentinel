@@ -1,6 +1,6 @@
-"""Record training runs with MLflow: parameters, metrics, model files and the Git commit.
+"""Record training runs and agent traces with MLflow.
 
-Runs are stored locally in mlruns/ (git-ignored). Browse them with:
+Runs and traces are stored locally in mlruns/ (git-ignored). Browse them with:
     uv run mlflow ui --backend-store-uri sqlite:///mlruns/mlflow.db --port 5001
 """
 
@@ -16,6 +16,7 @@ from sentinel.data_sources import PROJECT_ROOT
 MLFLOW_DIR = PROJECT_ROOT / "mlruns"
 TRACKING_URI = f"sqlite:///{MLFLOW_DIR / 'mlflow.db'}"
 EXPERIMENT = "sentinel-fraud-model"
+AGENT_EXPERIMENT = "sentinel-agent-traces"
 METRICS = ["validation_pr_auc", "test_pr_auc", "best_iteration", "low_threshold", "high_threshold"]
 
 
@@ -34,12 +35,12 @@ def git_dirty() -> bool:
     return bool(_git("status", "--porcelain", "--untracked-files=no"))
 
 
-def _use_experiment() -> None:
+def _use_experiment(name: str = EXPERIMENT) -> None:
     MLFLOW_DIR.mkdir(exist_ok=True)
     mlflow.set_tracking_uri(TRACKING_URI)
-    if mlflow.get_experiment_by_name(EXPERIMENT) is None:
-        mlflow.create_experiment(EXPERIMENT, artifact_location=(MLFLOW_DIR / "artifacts").as_uri())
-    mlflow.set_experiment(EXPERIMENT)
+    if mlflow.get_experiment_by_name(name) is None:
+        mlflow.create_experiment(name, artifact_location=(MLFLOW_DIR / "artifacts" / name).as_uri())
+    mlflow.set_experiment(name)
 
 
 @contextmanager
@@ -60,3 +61,11 @@ def log_results(params: dict, metadata: dict, model_dir: Path) -> None:
     mlflow.log_param("trained_on", metadata["trained_on"])
     mlflow.log_metrics({name: metadata[name] for name in METRICS})
     mlflow.log_artifacts(str(model_dir), artifact_path="model")
+
+
+def enable_agent_tracing() -> None:
+    """Record every agent run as an MLflow trace: LLM calls, tool calls, timing and tokens."""
+    import mlflow.pydantic_ai  # loaded only when tracing is switched on
+
+    _use_experiment(AGENT_EXPERIMENT)
+    mlflow.pydantic_ai.autolog()
