@@ -1,5 +1,5 @@
 # Sentinel: one image for the API, the dashboard and the scripts.
-FROM python:3.12-slim
+FROM python:3.12.16-slim
 
 # LightGBM needs the OpenMP runtime, which the slim image does not include.
 RUN apt-get update \
