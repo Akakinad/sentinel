@@ -1,6 +1,5 @@
-"""The investigator agent: instructions + tools + schema, wired together."""
+"""The investigator agent, built from its AgentDefinition (see agent/version.py)."""
 
-import os
 import sqlite3
 from dataclasses import dataclass
 from pathlib import Path
@@ -9,15 +8,15 @@ import pandas as pd
 from dotenv import load_dotenv
 from pydantic_ai import Agent, ModelRetry, RunContext
 
-from sentinel.agent.instructions import INSTRUCTIONS
 from sentinel.agent.policy_checks import check_policies, format_checks
 from sentinel.agent.schema import Investigation, RiskReport
 from sentinel.agent.tools import clean_merchant, customer_history_summary, policy_search
+from sentinel.agent.version import AGENT, AGENT_VERSION
 from sentinel.data_sources import POLICY_MANUAL_PATH
 from sentinel.rag.policies import load_policies
 
 load_dotenv()
-MODEL_NAME = os.environ.get("SENTINEL_MODEL", "gpt-6-luna")
+MODEL_NAME = AGENT.model
 KNOWN_POLICY_IDS = {p.policy_id for p in load_policies(POLICY_MANUAL_PATH)}
 
 
@@ -32,23 +31,21 @@ class CaseContext:
 
 
 investigator = Agent(
-    f"openai-responses:{MODEL_NAME}",
+    f"openai-responses:{AGENT.model}",
     deps_type=CaseContext,
-    output_type=Investigation,
-    instructions=INSTRUCTIONS,
-    retries=2,
+    output_type=AGENT.output_type,
+    instructions=AGENT.instructions,
+    retries=AGENT.retries,
 )
 
 
-@investigator.tool
+@investigator.tool(description=AGENT.tool_descriptions["get_customer_history"])
 def get_customer_history(ctx: RunContext[CaseContext]) -> dict:
-    """The customer's purchases in the 30 days before this transaction."""
     return customer_history_summary(ctx.deps.conn, ctx.deps.cc_num, ctx.deps.transaction_time)
 
 
-@investigator.tool
+@investigator.tool(description=AGENT.tool_descriptions["search_policies"])
 def search_policies(ctx: RunContext[CaseContext], description: str) -> list[dict]:
-    """Find candidate policies for a short description of what is unusual."""
     return policy_search(description, ctx.deps.index_dir)
 
 
@@ -94,6 +91,7 @@ def _to_report(output: Investigation, tx: dict, score: float) -> RiskReport:
         transaction_id=tx["trans_num"],
         risk_score=score,
         model=MODEL_NAME,
+        agent_version=AGENT_VERSION,
     )
 
 

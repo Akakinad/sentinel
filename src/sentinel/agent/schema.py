@@ -54,3 +54,5 @@ class RiskReport(Investigation):
     transaction_id: str
     risk_score: float = Field(ge=0, le=1)
     model: str
+    # Fingerprint of the AgentDefinition that produced this report; None for old reports.
+    agent_version: str | None = None
