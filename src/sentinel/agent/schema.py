@@ -56,3 +56,5 @@ class RiskReport(Investigation):
     model: str
     # Fingerprint of the AgentDefinition that produced this report; None for old reports.
     agent_version: str | None = None
+    # Met policies the LLM forgot to cite, added by code (see add_met_policies).
+    system_added_policies: list[str] = Field(default_factory=list)

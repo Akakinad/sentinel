@@ -2,7 +2,9 @@
 
 Runs the agent several times on every labelled case and compares its cited
 condition policies (POL-003 to POL-009) and its action with the human labels.
-Results are saved to evals/results/ so runs can be compared over time.
+Policy recall is reported twice: for the final report, and for the LLM alone
+(before code adds met policies it forgot). Results are saved to evals/results/
+so runs can be compared over time.
 
 Usage:
     uv run python scripts/run_evals.py                                   # gold set, 3 runs per case
@@ -69,11 +71,13 @@ def run_case(conn, booster, metadata, case: dict, runs: int) -> list[dict]:
             results.append({"run": i, "error": f"{type(exc).__name__}: {exc}"})
             continue
         cited = {p.policy_id for p in report.cited_policies} & CONDITION_POLICIES
+        llm_cited = cited - set(report.system_added_policies)
         results.append(
             {
                 "run": i,
                 "seconds": round(time.perf_counter() - start, 1),
                 "cited": sorted(cited),
+                "llm_cited": sorted(llm_cited),
                 "action": report.recommended_action,
                 "confidence": report.confidence,
             }
@@ -83,33 +87,42 @@ def run_case(conn, booster, metadata, case: dict, runs: int) -> list[dict]:
 
 def summarise(cases: list[dict]) -> dict:
     hits = misses = extras = correct = ok = errors = stable = 0
-    policy_expected, policy_found, actions = Counter(), Counter(), Counter()
+    llm_hits = llm_misses = 0
+    policy_expected, policy_found, llm_found, actions = Counter(), Counter(), Counter(), Counter()
     for case in cases:
         expected = set(case["expected"])
         good_runs = [r for r in case["runs"] if "error" not in r]
         errors += len(case["runs"]) - len(good_runs)
         for r in good_runs:
             cited = set(r["cited"])
+            llm_cited = set(r["llm_cited"])
             hits += len(cited & expected)
             misses += len(expected - cited)
             extras += len(cited - expected)
+            llm_hits += len(llm_cited & expected)
+            llm_misses += len(expected - llm_cited)
             ok += 1
             correct += r["action"] == case["expected_action"]
             actions[f"{case['expected_action']} -> {r['action']}"] += 1
             for p in expected:
                 policy_expected[p] += 1
                 policy_found[p] += p in cited
+                llm_found[p] += p in llm_cited
         answers = {(tuple(r["cited"]), r["action"]) for r in good_runs}
         stable += len(answers) == 1
     return {
         "runs_ok": ok,
         "runs_failed": errors,
         "policy_recall": ratio(hits, hits + misses),
+        "llm_policy_recall": ratio(llm_hits, llm_hits + llm_misses),
         "policy_precision": ratio(hits, hits + extras),
         "action_accuracy": ratio(correct, ok),
         "stable_cases": f"{stable}/{len(cases)}",
         "per_policy_recall": {
             p: f"{policy_found[p]}/{policy_expected[p]}" for p in sorted(policy_expected)
+        },
+        "llm_per_policy_recall": {
+            p: f"{llm_found[p]}/{policy_expected[p]}" for p in sorted(policy_expected)
         },
         "actions_expected_vs_given": dict(sorted(actions.items())),
     }

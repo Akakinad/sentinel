@@ -8,7 +8,12 @@ import pandas as pd
 from dotenv import load_dotenv
 from pydantic_ai import Agent, ModelRetry, RunContext
 
-from sentinel.agent.policy_checks import check_policies, format_checks
+from sentinel.agent.policy_checks import (
+    PolicyCheck,
+    add_met_policies,
+    check_policies,
+    format_checks,
+)
 from sentinel.agent.schema import Investigation, RiskReport
 from sentinel.agent.tools import clean_merchant, customer_history_summary, policy_search
 from sentinel.agent.version import AGENT, AGENT_VERSION
@@ -84,14 +89,18 @@ def _case_context(conn: sqlite3.Connection, tx: dict, index_dir: Path) -> CaseCo
     return CaseContext(conn, index_dir, int(tx["cc_num"]), str(tx["trans_date_trans_time"]))
 
 
-def _to_report(output: Investigation, tx: dict, score: float) -> RiskReport:
-    """Add our own facts to the LLM's investigation."""
+def _to_report(
+    output: Investigation, tx: dict, score: float, checks: list[PolicyCheck]
+) -> RiskReport:
+    """Add met policies the LLM forgot, then our own facts, to the LLM's investigation."""
+    output, added = add_met_policies(output, checks)
     return RiskReport(
         **output.model_dump(),
         transaction_id=tx["trans_num"],
         risk_score=score,
         model=MODEL_NAME,
         agent_version=AGENT_VERSION,
+        system_added_policies=added,
     )
 
 
@@ -99,22 +108,24 @@ def investigate(
     conn: sqlite3.Connection, tx: dict, score: float, features: dict, index_dir: Path
 ) -> RiskReport:
     """Run the agent on one case (scripts)."""
+    checks = check_policies(conn, tx)
     result = investigator.run_sync(
-        case_prompt(conn, tx, score, features), deps=_case_context(conn, tx, index_dir)
+        case_prompt(tx, score, features, checks), deps=_case_context(conn, tx, index_dir)
     )
-    return _to_report(result.output, tx, score)
+    return _to_report(result.output, tx, score, checks)
 
 
 async def ainvestigate(
     conn: sqlite3.Connection, tx: dict, score: float, features: dict, index_dir: Path
 ) -> RiskReport:
     """Run the agent on one case (notebooks and the async API)."""
+    checks = check_policies(conn, tx)
     result = await investigator.run(
-        case_prompt(conn, tx, score, features), deps=_case_context(conn, tx, index_dir)
+        case_prompt(tx, score, features, checks), deps=_case_context(conn, tx, index_dir)
     )
-    return _to_report(result.output, tx, score)
+    return _to_report(result.output, tx, score, checks)
 
 
-def case_prompt(conn: sqlite3.Connection, tx: dict, score: float, features: dict) -> str:
+def case_prompt(tx: dict, score: float, features: dict, checks: list[PolicyCheck]) -> str:
     """What the agent receives: the case facts plus the computed policy checks."""
-    return describe_case(tx, score, features) + "\n\n" + format_checks(check_policies(conn, tx))
+    return describe_case(tx, score, features) + "\n\n" + format_checks(checks)

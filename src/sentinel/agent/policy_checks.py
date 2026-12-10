@@ -11,6 +11,7 @@ from datetime import datetime, timedelta
 
 import pandas as pd
 
+from sentinel.agent.schema import CitedPolicy, Investigation
 from sentinel.storage.history import TABLE, TIME_COL, TIME_FORMAT
 
 RATIO_THRESHOLD = 5.0  # POL-003: 5x the 30-day average or more
@@ -116,3 +117,19 @@ def format_checks(checks: list[PolicyCheck]) -> str:
         status = "met" if check.met else "not met"
         lines.append(f"- {check.policy_id} {status}: {check.detail}")
     return "\n".join(lines)
+
+
+def add_met_policies(
+    output: Investigation, checks: list[PolicyCheck]
+) -> tuple[Investigation, list[str]]:
+    """Cite every met policy the LLM left out. Returns the output and the IDs code added."""
+    cited = {p.policy_id for p in output.cited_policies}
+    missing = [c for c in checks if c.met and c.policy_id not in cited]
+    if not missing:
+        return output, []
+    added = [
+        CitedPolicy(policy_id=c.policy_id, reason=f"Met by the system check: {c.detail}.")
+        for c in missing
+    ]
+    updated = output.model_copy(update={"cited_policies": [*output.cited_policies, *added]})
+    return updated, [c.policy_id for c in missing]
