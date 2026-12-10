@@ -21,6 +21,7 @@ from pathlib import Path
 
 from sentinel.agent.investigator import MODEL_NAME, investigate
 from sentinel.agent.tools import open_read_only
+from sentinel.agent.version import AGENT_VERSION
 from sentinel.data_sources import HISTORY_DB_PATH, MODEL_DIR, POLICY_INDEX_DIR, PROJECT_ROOT
 from sentinel.model.artifacts import load_model
 from sentinel.scoring import score_transaction
@@ -132,7 +133,10 @@ def main() -> None:
     cases = load_cases(cases_path)[: args.limit]
     booster, metadata = load_model(MODEL_DIR)
     conn = open_read_only(HISTORY_DB_PATH)
-    print(f"Evaluating {MODEL_NAME} on {cases_path.name}: {len(cases)} cases x {args.runs} runs")
+    print(
+        f"Evaluating {MODEL_NAME} (agent {AGENT_VERSION}) on {cases_path.name}: "
+        f"{len(cases)} cases x {args.runs} runs"
+    )
 
     try:
         for n, case in enumerate(cases, start=1):
@@ -151,6 +155,7 @@ def main() -> None:
     result = {
         "created": datetime.now().isoformat(timespec="seconds"),
         "model": MODEL_NAME,
+        "agent_version": AGENT_VERSION,
         "git_commit": commit,
         "cases_file": str(cases_path.relative_to(PROJECT_ROOT)),
         "runs_per_case": args.runs,
