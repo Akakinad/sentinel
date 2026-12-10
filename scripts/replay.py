@@ -69,7 +69,7 @@ def main() -> None:
 
             with conn:  # both writes are saved together, or neither
                 add_transaction(conn, tx)
-                record_decision(conn, tx, result["score"], result["zone"])
+                record_decision(conn, tx, result["score"], result["zone"], result["rule"])
 
             counts[result["zone"]] += 1
             if i % 500 == 0:
