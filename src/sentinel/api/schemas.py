@@ -56,6 +56,7 @@ class ScoreResponse(BaseModel):
     trans_num: str
     score: float
     zone: str
+    rule: str | None = None
     features: dict
     report: RiskReport | None = None
     investigation_error: str | None = None
@@ -71,3 +72,4 @@ class Decision(BaseModel):
     score: float
     zone: str
     scored_at: str
+    rule: str | None = None

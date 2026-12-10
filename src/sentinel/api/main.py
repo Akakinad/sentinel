@@ -79,6 +79,7 @@ async def score(transaction: Transaction, request: Request) -> ScoreResponse:
         trans_num=result["trans_num"],
         score=result["score"],
         zone=result["zone"],
+        rule=result["rule"],
         features=json_safe(result["features"]),
         report=report,
         investigation_error=error,
@@ -104,7 +105,9 @@ def decisions(
         rows = pd.read_sql_query(query, conn, params=params)
     finally:
         conn.close()
-    return [Decision(**row) for row in rows.to_dict("records")]
+    return [
+        Decision(**row) for row in rows.astype(object).where(rows.notna(), None).to_dict("records")
+    ]
 
 
 @app.get("/stats")
