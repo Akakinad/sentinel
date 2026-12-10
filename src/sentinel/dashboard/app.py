@@ -52,6 +52,18 @@ SCENARIOS = {
         "merch_long": -81.6,
         "when": datetime(2020, 7, 2, 23, 14, 0),
     },
+    "Large purchase the model approves (guardrail)": {
+        "cc_num": 581686439828,
+        "amt": 2451.48,
+        "category": "misc_net",
+        "merchant": "fraud_Kerluke, Kertzmann and Wiza",
+        "city_pop": 5507,
+        "lat": 41.5205,
+        "long": -80.0573,
+        "merch_lat": 41.86995,
+        "merch_long": -80.963887,
+        "when": datetime(2020, 7, 4, 8, 44, 7),
+    },
 }
 
 st.set_page_config(page_title="Sentinel", layout="wide")
@@ -154,7 +166,10 @@ if submitted:
             st.stop()
 
     zone_box = {"approve": st.success, "investigate": st.warning, "block": st.error}
-    zone_box[result["zone"]](f"Score {result['score']:.4f} · zone: {result['zone'].upper()}")
+    message = f"Score {result['score']:.4f} · zone: {result['zone'].upper()}"
+    if result.get("rule"):
+        message += f" · raised by rule: {result['rule']}"
+    zone_box[result["zone"]](message)
 
     with st.expander("Features used by the model"):
         st.json(result["features"])
