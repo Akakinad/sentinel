@@ -87,7 +87,7 @@ DECISIONS_TABLE = "decisions"
 
 
 def ensure_decisions_table(conn: sqlite3.Connection) -> None:
-    """Create the decisions table if it does not exist yet."""
+    """Create the decisions table if it does not exist yet, and upgrade older tables."""
     conn.execute(
         f"""
         CREATE TABLE IF NOT EXISTS {DECISIONS_TABLE} (
@@ -97,11 +97,24 @@ def ensure_decisions_table(conn: sqlite3.Connection) -> None:
             amt REAL NOT NULL,
             score REAL NOT NULL,
             zone TEXT NOT NULL CHECK (zone IN ('approve', 'investigate', 'block')),
-            scored_at TEXT NOT NULL
+            scored_at TEXT NOT NULL,
+            rule TEXT
         )
         """
     )
+    _add_rule_column(conn)
     conn.commit()
+
+
+def _add_rule_column(conn: sqlite3.Connection) -> None:
+    """Migration: tables created before the guardrail have no rule column.
+
+    Existing rows get NULL, meaning no rule fired, which is true: the guardrail
+    did not exist when they were scored. Safe to run any number of times.
+    """
+    columns = {row[1] for row in conn.execute(f"PRAGMA table_info({DECISIONS_TABLE})")}
+    if "rule" not in columns:
+        conn.execute(f"ALTER TABLE {DECISIONS_TABLE} ADD COLUMN rule TEXT")
 
 
 def decision_exists(conn: sqlite3.Connection, trans_num: str) -> bool:
@@ -112,12 +125,17 @@ def decision_exists(conn: sqlite3.Connection, trans_num: str) -> bool:
     return row is not None
 
 
-def record_decision(conn: sqlite3.Connection, tx: dict, score: float, zone: str) -> None:
-    """Insert one decision. The caller commits."""
+def record_decision(
+    conn: sqlite3.Connection, tx: dict, score: float, zone: str, rule: str | None = None
+) -> None:
+    """Insert one decision, with the guardrail rule that changed its zone, if any.
+
+    The caller commits.
+    """
     conn.execute(
         f"INSERT INTO {DECISIONS_TABLE} "
-        f"(trans_num, cc_num, {TIME_COL}, amt, score, zone, scored_at) "
-        f"VALUES (?, ?, ?, ?, ?, ?, ?)",
+        f"(trans_num, cc_num, {TIME_COL}, amt, score, zone, scored_at, rule) "
+        f"VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
         (
             tx["trans_num"],
             int(tx["cc_num"]),
@@ -126,6 +144,7 @@ def record_decision(conn: sqlite3.Connection, tx: dict, score: float, zone: str)
             score,
             zone,
             pd.Timestamp.now().strftime(TIME_FORMAT),
+            rule,
         ),
     )
 
