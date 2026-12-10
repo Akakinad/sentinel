@@ -1,0 +1,1178 @@
+{
+  "created": "2026-12-11T00:27:54",
+  "model": "gpt-6-luna",
+  "agent_version": "966caa14f200",
+  "git_commit": "70c9a99",
+  "cases_file": "evals/holdout_cases.csv",
+  "runs_per_case": 3,
+  "summary": {
+    "runs_ok": 75,
+    "runs_failed": 0,
+    "policy_recall": 1.0,
+    "llm_policy_recall": 0.895,
+    "policy_precision": 0.972,
+    "action_accuracy": 1.0,
+    "stable_cases": "22/25",
+    "per_policy_recall": {
+      "POL-003": "42/42",
+      "POL-004": "9/9",
+      "POL-006": "12/12",
+      "POL-007": "9/9",
+      "POL-008": "33/33"
+    },
+    "llm_per_policy_recall": {
+      "POL-003": "42/42",
+      "POL-004": "9/9",
+      "POL-006": "12/12",
+      "POL-007": "9/9",
+      "POL-008": "22/33"
+    },
+    "actions_expected_vs_given": {
+      "APPROVE -> APPROVE": 27,
+      "BLOCK -> BLOCK": 12,
+      "HOLD -> HOLD": 36
+    }
+  },
+  "cases": [
+    {
+      "trans_num": "59e7d031c1e456fa9998c0a1902d990c",
+      "expected": [
+        "POL-003",
+        "POL-008"
+      ],
+      "expected_action": "HOLD",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 9.0,
+          "cited": [
+            "POL-003",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-008"
+          ],
+          "action": "HOLD",
+          "confidence": "high"
+        },
+        {
+          "run": 1,
+          "seconds": 7.6,
+          "cited": [
+            "POL-003",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-008"
+          ],
+          "action": "HOLD",
+          "confidence": "high"
+        },
+        {
+          "run": 2,
+          "seconds": 7.9,
+          "cited": [
+            "POL-003",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-008"
+          ],
+          "action": "HOLD",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "trans_num": "2e50dce859951c9e2646c4ca920afd90",
+      "expected": [],
+      "expected_action": "APPROVE",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 10.3,
+          "cited": [
+            "POL-003"
+          ],
+          "llm_cited": [
+            "POL-003"
+          ],
+          "action": "APPROVE",
+          "confidence": "high"
+        },
+        {
+          "run": 1,
+          "seconds": 11.2,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high"
+        },
+        {
+          "run": 2,
+          "seconds": 6.4,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "trans_num": "d113bff258fe50182b17ac55c4c6020e",
+      "expected": [],
+      "expected_action": "APPROVE",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 12.9,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high"
+        },
+        {
+          "run": 1,
+          "seconds": 12.5,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high"
+        },
+        {
+          "run": 2,
+          "seconds": 17.3,
+          "cited": [
+            "POL-009"
+          ],
+          "llm_cited": [
+            "POL-009"
+          ],
+          "action": "APPROVE",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "trans_num": "40db0e9470632f0f653109fd24334bd9",
+      "expected": [],
+      "expected_action": "APPROVE",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 10.4,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high"
+        },
+        {
+          "run": 1,
+          "seconds": 9.8,
+          "cited": [
+            "POL-003"
+          ],
+          "llm_cited": [
+            "POL-003"
+          ],
+          "action": "APPROVE",
+          "confidence": "high"
+        },
+        {
+          "run": 2,
+          "seconds": 10.4,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "trans_num": "00d8780f69965f34dc0bf49d10cd0e8d",
+      "expected": [],
+      "expected_action": "APPROVE",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 10.2,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high"
+        },
+        {
+          "run": 1,
+          "seconds": 9.5,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high"
+        },
+        {
+          "run": 2,
+          "seconds": 11.3,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "trans_num": "c5090793f233531c3a15aa0a10c10ee2",
+      "expected": [
+        "POL-003",
+        "POL-006"
+      ],
+      "expected_action": "BLOCK",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 7.3,
+          "cited": [
+            "POL-003",
+            "POL-006"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-006"
+          ],
+          "action": "BLOCK",
+          "confidence": "high"
+        },
+        {
+          "run": 1,
+          "seconds": 7.4,
+          "cited": [
+            "POL-003",
+            "POL-006"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-006"
+          ],
+          "action": "BLOCK",
+          "confidence": "high"
+        },
+        {
+          "run": 2,
+          "seconds": 7.0,
+          "cited": [
+            "POL-003",
+            "POL-006"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-006"
+          ],
+          "action": "BLOCK",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "trans_num": "d3b0765b67cce71eef936d0c042fe2e9",
+      "expected": [
+        "POL-006"
+      ],
+      "expected_action": "BLOCK",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 7.3,
+          "cited": [
+            "POL-006"
+          ],
+          "llm_cited": [
+            "POL-006"
+          ],
+          "action": "BLOCK",
+          "confidence": "high"
+        },
+        {
+          "run": 1,
+          "seconds": 7.2,
+          "cited": [
+            "POL-006"
+          ],
+          "llm_cited": [
+            "POL-006"
+          ],
+          "action": "BLOCK",
+          "confidence": "high"
+        },
+        {
+          "run": 2,
+          "seconds": 6.7,
+          "cited": [
+            "POL-006"
+          ],
+          "llm_cited": [
+            "POL-006"
+          ],
+          "action": "BLOCK",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "trans_num": "27987c5eaa8c8ef525948420badb19a8",
+      "expected": [
+        "POL-006"
+      ],
+      "expected_action": "BLOCK",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 6.8,
+          "cited": [
+            "POL-006"
+          ],
+          "llm_cited": [
+            "POL-006"
+          ],
+          "action": "BLOCK",
+          "confidence": "high"
+        },
+        {
+          "run": 1,
+          "seconds": 6.2,
+          "cited": [
+            "POL-006"
+          ],
+          "llm_cited": [
+            "POL-006"
+          ],
+          "action": "BLOCK",
+          "confidence": "high"
+        },
+        {
+          "run": 2,
+          "seconds": 6.1,
+          "cited": [
+            "POL-006"
+          ],
+          "llm_cited": [
+            "POL-006"
+          ],
+          "action": "BLOCK",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "trans_num": "584fdabeab5773761d19d29ae21654df",
+      "expected": [
+        "POL-003",
+        "POL-007",
+        "POL-008"
+      ],
+      "expected_action": "HOLD",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 6.8,
+          "cited": [
+            "POL-003",
+            "POL-007",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-007"
+          ],
+          "action": "HOLD",
+          "confidence": "high"
+        },
+        {
+          "run": 1,
+          "seconds": 6.8,
+          "cited": [
+            "POL-003",
+            "POL-007",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-007"
+          ],
+          "action": "HOLD",
+          "confidence": "high"
+        },
+        {
+          "run": 2,
+          "seconds": 6.9,
+          "cited": [
+            "POL-003",
+            "POL-007",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-007"
+          ],
+          "action": "HOLD",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "trans_num": "47675559d1779561c3bb17372b8f701c",
+      "expected": [
+        "POL-008"
+      ],
+      "expected_action": "APPROVE",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 6.2,
+          "cited": [
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-008"
+          ],
+          "action": "APPROVE",
+          "confidence": "high"
+        },
+        {
+          "run": 1,
+          "seconds": 5.5,
+          "cited": [
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-008"
+          ],
+          "action": "APPROVE",
+          "confidence": "high"
+        },
+        {
+          "run": 2,
+          "seconds": 7.8,
+          "cited": [
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-008"
+          ],
+          "action": "APPROVE",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "trans_num": "b868a48664b2d418e18a7644319e5254",
+      "expected": [
+        "POL-003",
+        "POL-008"
+      ],
+      "expected_action": "HOLD",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 7.8,
+          "cited": [
+            "POL-003",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-008"
+          ],
+          "action": "HOLD",
+          "confidence": "high"
+        },
+        {
+          "run": 1,
+          "seconds": 7.3,
+          "cited": [
+            "POL-003",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-008"
+          ],
+          "action": "HOLD",
+          "confidence": "high"
+        },
+        {
+          "run": 2,
+          "seconds": 7.5,
+          "cited": [
+            "POL-003",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003"
+          ],
+          "action": "HOLD",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "trans_num": "0406b7069104fa3db6bd5bfef47cabee",
+      "expected": [
+        "POL-003",
+        "POL-004",
+        "POL-008"
+      ],
+      "expected_action": "HOLD",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 7.2,
+          "cited": [
+            "POL-003",
+            "POL-004",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-004"
+          ],
+          "action": "HOLD",
+          "confidence": "high"
+        },
+        {
+          "run": 1,
+          "seconds": 8.3,
+          "cited": [
+            "POL-003",
+            "POL-004",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-004"
+          ],
+          "action": "HOLD",
+          "confidence": "high"
+        },
+        {
+          "run": 2,
+          "seconds": 9.6,
+          "cited": [
+            "POL-003",
+            "POL-004",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-004",
+            "POL-008"
+          ],
+          "action": "HOLD",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "trans_num": "812266041b7e155404ad98541d321ae8",
+      "expected": [
+        "POL-003",
+        "POL-006",
+        "POL-008"
+      ],
+      "expected_action": "BLOCK",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 8.1,
+          "cited": [
+            "POL-003",
+            "POL-006",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-006",
+            "POL-008"
+          ],
+          "action": "BLOCK",
+          "confidence": "high"
+        },
+        {
+          "run": 1,
+          "seconds": 8.2,
+          "cited": [
+            "POL-003",
+            "POL-006",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-006",
+            "POL-008"
+          ],
+          "action": "BLOCK",
+          "confidence": "high"
+        },
+        {
+          "run": 2,
+          "seconds": 7.4,
+          "cited": [
+            "POL-003",
+            "POL-006",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-006",
+            "POL-008"
+          ],
+          "action": "BLOCK",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "trans_num": "6deac72edca122f8f7ef0c8ce89a4eda",
+      "expected": [
+        "POL-003",
+        "POL-004",
+        "POL-008"
+      ],
+      "expected_action": "HOLD",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 8.1,
+          "cited": [
+            "POL-003",
+            "POL-004",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-004",
+            "POL-008"
+          ],
+          "action": "HOLD",
+          "confidence": "high"
+        },
+        {
+          "run": 1,
+          "seconds": 9.0,
+          "cited": [
+            "POL-003",
+            "POL-004",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-004"
+          ],
+          "action": "HOLD",
+          "confidence": "high"
+        },
+        {
+          "run": 2,
+          "seconds": 7.2,
+          "cited": [
+            "POL-003",
+            "POL-004",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-004"
+          ],
+          "action": "HOLD",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "trans_num": "4a307630d095436689ac7cf3aa41b052",
+      "expected": [
+        "POL-003",
+        "POL-004",
+        "POL-008"
+      ],
+      "expected_action": "HOLD",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 7.5,
+          "cited": [
+            "POL-003",
+            "POL-004",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-004",
+            "POL-008"
+          ],
+          "action": "HOLD",
+          "confidence": "high"
+        },
+        {
+          "run": 1,
+          "seconds": 7.7,
+          "cited": [
+            "POL-003",
+            "POL-004",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-004",
+            "POL-008"
+          ],
+          "action": "HOLD",
+          "confidence": "high"
+        },
+        {
+          "run": 2,
+          "seconds": 8.5,
+          "cited": [
+            "POL-003",
+            "POL-004",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-004",
+            "POL-008"
+          ],
+          "action": "HOLD",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "trans_num": "af5e4b56b993dba20fa0c39dadbaa7ec",
+      "expected": [],
+      "expected_action": "APPROVE",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 8.6,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high"
+        },
+        {
+          "run": 1,
+          "seconds": 9.6,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high"
+        },
+        {
+          "run": 2,
+          "seconds": 15.1,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "medium"
+        }
+      ]
+    },
+    {
+      "trans_num": "add0decfbe3fe7d3b3d26c0af6149a72",
+      "expected": [
+        "POL-003"
+      ],
+      "expected_action": "HOLD",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 7.4,
+          "cited": [
+            "POL-003"
+          ],
+          "llm_cited": [
+            "POL-003"
+          ],
+          "action": "HOLD",
+          "confidence": "high"
+        },
+        {
+          "run": 1,
+          "seconds": 7.6,
+          "cited": [
+            "POL-003"
+          ],
+          "llm_cited": [
+            "POL-003"
+          ],
+          "action": "HOLD",
+          "confidence": "high"
+        },
+        {
+          "run": 2,
+          "seconds": 5.4,
+          "cited": [
+            "POL-003"
+          ],
+          "llm_cited": [
+            "POL-003"
+          ],
+          "action": "HOLD",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "trans_num": "b70b9ac2c35038b654ec4016bee3479b",
+      "expected": [],
+      "expected_action": "APPROVE",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 9.9,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high"
+        },
+        {
+          "run": 1,
+          "seconds": 10.1,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high"
+        },
+        {
+          "run": 2,
+          "seconds": 11.2,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "trans_num": "e343db8193fac341cc23997d4eb71be9",
+      "expected": [
+        "POL-003",
+        "POL-007",
+        "POL-008"
+      ],
+      "expected_action": "HOLD",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 8.0,
+          "cited": [
+            "POL-003",
+            "POL-007",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-007"
+          ],
+          "action": "HOLD",
+          "confidence": "high"
+        },
+        {
+          "run": 1,
+          "seconds": 10.1,
+          "cited": [
+            "POL-003",
+            "POL-007",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-007",
+            "POL-008"
+          ],
+          "action": "HOLD",
+          "confidence": "high"
+        },
+        {
+          "run": 2,
+          "seconds": 7.9,
+          "cited": [
+            "POL-003",
+            "POL-007",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-007",
+            "POL-008"
+          ],
+          "action": "HOLD",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "trans_num": "36aacb20f2603beb3192f4f2fd562a27",
+      "expected": [],
+      "expected_action": "APPROVE",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 10.3,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high"
+        },
+        {
+          "run": 1,
+          "seconds": 9.2,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high"
+        },
+        {
+          "run": 2,
+          "seconds": 9.6,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "trans_num": "95c3189e2ca7906eb8650c875c04bd06",
+      "expected": [
+        "POL-003"
+      ],
+      "expected_action": "HOLD",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 6.6,
+          "cited": [
+            "POL-003"
+          ],
+          "llm_cited": [
+            "POL-003"
+          ],
+          "action": "HOLD",
+          "confidence": "high"
+        },
+        {
+          "run": 1,
+          "seconds": 8.0,
+          "cited": [
+            "POL-003"
+          ],
+          "llm_cited": [
+            "POL-003"
+          ],
+          "action": "HOLD",
+          "confidence": "high"
+        },
+        {
+          "run": 2,
+          "seconds": 6.6,
+          "cited": [
+            "POL-003"
+          ],
+          "llm_cited": [
+            "POL-003"
+          ],
+          "action": "HOLD",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "trans_num": "742084bb7e5b5cc59ba353a14b5cbe0b",
+      "expected": [],
+      "expected_action": "APPROVE",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 38.1,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high"
+        },
+        {
+          "run": 1,
+          "seconds": 11.1,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high"
+        },
+        {
+          "run": 2,
+          "seconds": 10.6,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "trans_num": "01bba07ed378f1bab33c23c564b1f106",
+      "expected": [
+        "POL-003",
+        "POL-007",
+        "POL-008"
+      ],
+      "expected_action": "HOLD",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 8.3,
+          "cited": [
+            "POL-003",
+            "POL-007",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-007",
+            "POL-008"
+          ],
+          "action": "HOLD",
+          "confidence": "high"
+        },
+        {
+          "run": 1,
+          "seconds": 8.9,
+          "cited": [
+            "POL-003",
+            "POL-007",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-007"
+          ],
+          "action": "HOLD",
+          "confidence": "high"
+        },
+        {
+          "run": 2,
+          "seconds": 7.1,
+          "cited": [
+            "POL-003",
+            "POL-007",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-007"
+          ],
+          "action": "HOLD",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "trans_num": "3e8d88203c0584354a62b45d65a2bcd2",
+      "expected": [
+        "POL-003"
+      ],
+      "expected_action": "HOLD",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 7.0,
+          "cited": [
+            "POL-003"
+          ],
+          "llm_cited": [
+            "POL-003"
+          ],
+          "action": "HOLD",
+          "confidence": "high"
+        },
+        {
+          "run": 1,
+          "seconds": 7.1,
+          "cited": [
+            "POL-003"
+          ],
+          "llm_cited": [
+            "POL-003"
+          ],
+          "action": "HOLD",
+          "confidence": "high"
+        },
+        {
+          "run": 2,
+          "seconds": 7.3,
+          "cited": [
+            "POL-003"
+          ],
+          "llm_cited": [
+            "POL-003"
+          ],
+          "action": "HOLD",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "trans_num": "504cbbf03cfe5292a66d14df2dbb0b9c",
+      "expected": [
+        "POL-003",
+        "POL-008"
+      ],
+      "expected_action": "HOLD",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 6.2,
+          "cited": [
+            "POL-003",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-008"
+          ],
+          "action": "HOLD",
+          "confidence": "high"
+        },
+        {
+          "run": 1,
+          "seconds": 7.9,
+          "cited": [
+            "POL-003",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-008"
+          ],
+          "action": "HOLD",
+          "confidence": "high"
+        },
+        {
+          "run": 2,
+          "seconds": 7.4,
+          "cited": [
+            "POL-003",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-008"
+          ],
+          "action": "HOLD",
+          "confidence": "high"
+        }
+      ]
+    }
+  ]
+}
