@@ -133,3 +133,24 @@ def add_met_policies(
     ]
     updated = output.model_copy(update={"cited_policies": [*output.cited_policies, *added]})
     return updated, [c.policy_id for c in missing]
+
+
+def drop_unmet_policies(
+    output: Investigation, checks: list[PolicyCheck]
+) -> tuple[Investigation, list[str]]:
+    """Remove cited condition policies the checks mark as not met. Returns the output and the IDs removed."""
+    unmet = {c.policy_id for c in checks if not c.met}
+    removed = [p.policy_id for p in output.cited_policies if p.policy_id in unmet]
+    if not removed:
+        return output, []
+    kept = [p for p in output.cited_policies if p.policy_id not in unmet]
+    return output.model_copy(update={"cited_policies": kept}), removed
+
+
+def align_citations(
+    output: Investigation, checks: list[PolicyCheck]
+) -> tuple[Investigation, list[str], list[str]]:
+    """Make the citations match the checks. Returns the output, the IDs added, and the IDs removed."""
+    output, removed = drop_unmet_policies(output, checks)
+    output, added = add_met_policies(output, checks)
+    return output, added, removed

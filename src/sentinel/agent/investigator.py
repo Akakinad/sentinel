@@ -10,7 +10,7 @@ from pydantic_ai import Agent, ModelRetry, RunContext
 
 from sentinel.agent.policy_checks import (
     PolicyCheck,
-    add_met_policies,
+    align_citations,
     check_policies,
     format_checks,
 )
@@ -92,8 +92,8 @@ def _case_context(conn: sqlite3.Connection, tx: dict, index_dir: Path) -> CaseCo
 def _to_report(
     output: Investigation, tx: dict, score: float, checks: list[PolicyCheck]
 ) -> RiskReport:
-    """Add met policies the LLM forgot, then our own facts, to the LLM's investigation."""
-    output, added = add_met_policies(output, checks)
+    """Align the LLM's citations with the policy checks, then add our own facts."""
+    output, added, removed = align_citations(output, checks)
     return RiskReport(
         **output.model_dump(),
         transaction_id=tx["trans_num"],
@@ -101,6 +101,7 @@ def _to_report(
         model=MODEL_NAME,
         agent_version=AGENT_VERSION,
         system_added_policies=added,
+        system_removed_policies=removed,
     )
 
 

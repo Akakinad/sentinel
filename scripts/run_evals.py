@@ -71,7 +71,9 @@ def run_case(conn, booster, metadata, case: dict, runs: int) -> list[dict]:
             results.append({"run": i, "error": f"{type(exc).__name__}: {exc}"})
             continue
         cited = {p.policy_id for p in report.cited_policies} & CONDITION_POLICIES
-        llm_cited = cited - set(report.system_added_policies)
+        llm_cited = (cited - set(report.system_added_policies)) | (
+            set(report.system_removed_policies) & CONDITION_POLICIES
+        )
         results.append(
             {
                 "run": i,
@@ -87,7 +89,7 @@ def run_case(conn, booster, metadata, case: dict, runs: int) -> list[dict]:
 
 def summarise(cases: list[dict]) -> dict:
     hits = misses = extras = correct = ok = errors = stable = 0
-    llm_hits = llm_misses = 0
+    llm_hits = llm_misses = llm_extras = 0
     policy_expected, policy_found, llm_found, actions = Counter(), Counter(), Counter(), Counter()
     for case in cases:
         expected = set(case["expected"])
@@ -101,6 +103,7 @@ def summarise(cases: list[dict]) -> dict:
             extras += len(cited - expected)
             llm_hits += len(llm_cited & expected)
             llm_misses += len(expected - llm_cited)
+            llm_extras += len(llm_cited - expected)
             ok += 1
             correct += r["action"] == case["expected_action"]
             actions[f"{case['expected_action']} -> {r['action']}"] += 1
@@ -116,6 +119,7 @@ def summarise(cases: list[dict]) -> dict:
         "policy_recall": ratio(hits, hits + misses),
         "llm_policy_recall": ratio(llm_hits, llm_hits + llm_misses),
         "policy_precision": ratio(hits, hits + extras),
+        "llm_policy_precision": ratio(llm_hits, llm_hits + llm_extras),
         "action_accuracy": ratio(correct, ok),
         "stable_cases": f"{stable}/{len(cases)}",
         "per_policy_recall": {

@@ -58,3 +58,8 @@ class RiskReport(Investigation):
     agent_version: str | None = None
     # Met policies the LLM forgot to cite, added by code (see add_met_policies).
     system_added_policies: list[str] = Field(default_factory=list)
+    # Cited condition policies the checks mark as not met, removed by code.
+    system_removed_policies: list[str] = Field(default_factory=list)
+    # Unlike Investigation (the LLM must cite at least one), a final report may cite none:
+    # code removes every unmet citation, and "no policy conditions met" is an honest result.
+    cited_policies: list[CitedPolicy]
