@@ -25,11 +25,29 @@ def test_version_is_deterministic():
         {"retries": AGENT.retries + 1},
         {"tool_descriptions": {**AGENT.tool_descriptions, "search_policies": "changed"}},
         {"policy_manual": AGENT.policy_manual + "\n"},
+        {
+            "agent_sources": {
+                **AGENT.agent_sources,
+                "investigator.py": AGENT.agent_sources["investigator.py"] + "\n# changed",
+            }
+        },
     ],
-    ids=["instructions", "model", "retries", "tool_descriptions", "policy_manual"],
+    ids=[
+        "instructions",
+        "model",
+        "retries",
+        "tool_descriptions",
+        "policy_manual",
+        "investigator_source",
+    ],
 )
 def test_any_change_gives_a_new_version(change):
     assert dataclasses.replace(AGENT, **change).version() != AGENT_VERSION
+
+
+def test_every_agent_file_is_covered():
+    expected = {"instructions.py", "investigator.py", "policy_checks.py", "schema.py", "tools.py"}
+    assert expected <= set(AGENT.agent_sources)
 
 
 def test_definition_is_frozen():
