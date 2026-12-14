@@ -1,9 +1,13 @@
-"""Drift report: each month of the replay period compared with the training data.
+"""Drift report: each month of the replay period compared with two baselines.
 
-Reference is the training period (2019). For every month from July 2020 it shows
-the PSI of each model feature and of the model score (no labels needed), then the
-fraud rate and the model's performance on that month (labels needed: in
-production these arrive weeks later, once fraud is confirmed).
+Table 1 compares every month from July 2020 with the whole training period (2019): the
+PSI of each model feature and of the model score (no labels needed), then the fraud rate
+and the model's performance on that month (labels needed: in production these arrive
+weeks later, once fraud is confirmed).
+
+Table 2 compares every month with the same calendar month of 2019 (seasonal baseline).
+High PSI in table 1 but low in table 2 means a seasonal pattern that recurs every year,
+such as holiday shopping; high in both means real drift.
 
 Usage:
     uv run python scripts/drift_report.py
@@ -46,6 +50,7 @@ def main() -> None:
     print("Loading data and building features ...")
     features = build_features(load_raw())
     reference = split_by_time(features)["train"]
+    ref_months = pd.to_datetime(reference[TIME_COL]).dt.month
     times = pd.to_datetime(features[TIME_COL])
     replay = features[times >= REPLAY_START]
 
@@ -53,7 +58,7 @@ def main() -> None:
     reference_scores = booster.predict(reference[FEATURE_COLUMNS])
     months = pd.to_datetime(replay[TIME_COL]).dt.to_period("M")
 
-    report = {}
+    report, seasonal = {}, {}
     for month, current in replay.groupby(months):
         scores = booster.predict(current[FEATURE_COLUMNS])
         fraud = current[TARGET_COL].to_numpy() == 1
@@ -68,18 +73,31 @@ def main() -> None:
         )
         column["transactions"] = len(current)
         report[str(month)] = column
+
+        # Seasonal baseline: the same calendar month of the training year.
+        same_month = reference[ref_months == month.month]
+        last_year = {name: feature_psi(same_month[name], current[name]) for name in FEATURE_COLUMNS}
+        last_year["model_score"] = psi(booster.predict(same_month[FEATURE_COLUMNS]), scores)
+        seasonal[str(month)] = last_year
     table = pd.DataFrame(report)
+    seasonal_table = pd.DataFrame(seasonal)
 
     print(f"\nReference: training period, fraud rate {100 * reference[TARGET_COL].mean():.2f}%")
     print(f"Thresholds: investigate from {low:.3f}, block from {high:.3f}")
     print("PSI: below 0.1 stable, 0.1-0.25 moderate, above 0.25 significant\n")
+    print("Table 1: each month vs the whole training year")
     with np.errstate(invalid="ignore"):
         print(table.round(3).to_string())
+    print("\nTable 2: each month vs the same month of the training year (seasonal baseline)")
+    print(seasonal_table.round(3).to_string())
 
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
-    out = RESULTS_DIR / f"{datetime.now():%Y%m%d-%H%M}_drift.csv"
+    stamp = f"{datetime.now():%Y%m%d-%H%M}"
+    out = RESULTS_DIR / f"{stamp}_drift.csv"
+    seasonal_out = RESULTS_DIR / f"{stamp}_drift_seasonal.csv"
     table.to_csv(out)
-    print(f"\nSaved {out.relative_to(PROJECT_ROOT)}")
+    seasonal_table.to_csv(seasonal_out)
+    print(f"\nSaved {out.relative_to(PROJECT_ROOT)} and {seasonal_out.relative_to(PROJECT_ROOT)}")
 
 
 if __name__ == "__main__":
