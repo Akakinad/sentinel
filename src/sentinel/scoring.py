@@ -35,7 +35,7 @@ def score_transaction(
     row = build_online_features(conn, tx)
     score = float(booster.predict(row[FEATURE_COLUMNS])[0])
     zone = assign_zone(score, metadata["low_threshold"], metadata["high_threshold"])
-    zone, rule = apply_guardrails(float(tx["amt"]), zone)
+    zone, rule = apply_guardrails(float(tx["amt"]), zone, metadata["large_amount"])
     return {
         "trans_num": tx["trans_num"],
         "score": score,

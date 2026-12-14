@@ -9,6 +9,7 @@ from sklearn.metrics import average_precision_score
 from sentinel.data_sources import MODEL_DIR, load_raw
 from sentinel.features.pipeline import CATEGORIES, FEATURE_COLUMNS, build_features
 from sentinel.model.artifacts import save_model
+from sentinel.model.guardrails import large_amount_threshold
 from sentinel.model.split import SPLITS, split_by_time
 from sentinel.model.thresholds import choose_thresholds
 from sentinel.model.tracking import log_results, training_run
@@ -32,10 +33,13 @@ def main() -> None:
         val_scores = booster.predict(validate[FEATURE_COLUMNS])
         test_scores = booster.predict(test[FEATURE_COLUMNS])
         low, high = choose_thresholds(validate[TARGET_COL], val_scores)
+        # The guardrail comes from the training split only, like everything the model learns.
+        large_amount = large_amount_threshold(train.loc[train[TARGET_COL] == 1, "amt"])
 
         metadata = {
             "low_threshold": low,
             "high_threshold": high,
+            "large_amount": large_amount,
             "feature_columns": FEATURE_COLUMNS,
             "categories": CATEGORIES,
             "best_iteration": int(booster.best_iteration),
@@ -50,13 +54,15 @@ def main() -> None:
         save_model(booster, metadata, MODEL_DIR)
 
         print("6/6 Recording the results in MLflow ...")
-        log_results({**BASE_PARAMS, "random_seed": RANDOM_SEED}, metadata, MODEL_DIR)
+        params = {**BASE_PARAMS, "random_seed": RANDOM_SEED, "large_amount": large_amount}
+        log_results(params, metadata, MODEL_DIR)
 
     print(f"Done. Saved to {MODEL_DIR}, MLflow run {run.info.run_id}")
     for key in (
         "best_iteration",
         "low_threshold",
         "high_threshold",
+        "large_amount",
         "validation_pr_auc",
         "test_pr_auc",
     ):
