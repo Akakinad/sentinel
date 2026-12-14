@@ -41,6 +41,7 @@ investigator = Agent(
     output_type=AGENT.output_type,
     instructions=AGENT.instructions,
     retries=AGENT.retries,
+    defer_model_check=True,
 )
 
 
