@@ -1,4 +1,9 @@
-"""The investigator agent, built from its AgentDefinition (see agent/version.py)."""
+"""The investigator agent, built from its AgentDefinition (see agent/version.py).
+
+Policies reach the agent through two channels. Condition policies (POL-003 to POL-009)
+are decided by code: the met ones are put into the prompt in full. Every other policy
+(score bands and procedural guidance) is found by search.
+"""
 
 import sqlite3
 from dataclasses import dataclass, field
@@ -12,7 +17,7 @@ from sentinel.agent.policy_checks import (
     PolicyCheck,
     align_citations,
     check_policies,
-    format_checks,
+    format_policy_context,
 )
 from sentinel.agent.schema import Investigation, RiskReport, Search
 from sentinel.agent.tools import clean_merchant, customer_history_summary, policy_search
@@ -22,7 +27,11 @@ from sentinel.rag.policies import load_policies
 
 load_dotenv()
 MODEL_NAME = AGENT.model
-KNOWN_POLICY_IDS = {p.policy_id for p in load_policies(POLICY_MANUAL_PATH)}
+POLICIES = load_policies(POLICY_MANUAL_PATH)
+KNOWN_POLICY_IDS = {p.policy_id for p in POLICIES}
+CONDITION_POLICIES = {f"POL-00{n}" for n in range(3, 10)}  # decided by check_policies
+SEARCHABLE_POLICIES = KNOWN_POLICY_IDS - CONDITION_POLICIES  # found by search
+SEARCH_RESULTS = 3
 
 
 @dataclass
@@ -53,7 +62,8 @@ def get_customer_history(ctx: RunContext[CaseContext]) -> dict:
 
 @investigator.tool(description=AGENT.tool_descriptions["search_policies"])
 def search_policies(ctx: RunContext[CaseContext], description: str) -> list[dict]:
-    results = policy_search(description, ctx.deps.index_dir)
+    ranked = policy_search(description, ctx.deps.index_dir, k=len(POLICIES))
+    results = [r for r in ranked if r["policy_id"] in SEARCHABLE_POLICIES][:SEARCH_RESULTS]
     ctx.deps.searches.append(Search(query=description, results=[r["policy_id"] for r in results]))
     return results
 
@@ -135,5 +145,5 @@ async def ainvestigate(
 
 
 def case_prompt(tx: dict, score: float, features: dict, checks: list[PolicyCheck]) -> str:
-    """What the agent receives: the case facts plus the computed policy checks."""
-    return describe_case(tx, score, features) + "\n\n" + format_checks(checks)
+    """What the agent receives: the case facts plus the policy context (channel 1)."""
+    return describe_case(tx, score, features) + "\n\n" + format_policy_context(checks, POLICIES)

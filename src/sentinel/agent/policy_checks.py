@@ -12,6 +12,7 @@ from datetime import datetime, timedelta
 import pandas as pd
 
 from sentinel.agent.schema import CitedPolicy, Investigation
+from sentinel.rag.policies import Policy
 from sentinel.storage.history import TABLE, TIME_COL, TIME_FORMAT
 
 RATIO_THRESHOLD = 5.0  # POL-003: 5x the 30-day average or more
@@ -154,3 +155,25 @@ def align_citations(
     output, removed = drop_unmet_policies(output, checks)
     output, added = add_met_policies(output, checks)
     return output, added, removed
+
+
+def format_policy_context(checks: list[PolicyCheck], policies: list[Policy]) -> str:
+    """Channel 1: met condition policies in full, with why they are met; unmet ones in one line."""
+    by_id = {p.policy_id: p for p in policies}
+    met = [c for c in checks if c.met]
+    unmet = [c for c in checks if not c.met]
+    lines = ["Condition policies that are met (computed by the system; cite every one):"]
+    if not met:
+        lines.append("- none")
+    for check in met:
+        policy = by_id[check.policy_id]
+        lines += [
+            f"- {check.policy_id} {policy.title}",
+            f"  Policy text: {' '.join(policy.text.split())}",
+            f"  Why it is met: {check.detail}",
+        ]
+    lines.append(
+        "Condition policies checked and not met (do not cite; mention relevant ones in the summary):"
+    )
+    lines += [f"- {c.policy_id} not met: {c.detail}" for c in unmet]
+    return "\n".join(lines)
