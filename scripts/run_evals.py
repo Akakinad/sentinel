@@ -82,6 +82,7 @@ def run_case(conn, booster, metadata, case: dict, runs: int) -> list[dict]:
                 "llm_cited": sorted(llm_cited),
                 "action": report.recommended_action,
                 "confidence": report.confidence,
+                "searches": [s.model_dump() for s in report.searches],
             }
         )
     return results

@@ -1,7 +1,7 @@
 """The investigator agent, built from its AgentDefinition (see agent/version.py)."""
 
 import sqlite3
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 import pandas as pd
@@ -14,7 +14,7 @@ from sentinel.agent.policy_checks import (
     check_policies,
     format_checks,
 )
-from sentinel.agent.schema import Investigation, RiskReport
+from sentinel.agent.schema import Investigation, RiskReport, Search
 from sentinel.agent.tools import clean_merchant, customer_history_summary, policy_search
 from sentinel.agent.version import AGENT, AGENT_VERSION
 from sentinel.data_sources import POLICY_MANUAL_PATH
@@ -33,6 +33,7 @@ class CaseContext:
     index_dir: Path
     cc_num: int
     transaction_time: str
+    searches: list[Search] = field(default_factory=list)  # filled by the search tool
 
 
 investigator = Agent(
@@ -41,7 +42,7 @@ investigator = Agent(
     output_type=AGENT.output_type,
     instructions=AGENT.instructions,
     retries=AGENT.retries,
-    defer_model_check=True,
+    defer_model_check=True,  # create the OpenAI client at the first run, not at import
 )
 
 
@@ -52,7 +53,9 @@ def get_customer_history(ctx: RunContext[CaseContext]) -> dict:
 
 @investigator.tool(description=AGENT.tool_descriptions["search_policies"])
 def search_policies(ctx: RunContext[CaseContext], description: str) -> list[dict]:
-    return policy_search(description, ctx.deps.index_dir)
+    results = policy_search(description, ctx.deps.index_dir)
+    ctx.deps.searches.append(Search(query=description, results=[r["policy_id"] for r in results]))
+    return results
 
 
 @investigator.output_validator
@@ -91,7 +94,11 @@ def _case_context(conn: sqlite3.Connection, tx: dict, index_dir: Path) -> CaseCo
 
 
 def _to_report(
-    output: Investigation, tx: dict, score: float, checks: list[PolicyCheck]
+    output: Investigation,
+    tx: dict,
+    score: float,
+    checks: list[PolicyCheck],
+    searches: list[Search],
 ) -> RiskReport:
     """Align the LLM's citations with the policy checks, then add our own facts."""
     output, added, removed = align_citations(output, checks)
@@ -103,6 +110,7 @@ def _to_report(
         agent_version=AGENT_VERSION,
         system_added_policies=added,
         system_removed_policies=removed,
+        searches=searches,
     )
 
 
@@ -111,10 +119,9 @@ def investigate(
 ) -> RiskReport:
     """Run the agent on one case (scripts)."""
     checks = check_policies(conn, tx)
-    result = investigator.run_sync(
-        case_prompt(tx, score, features, checks), deps=_case_context(conn, tx, index_dir)
-    )
-    return _to_report(result.output, tx, score, checks)
+    deps = _case_context(conn, tx, index_dir)
+    result = investigator.run_sync(case_prompt(tx, score, features, checks), deps=deps)
+    return _to_report(result.output, tx, score, checks, deps.searches)
 
 
 async def ainvestigate(
@@ -122,10 +129,9 @@ async def ainvestigate(
 ) -> RiskReport:
     """Run the agent on one case (notebooks and the async API)."""
     checks = check_policies(conn, tx)
-    result = await investigator.run(
-        case_prompt(tx, score, features, checks), deps=_case_context(conn, tx, index_dir)
-    )
-    return _to_report(result.output, tx, score, checks)
+    deps = _case_context(conn, tx, index_dir)
+    result = await investigator.run(case_prompt(tx, score, features, checks), deps=deps)
+    return _to_report(result.output, tx, score, checks, deps.searches)
 
 
 def case_prompt(tx: dict, score: float, features: dict, checks: list[PolicyCheck]) -> str:

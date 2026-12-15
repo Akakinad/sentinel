@@ -48,6 +48,13 @@ class Investigation(BaseModel):
     )
 
 
+class Search(BaseModel):
+    """One policy search the agent made, and the policy IDs it got back, in rank order."""
+
+    query: str
+    results: list[str]
+
+
 class RiskReport(Investigation):
     """The final report: the LLM's investigation plus facts from our own system."""
 
@@ -63,3 +70,5 @@ class RiskReport(Investigation):
     # Unlike Investigation (the LLM must cite at least one), a final report may cite none:
     # code removes every unmet citation, and "no policy conditions met" is an honest result.
     cited_policies: list[CitedPolicy]
+    # Every policy search the agent made in this investigation: an audit trail (POL-012).
+    searches: list[Search] = Field(default_factory=list)
