@@ -1,0 +1,1448 @@
+{
+  "created": "2026-12-15T01:14:28",
+  "model": "gpt-6-luna",
+  "agent_version": "cc65b596dcd3",
+  "git_commit": "99e73ec",
+  "cases_file": "evals/gold_cases.csv",
+  "runs_per_case": 3,
+  "summary": {
+    "runs_ok": 45,
+    "runs_failed": 0,
+    "policy_recall": 1.0,
+    "llm_policy_recall": 0.931,
+    "policy_precision": 1.0,
+    "llm_policy_precision": 0.976,
+    "action_accuracy": 1.0,
+    "stable_cases": "15/15",
+    "per_policy_recall": {
+      "POL-003": "27/27",
+      "POL-004": "9/9",
+      "POL-006": "12/12",
+      "POL-007": "15/15",
+      "POL-008": "24/24"
+    },
+    "llm_per_policy_recall": {
+      "POL-003": "27/27",
+      "POL-004": "9/9",
+      "POL-006": "12/12",
+      "POL-007": "15/15",
+      "POL-008": "18/24"
+    },
+    "actions_expected_vs_given": {
+      "APPROVE -> APPROVE": 18,
+      "BLOCK -> BLOCK": 12,
+      "HOLD -> HOLD": 15
+    }
+  },
+  "cases": [
+    {
+      "trans_num": "3b7c2e0642a93162b762e06b1f619a88",
+      "expected": [
+        "POL-003",
+        "POL-007",
+        "POL-008"
+      ],
+      "expected_action": "HOLD",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 11.9,
+          "cited": [
+            "POL-003",
+            "POL-007",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-007",
+            "POL-008"
+          ],
+          "action": "HOLD",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Online misc_net transaction at 01:43 for $579.55, 8.8x the customer's 30-day average; 9 purchases in prior 24 hours, one in prior hour, and three earlier purchases at least 80% of this amount.",
+              "results": [
+                "POL-004",
+                "POL-003",
+                "POL-007",
+                "POL-006",
+                "POL-008"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 1,
+          "seconds": 9.1,
+          "cited": [
+            "POL-003",
+            "POL-007",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-007",
+            "POL-008"
+          ],
+          "action": "HOLD",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Online misc_net purchase of $579.55 at 01:43, unusually high at 8.8x the customer's 30-day average, with 9 purchases in the prior 24 hours and only 1 in the prior hour.",
+              "results": [
+                "POL-004",
+                "POL-003",
+                "POL-007",
+                "POL-006",
+                "POL-008"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "seconds": 8.4,
+          "cited": [
+            "POL-003",
+            "POL-007",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-007",
+            "POL-008"
+          ],
+          "action": "HOLD",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Online misc_net purchase of $579.55 at 01:43, 8.8x customer's 30-day average; 9 purchases in prior 24 hours and one in prior hour.",
+              "results": [
+                "POL-004",
+                "POL-003",
+                "POL-007",
+                "POL-006",
+                "POL-008"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trans_num": "c41ee8fafceb3d02a63ef5f5a988f5f2",
+      "expected": [
+        "POL-003",
+        "POL-007",
+        "POL-008"
+      ],
+      "expected_action": "HOLD",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 7.7,
+          "cited": [
+            "POL-003",
+            "POL-007",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-007"
+          ],
+          "action": "HOLD",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Unusually large online shopping_net transaction at 03:52, 12.1x customer's 30-day average; no purchases in prior hour and three purchases in prior 24 hours. System checks indicate POL-003 and POL-007 met; POL-004, POL-005, POL-006 not met.",
+              "results": [
+                "POL-003",
+                "POL-004",
+                "POL-007",
+                "POL-006",
+                "POL-009"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 1,
+          "seconds": 7.6,
+          "cited": [
+            "POL-003",
+            "POL-007",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-007"
+          ],
+          "action": "HOLD",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Online shopping_net purchase of $1,001.99 at 03:52, 12.1x customer's 30-day average; 3 purchases in prior 24h and none in prior hour. Policy checks show unusually high amount and nighttime online transaction; check applicable thresholds.",
+              "results": [
+                "POL-004",
+                "POL-007",
+                "POL-003",
+                "POL-006",
+                "POL-011"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "seconds": 7.3,
+          "cited": [
+            "POL-003",
+            "POL-007",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-007"
+          ],
+          "action": "HOLD",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "High-value online shopping transaction at 03:52, 12.1x the customer's 30-day average, with 3 prior transactions in the last 24 hours; policy checks indicate amount-spike and late-night online thresholds are met.",
+              "results": [
+                "POL-007",
+                "POL-004",
+                "POL-003",
+                "POL-006",
+                "POL-005"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trans_num": "e985c1b0e669a1ffb36340e26aae1db1",
+      "expected": [],
+      "expected_action": "APPROVE",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 10.4,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Transaction is $7.49 misc_pos at 11:45; amount is 0.1x 30-day average; six purchases in previous 24 hours but none in previous hour, and no under-$5 charges in previous 24 hours. Assess relevant policy criteria.",
+              "results": [
+                "POL-003",
+                "POL-004",
+                "POL-006",
+                "POL-007",
+                "POL-008"
+              ]
+            },
+            {
+              "query": "No listed condition policies are met. Identify the procedural/default decision policy for approving a transaction when none of the hold or block criteria apply.",
+              "results": [
+                "POL-011",
+                "POL-012",
+                "POL-010",
+                "POL-003",
+                "POL-009"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 1,
+          "seconds": 11.6,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Small $7.49 in-person misc_pos transaction at 11:45, only 0.1x 30-day average; 6 purchases in prior 24 hours, none in prior hour, and 123 transactions in prior 30 days.",
+              "results": [
+                "POL-003",
+                "POL-004",
+                "POL-007",
+                "POL-006",
+                "POL-008"
+              ]
+            },
+            {
+              "query": "Procedural policy for approving transaction when none of the hold/block condition policies are met",
+              "results": [
+                "POL-011",
+                "POL-003",
+                "POL-012",
+                "POL-001",
+                "POL-009"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "seconds": 11.9,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "A $7.49 in-person misc_pos purchase at 11:45, 0.1x the 30-day average, with 6 purchases in the prior 24 hours but none in the prior hour; check applicable velocity or unusual-activity policies.",
+              "results": [
+                "POL-004",
+                "POL-003",
+                "POL-007",
+                "POL-006",
+                "POL-008"
+              ]
+            },
+            {
+              "query": "Procedural decision rule for a transaction when none of the checked risk policies are met; whether approve is the default action.",
+              "results": [
+                "POL-003",
+                "POL-010",
+                "POL-012",
+                "POL-001",
+                "POL-009"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trans_num": "e4cbf0662f78420f9ab1d2f54b436cdb",
+      "expected": [],
+      "expected_action": "APPROVE",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 11.9,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "In-person personal-care purchase of $18.74, 0.2x the 30-day average, with six card purchases in prior 24 hours but none in prior hour; check relevant frequency, amount, and anomaly policies.",
+              "results": [
+                "POL-006",
+                "POL-003",
+                "POL-004",
+                "POL-007",
+                "POL-009"
+              ]
+            },
+            {
+              "query": "No listed risk condition is met; identify the procedural policy for approving a transaction when fraud review checks are all not met.",
+              "results": [
+                "POL-012",
+                "POL-001",
+                "POL-008",
+                "POL-010",
+                "POL-003"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 1,
+          "seconds": 16.6,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "In-person personal_care purchase of $18.74 at 15:14, 0.2x the 30-day average; 0 purchases in prior hour but 6 purchases in prior 24 hours; assess frequency, amount, category, and small-charge patterns.",
+              "results": [
+                "POL-003",
+                "POL-004",
+                "POL-006",
+                "POL-007",
+                "POL-011"
+              ]
+            },
+            {
+              "query": "Ordinary in-person purchase with none of the checked hold/block policy conditions met; identify any default approval or procedural policy for transactions.",
+              "results": [
+                "POL-003",
+                "POL-004",
+                "POL-011",
+                "POL-009",
+                "POL-006"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "seconds": 13.2,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "In-person personal_care purchase of $18.74, only 0.2x the customer's 30-day average, at 15:14; no purchases in the prior hour but 6 in the prior 24 hours and 130 in the prior 30 days.",
+              "results": [
+                "POL-003",
+                "POL-004",
+                "POL-007",
+                "POL-006",
+                "POL-009"
+              ]
+            },
+            {
+              "query": "Procedural policy for approving a transaction when none of the review or blocking policy conditions are met",
+              "results": [
+                "POL-003",
+                "POL-011",
+                "POL-001",
+                "POL-012",
+                "POL-004"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trans_num": "c15f9e64da13f66c6889cd4a6c59c57b",
+      "expected": [
+        "POL-003",
+        "POL-006",
+        "POL-008"
+      ],
+      "expected_action": "BLOCK",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 19.6,
+          "cited": [
+            "POL-003",
+            "POL-006",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-006",
+            "POL-008"
+          ],
+          "action": "BLOCK",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Online shopping purchase of $728.74 is 9.1x the customer's 30-day average; one charge under $5 in the previous 24 hours, but no prior-hour purchases and transaction at 18:21. Check applicable amount-spike, small-charge-followed-by-large, online amount, time, category, and velocity policies.",
+              "results": [
+                "POL-004",
+                "POL-007",
+                "POL-003",
+                "POL-006",
+                "POL-011"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 1,
+          "seconds": 8.3,
+          "cited": [
+            "POL-003",
+            "POL-006",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-006",
+            "POL-008"
+          ],
+          "action": "BLOCK",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Online shopping_net purchase of $728.74, 9.1x the 30-day average, with one charge under $5 in the prior 24 hours; 4 purchases in prior 24 hours, none in prior hour.",
+              "results": [
+                "POL-004",
+                "POL-007",
+                "POL-003",
+                "POL-006",
+                "POL-011"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "seconds": 10.5,
+          "cited": [
+            "POL-003",
+            "POL-006",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-006",
+            "POL-008"
+          ],
+          "action": "BLOCK",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "An online shopping_net purchase of $728.74 at 18:21, 9.1x the customer's 30-day average, above the prior 30-day maximum; one under-$5 charge occurred in the last 24 hours, and there were four purchases in the previous 24 hours.",
+              "results": [
+                "POL-004",
+                "POL-003",
+                "POL-007",
+                "POL-006",
+                "POL-011"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trans_num": "33bf4d43ce609dd98d42aa5f9527a9ba",
+      "expected": [
+        "POL-003"
+      ],
+      "expected_action": "HOLD",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 6.5,
+          "cited": [
+            "POL-003"
+          ],
+          "llm_cited": [
+            "POL-003"
+          ],
+          "action": "HOLD",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "A $729.55 in-person shopping purchase, unusually high at 13.5x the 30-day average; four purchases in the prior 24 hours, none in the previous hour. Evaluate amount outlier and velocity, small test charges, late-night, online, and category rules.",
+              "results": [
+                "POL-004",
+                "POL-007",
+                "POL-003",
+                "POL-006",
+                "POL-008"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 1,
+          "seconds": 7.5,
+          "cited": [
+            "POL-003"
+          ],
+          "llm_cited": [
+            "POL-003"
+          ],
+          "action": "HOLD",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "A $729.55 in-person shopping purchase, 13.5x the customer's 30-day average, with four purchases in the prior 24 hours and none in the prior hour; check relevant amount-spike and velocity policies.",
+              "results": [
+                "POL-004",
+                "POL-003",
+                "POL-007",
+                "POL-006",
+                "POL-011"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "seconds": 7.4,
+          "cited": [
+            "POL-003"
+          ],
+          "llm_cited": [
+            "POL-003"
+          ],
+          "action": "HOLD",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "In-person shopping purchase of $729.55, 13.5 times 30-day average, four previous-day transactions, none in prior hour; assess unusually high amount compared with spending history and other relevant transaction patterns.",
+              "results": [
+                "POL-003",
+                "POL-004",
+                "POL-007",
+                "POL-006",
+                "POL-005"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trans_num": "dabc2e01f5af90f8f45f8ba5f4e552ed",
+      "expected": [
+        "POL-003",
+        "POL-004",
+        "POL-008"
+      ],
+      "expected_action": "HOLD",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 8.7,
+          "cited": [
+            "POL-003",
+            "POL-004",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-004",
+            "POL-008"
+          ],
+          "action": "HOLD",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Online shopping purchase of $1,411.28 at 21:51, 16.9x customer's 30-day average; no prior similar-sized purchases in 30 days and no purchases in prior hour. Assess unusually high amount, online amount threshold, velocity, small-charge pattern, late-night timing, and category.",
+              "results": [
+                "POL-004",
+                "POL-007",
+                "POL-003",
+                "POL-006",
+                "POL-011"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 1,
+          "seconds": 8.4,
+          "cited": [
+            "POL-003",
+            "POL-004",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-004"
+          ],
+          "action": "HOLD",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Unusually large online shopping_net transaction: $1,411.28, 16.9x customer's 30-day average, no earlier purchases of at least 80% of amount in 30 days; one purchase in 24 hours, none in previous hour; transaction at 21:51.",
+              "results": [
+                "POL-003",
+                "POL-004",
+                "POL-007",
+                "POL-006",
+                "POL-005"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "seconds": 9.3,
+          "cited": [
+            "POL-003",
+            "POL-004",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-004"
+          ],
+          "action": "HOLD",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Online shopping transaction of $1,411.28, 16.9x the customer's 30-day average, with no comparable purchases in prior 30 days; occurred at 21:51. Check amount outlier, online large purchase without precedent, rapid activity, small-charge testing, late-night online activity, high-risk category, and unusually high transaction count.",
+              "results": [
+                "POL-004",
+                "POL-003",
+                "POL-007",
+                "POL-006",
+                "POL-005"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trans_num": "12f55c02af715efd6e141f639fa24b8e",
+      "expected": [],
+      "expected_action": "APPROVE",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 10.1,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "In-person home-category purchase of $241.87 at 22:05, 3.7x 30-day average, 2 purchases in preceding 24 hours and none in preceding hour; assess unusually high amount, late timing, velocity, and small-charge patterns.",
+              "results": [
+                "POL-004",
+                "POL-007",
+                "POL-003",
+                "POL-006",
+                "POL-005"
+              ]
+            },
+            {
+              "query": "Procedural policy governing approval when none of the listed hold/block policy conditions are met.",
+              "results": [
+                "POL-012",
+                "POL-011",
+                "POL-009",
+                "POL-001",
+                "POL-010"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 1,
+          "seconds": 12.3,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "In-person home-category purchase of $241.87 at 22:05, 3.7x 30-day average; 2 transactions in prior 24 hours, none in prior hour; assess unusual amount, late timing, velocity, and pattern.",
+              "results": [
+                "POL-004",
+                "POL-007",
+                "POL-003",
+                "POL-006",
+                "POL-011"
+              ]
+            },
+            {
+              "query": "Default recommendation for a transaction when none of the hold or block conditions are met; approval rule or routine activity criteria.",
+              "results": [
+                "POL-003",
+                "POL-001",
+                "POL-009",
+                "POL-012",
+                "POL-011"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "seconds": 10.4,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "In-person home-category purchase of $241.87 at 22:05, amount 3.7x 30-day average; two purchases in previous 24 hours, none in previous hour, and one earlier purchase at least 80% of amount in 30 days.",
+              "results": [
+                "POL-004",
+                "POL-003",
+                "POL-007",
+                "POL-006",
+                "POL-011"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trans_num": "b39c397e0b3c1732fc4826c73709a86f",
+      "expected": [],
+      "expected_action": "APPROVE",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 10.6,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "A $17.71 personal_care transaction at 22:51, amount 0.2x the 30-day average, no card purchases in the prior hour or 24 hours, and 203 purchases in the previous 30 days. Assess late-night spending, unusually frequent activity, or other relevant policy conditions.",
+              "results": [
+                "POL-007",
+                "POL-003",
+                "POL-006",
+                "POL-004",
+                "POL-009"
+              ]
+            },
+            {
+              "query": "Routine low-value in-person personal_care purchase below customer's average; confirm policy for approval when suspicious review triggers are not met.",
+              "results": [
+                "POL-004",
+                "POL-003",
+                "POL-012",
+                "POL-006",
+                "POL-001"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 1,
+          "seconds": 10.5,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Small $17.71 in-person personal-care purchase at 22:51, only 0.2x 30-day average, no recent purchases; assess amount deviation, after-hours, velocity, and transaction pattern policies.",
+              "results": [
+                "POL-004",
+                "POL-003",
+                "POL-006",
+                "POL-007",
+                "POL-009"
+              ]
+            },
+            {
+              "query": "Procedural default action when none of the fraud-risk condition policies are met; approval decision rule for ordinary transactions.",
+              "results": [
+                "POL-001",
+                "POL-003",
+                "POL-008",
+                "POL-010",
+                "POL-009"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "seconds": 11.1,
+          "cited": [],
+          "llm_cited": [
+            "POL-003"
+          ],
+          "action": "APPROVE",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Low-value in-person personal_care transaction at 22:51, only 0.2x the 30-day average; no recent card activity. System policy checks say POL-003 through POL-009 are not met.",
+              "results": [
+                "POL-009",
+                "POL-006",
+                "POL-003",
+                "POL-004",
+                "POL-007"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trans_num": "8b340f2ed135842a60c8eb320f0f3b9c",
+      "expected": [],
+      "expected_action": "APPROVE",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 11.9,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "A $21.55 in-person kids_pets transaction at 23:27, 0.1x the 30-day average, with 3 purchases in the prior 24 hours and none in the prior hour; assess relevant unusual-amount, velocity, late-night, small-charge, category, and history policies.",
+              "results": [
+                "POL-003",
+                "POL-007",
+                "POL-004",
+                "POL-006",
+                "POL-005"
+              ]
+            },
+            {
+              "query": "Transaction is low value at 21.55 USD, 0.1x customer's average, in-person kids_pets, 23:27; 3 purchases in previous 24h but 0 in prior hour, 49 total transactions in 30 days. Need applicable policy for approval when no escalation condition is met.",
+              "results": [
+                "POL-003",
+                "POL-004",
+                "POL-007",
+                "POL-006",
+                "POL-009"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 1,
+          "seconds": 12.8,
+          "cited": [],
+          "llm_cited": [
+            "POL-003"
+          ],
+          "action": "APPROVE",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "In-person kids_pets purchase of $21.55 at 23:27, 0.1x the 30-day average; 3 purchases in previous 24 hours, none in previous hour; 49 purchases in previous 30 days.",
+              "results": [
+                "POL-004",
+                "POL-003",
+                "POL-007",
+                "POL-006",
+                "POL-008"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "seconds": 11.0,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "In-person kids_pets purchase at 23:27 for $21.55, only 0.1x the 30-day average, with 3 transactions in the previous 24 hours; assess amount deviation, velocity, late-night and category rules.",
+              "results": [
+                "POL-004",
+                "POL-007",
+                "POL-003",
+                "POL-006",
+                "POL-008"
+              ]
+            },
+            {
+              "query": "Default disposition for an in-person low-value purchase when none of the hold or block policy checks are met; procedural policy for approving.",
+              "results": [
+                "POL-004",
+                "POL-003",
+                "POL-011",
+                "POL-010",
+                "POL-001"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trans_num": "abc49ab10396d16b6f89df633b4177d1",
+      "expected": [
+        "POL-003",
+        "POL-004",
+        "POL-007",
+        "POL-008"
+      ],
+      "expected_action": "HOLD",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 8.3,
+          "cited": [
+            "POL-003",
+            "POL-004",
+            "POL-007",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-004",
+            "POL-007",
+            "POL-008"
+          ],
+          "action": "HOLD",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Large online shopping transaction at 01:33 for $1,133.44, 15.3x the 30-day average, with no prior similar purchases in the last 30 days; check applicable amount-spike, online-large-purchase, nighttime, velocity, and small-charge policies.",
+              "results": [
+                "POL-004",
+                "POL-007",
+                "POL-003",
+                "POL-006",
+                "POL-005"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 1,
+          "seconds": 8.9,
+          "cited": [
+            "POL-003",
+            "POL-004",
+            "POL-007",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-004",
+            "POL-007",
+            "POL-008"
+          ],
+          "action": "HOLD",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Online shopping transaction at 01:33 for $1,133.44, 15.3 times 30-day average, no comparable earlier purchases; two transactions in previous 24 hours and none in previous hour.",
+              "results": [
+                "POL-007",
+                "POL-003",
+                "POL-004",
+                "POL-006",
+                "POL-005"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "seconds": 6.5,
+          "cited": [
+            "POL-003",
+            "POL-004",
+            "POL-007",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-004",
+            "POL-007"
+          ],
+          "action": "HOLD",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Large online shopping transaction at 01:33 for $1,133.44, 15.3x customer's 30-day average, with no comparable earlier purchases; check anomaly, online threshold, late-night and velocity/small-charge policies.",
+              "results": [
+                "POL-004",
+                "POL-003",
+                "POL-007",
+                "POL-006",
+                "POL-005"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trans_num": "688c201f179a760c280e47d514e537c5",
+      "expected": [
+        "POL-003",
+        "POL-006",
+        "POL-007",
+        "POL-008"
+      ],
+      "expected_action": "BLOCK",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 9.5,
+          "cited": [
+            "POL-003",
+            "POL-006",
+            "POL-007",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-006",
+            "POL-007",
+            "POL-008"
+          ],
+          "action": "BLOCK",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Online misc_net purchase of $636.04 at 02:10, 13.5x the 30-day average, with one charge under $5 in prior 24 hours; no purchases in prior hour.",
+              "results": [
+                "POL-004",
+                "POL-007",
+                "POL-003",
+                "POL-006",
+                "POL-008"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 1,
+          "seconds": 8.2,
+          "cited": [
+            "POL-003",
+            "POL-006",
+            "POL-007",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-006",
+            "POL-007",
+            "POL-008"
+          ],
+          "action": "BLOCK",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Online misc_net purchase of $636.04 at 02:10, 13.5x the customer's 30-day average; one charge under $5 in the previous 24 hours; check unusual amount, small-charge pattern, and late-night purchase policies.",
+              "results": [
+                "POL-004",
+                "POL-003",
+                "POL-007",
+                "POL-006",
+                "POL-008"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "seconds": 7.9,
+          "cited": [
+            "POL-003",
+            "POL-006",
+            "POL-007",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-006",
+            "POL-007",
+            "POL-008"
+          ],
+          "action": "BLOCK",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Online misc_net purchase of $636.04 at 02:10, 13.5x the customer's 30-day average, with one under-$5 charge in the previous 24 hours; check applicable amount spike, small-charge-followed-by-large-charge, and overnight online purchase policies.",
+              "results": [
+                "POL-004",
+                "POL-003",
+                "POL-007",
+                "POL-006",
+                "POL-008"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trans_num": "3f6c899cc697ffb6acf8ff664f6f52a3",
+      "expected": [],
+      "expected_action": "APPROVE",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 10.4,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "In-person misc_pos purchase at 02:13 for $18.85; below average amount, no purchases in prior hour, but six purchases in prior 24 hours.",
+              "results": [
+                "POL-004",
+                "POL-003",
+                "POL-007",
+                "POL-006",
+                "POL-008"
+              ]
+            },
+            {
+              "query": "Procedural policy governing approval when none of the hold/block condition policies are met",
+              "results": [
+                "POL-011",
+                "POL-012",
+                "POL-001",
+                "POL-003",
+                "POL-009"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 1,
+          "seconds": 19.7,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "An 18.85 USD in-person misc_pos purchase at 02:13; amount is 0.2x the 30-day average, no purchases in the prior hour, but six purchases in the prior 24 hours. System checks report no listed condition is met.",
+              "results": [
+                "POL-004",
+                "POL-003",
+                "POL-007",
+                "POL-006",
+                "POL-008"
+              ]
+            },
+            {
+              "query": "Decision procedure when none of the condition policies POL-003, POL-004, POL-005, POL-006, POL-007 are met: approve unless a blocking or hold condition is met.",
+              "results": [
+                "POL-012",
+                "POL-011",
+                "POL-010",
+                "POL-001",
+                "POL-009"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "seconds": 10.2,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "In-person miscellaneous POS purchase at 02:13, $18.85; amount is only 0.2x 30-day average, no transaction in preceding hour, but 6 purchases in preceding 24 hours. Assess any unusual late-night, velocity, amount, or category policy.",
+              "results": [
+                "POL-003",
+                "POL-004",
+                "POL-007",
+                "POL-006",
+                "POL-008"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trans_num": "33dadd45987a30713119531923193358",
+      "expected": [
+        "POL-003",
+        "POL-006",
+        "POL-007",
+        "POL-008"
+      ],
+      "expected_action": "BLOCK",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 8.3,
+          "cited": [
+            "POL-003",
+            "POL-006",
+            "POL-007",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-006",
+            "POL-007",
+            "POL-008"
+          ],
+          "action": "BLOCK",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Online misc_net purchase for $730.98 at 03:23, 12.2x 30-day average, with one prior under-$5 charge in previous 24 hours; assess applicable outlier and small-charge/late-night rules.",
+              "results": [
+                "POL-004",
+                "POL-007",
+                "POL-003",
+                "POL-006",
+                "POL-008"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 1,
+          "seconds": 8.9,
+          "cited": [
+            "POL-003",
+            "POL-006",
+            "POL-007",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-006",
+            "POL-007",
+            "POL-008"
+          ],
+          "action": "BLOCK",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Online misc_net transaction for $730.98 at 03:23, 12.2x the 30-day average, with one charge under $5 in prior 24 hours; assess unusually large spend and large purchase following small charge or late-night online purchase.",
+              "results": [
+                "POL-004",
+                "POL-007",
+                "POL-003",
+                "POL-006",
+                "POL-008"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "seconds": 8.2,
+          "cited": [
+            "POL-003",
+            "POL-006",
+            "POL-007",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-006",
+            "POL-007",
+            "POL-008"
+          ],
+          "action": "BLOCK",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Large online misc_net purchase at 03:23 for $730.98, 12.2x the 30-day average; one purchase under $5 in the prior 24 hours, four purchases in 24 hours, and no purchases in the prior hour.",
+              "results": [
+                "POL-004",
+                "POL-007",
+                "POL-003",
+                "POL-006",
+                "POL-008"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trans_num": "fc594a47606fb14ab18ce7c123cdd347",
+      "expected": [
+        "POL-003",
+        "POL-004",
+        "POL-006",
+        "POL-008"
+      ],
+      "expected_action": "BLOCK",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 8.2,
+          "cited": [
+            "POL-003",
+            "POL-004",
+            "POL-006",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-004",
+            "POL-006",
+            "POL-008"
+          ],
+          "action": "BLOCK",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Large online shopping transaction $1,512.37 at 13:22, 18.5x customer 30-day average, no purchases in prior hour, six in prior 24 hours, one charge under $5 in prior 24 hours; check velocity and unusual amount policies.",
+              "results": [
+                "POL-004",
+                "POL-003",
+                "POL-007",
+                "POL-006",
+                "POL-005"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 1,
+          "seconds": 8.9,
+          "cited": [
+            "POL-003",
+            "POL-004",
+            "POL-006",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-004",
+            "POL-006",
+            "POL-008"
+          ],
+          "action": "BLOCK",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Online shopping transaction of $1,512.37 is 18.5x the customer's 30-day average, with no prior purchases at least 80% as large; one under-$5 charge occurred in the prior 24 hours; six purchases in prior 24 hours, none in prior hour; transaction at 13:22.",
+              "results": [
+                "POL-004",
+                "POL-003",
+                "POL-007",
+                "POL-006",
+                "POL-005"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "seconds": 9.9,
+          "cited": [
+            "POL-003",
+            "POL-004",
+            "POL-006",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-004",
+            "POL-006",
+            "POL-008"
+          ],
+          "action": "BLOCK",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Online shopping_net transaction for $1,512.37, 18.5x customer 30-day average, no comparable purchases in 30 days, 6 purchases in prior 24 hours and one charge under $5; transaction at 13:22, none in prior hour.",
+              "results": [
+                "POL-004",
+                "POL-003",
+                "POL-007",
+                "POL-006",
+                "POL-011"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
