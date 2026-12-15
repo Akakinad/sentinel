@@ -1,0 +1,2016 @@
+{
+  "created": "2026-12-16T00:01:39",
+  "model": "gpt-6-luna",
+  "agent_version": "177187556a98",
+  "git_commit": "6092236",
+  "cases_file": "evals/holdout_cases.csv",
+  "runs_per_case": 3,
+  "summary": {
+    "runs_ok": 75,
+    "runs_failed": 0,
+    "policy_recall": 1.0,
+    "llm_policy_recall": 1.0,
+    "policy_precision": 1.0,
+    "llm_policy_precision": 1.0,
+    "action_accuracy": 1.0,
+    "stable_cases": "25/25",
+    "per_policy_recall": {
+      "POL-003": "42/42",
+      "POL-004": "9/9",
+      "POL-006": "12/12",
+      "POL-007": "9/9",
+      "POL-008": "33/33"
+    },
+    "llm_per_policy_recall": {
+      "POL-003": "42/42",
+      "POL-004": "9/9",
+      "POL-006": "12/12",
+      "POL-007": "9/9",
+      "POL-008": "33/33"
+    },
+    "actions_expected_vs_given": {
+      "APPROVE -> APPROVE": 27,
+      "BLOCK -> BLOCK": 12,
+      "HOLD -> HOLD": 36
+    }
+  },
+  "cases": [
+    {
+      "trans_num": "59e7d031c1e456fa9998c0a1902d990c",
+      "expected": [
+        "POL-003",
+        "POL-008"
+      ],
+      "expected_action": "HOLD",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 10.9,
+          "cited": [
+            "POL-003",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-008"
+          ],
+          "action": "HOLD",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Find procedural guidance for uncertain fraud investigation: model score bands (POL-001/POL-002), permissible customer information, how to contact customer, and documentation required for a recommendation. Do not retrieve condition policies.",
+              "results": [
+                "POL-012",
+                "POL-002",
+                "POL-001"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 1,
+          "seconds": 7.9,
+          "cited": [
+            "POL-003",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-008"
+          ],
+          "action": "HOLD",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Find procedural guidance for score bands and recommendations, including permitted customer information, customer contact and documentation requirements. Condition policies are provided in the case and should not be searched.",
+              "results": [
+                "POL-012",
+                "POL-010",
+                "POL-002"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "seconds": 11.7,
+          "cited": [
+            "POL-003",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-008"
+          ],
+          "action": "HOLD",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Guidance for model score bands and customer-contact requirements, permitted customer information, and what a fraud-review recommendation must document. Transaction has score 0.205; condition policy POL-003 is met.",
+              "results": [
+                "POL-012",
+                "POL-001",
+                "POL-010"
+              ]
+            },
+            {
+              "query": "Find exact fraud-score bands including score 0.205 (POL-001/POL-002), customer confirmation contact procedure, and documentation requirements. Need clarify whether score 0.205 triggers automatic block or only analyst review.",
+              "results": [
+                "POL-001",
+                "POL-002",
+                "POL-012"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trans_num": "2e50dce859951c9e2646c4ca920afd90",
+      "expected": [],
+      "expected_action": "APPROVE",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 11.1,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Guidance for model fraud score bands and recommendations (POL-001/POL-002), permitted customer information, customer contact, and documentation requirements.",
+              "results": [
+                "POL-012",
+                "POL-001",
+                "POL-010"
+              ]
+            },
+            {
+              "query": "Exact fraud-score thresholds/bands and required actions for POL-001 automatic block and POL-002 analyst review/hold, including where score 0.278 falls.",
+              "results": [
+                "POL-001",
+                "POL-002",
+                "POL-012"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 1,
+          "seconds": 7.4,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Find procedural policy guidance on fraud score bands (POL-001/POL-002), permitted customer information, customer contact, and documentation requirements for analyst recommendation.",
+              "results": [
+                "POL-012",
+                "POL-001",
+                "POL-002"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "seconds": 7.8,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Guidance on model score bands and recommendation action, customer information permitted, customer contact process, and documentation requirements.",
+              "results": [
+                "POL-012",
+                "POL-010",
+                "POL-002"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trans_num": "d113bff258fe50182b17ac55c4c6020e",
+      "expected": [],
+      "expected_action": "APPROVE",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 11.4,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Check procedural guidance for fraud-score bands (POL-001/POL-002), permitted customer information, customer contact, and documentation requirements for an uncertain card transaction.",
+              "results": [
+                "POL-001",
+                "POL-010",
+                "POL-011"
+              ]
+            },
+            {
+              "query": "Provide exact fraud-score thresholds and guidance for POL-001 and POL-002, plus what an analyst recommendation must document. Score is 0.030.",
+              "results": [
+                "POL-001",
+                "POL-012",
+                "POL-002"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 1,
+          "seconds": 10.2,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Guidance for uncertain card transaction review: score bands and procedural recommendation/action documentation, including permissible customer information and customer contact guidance.",
+              "results": [
+                "POL-001",
+                "POL-011",
+                "POL-002"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "seconds": 10.7,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Guidance for model score bands and procedural requirements for fraud-case recommendation, permitted customer information, customer contact, and documentation.",
+              "results": [
+                "POL-012",
+                "POL-001",
+                "POL-010"
+              ]
+            },
+            {
+              "query": "Exact score-band thresholds for HOLD versus analyst handling, including POL-002 and automatic-block cutoff POL-001; customer contact procedure for a HOLD; documentation requirements.",
+              "results": [
+                "POL-001",
+                "POL-002",
+                "POL-011"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trans_num": "40db0e9470632f0f653109fd24334bd9",
+      "expected": [],
+      "expected_action": "APPROVE",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 10.0,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Provide procedural guidance for fraud score bands POL-001 and POL-002, permitted customer information, customer contact methods, and documentation requirements for analyst recommendation. Do not return condition policies POL-003 to POL-009.",
+              "results": [
+                "POL-012",
+                "POL-001",
+                "POL-010"
+              ]
+            },
+            {
+              "query": "Clarify POL-001 and POL-002 fraud score bands and thresholds, plus guidance on whether model score itself changes recommendation; include required customer-contact and documentation steps if applicable.",
+              "results": [
+                "POL-001",
+                "POL-012",
+                "POL-002"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 1,
+          "seconds": 7.6,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Guidance for fraud-score bands POL-001 and POL-002, permitted customer information, contacting the customer, and documentation required in a recommendation.",
+              "results": [
+                "POL-001",
+                "POL-012",
+                "POL-002"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "seconds": 7.3,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Guidance for model fraud score band POL-001/POL-002, what customer information may be used, customer contact, and what a recommendation must document.",
+              "results": [
+                "POL-012",
+                "POL-001",
+                "POL-002"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trans_num": "00d8780f69965f34dc0bf49d10cd0e8d",
+      "expected": [],
+      "expected_action": "APPROVE",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 9.5,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Find procedural guidance for model fraud score bands and recommendations, information allowed in review, customer contact procedure, and required documentation. Do not search condition policies.",
+              "results": [
+                "POL-012",
+                "POL-001",
+                "POL-010"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 1,
+          "seconds": 8.2,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Find procedural guidance for model score bands POL-001/POL-002, permitted customer information, customer contact and analyst documentation requirements. Do not search condition policies.",
+              "results": [
+                "POL-012",
+                "POL-010",
+                "POL-002"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "seconds": 11.9,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Provide applicable score-band procedures (POL-001/POL-002), permitted customer information, customer contact guidance, and documentation requirements for a fraud investigation recommendation. Do not retrieve condition policies.",
+              "results": [
+                "POL-012",
+                "POL-001",
+                "POL-010"
+              ]
+            },
+            {
+              "query": "Clarify exact fraud-score bands and POL-002 review/hold procedure, including how the current score 0.059 should be handled. Also provide customer-contact guidance if applicable.",
+              "results": [
+                "POL-001",
+                "POL-002",
+                "POL-011"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trans_num": "c5090793f233531c3a15aa0a10c10ee2",
+      "expected": [
+        "POL-003",
+        "POL-006"
+      ],
+      "expected_action": "BLOCK",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 8.0,
+          "cited": [
+            "POL-003",
+            "POL-006"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-006"
+          ],
+          "action": "BLOCK",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Find procedural guidance for transaction score bands POL-001 and POL-002, permitted customer information, customer contact and documentation requirements for a fraud review recommendation.",
+              "results": [
+                "POL-012",
+                "POL-001",
+                "POL-002"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 1,
+          "seconds": 8.7,
+          "cited": [
+            "POL-003",
+            "POL-006"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-006"
+          ],
+          "action": "BLOCK",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Find procedural guidance for score bands POL-001/POL-002, permitted customer information, customer contact method, and documentation requirements for fraud-review recommendation. Do not search condition policies.",
+              "results": [
+                "POL-012",
+                "POL-010",
+                "POL-002"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "seconds": 9.4,
+          "cited": [
+            "POL-003",
+            "POL-006"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-006"
+          ],
+          "action": "BLOCK",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Find procedural guidance for model score bands POL-001 and POL-002, permitted customer information, customer contact method, and documentation requirements for recommendations. Do not retrieve condition policies.",
+              "results": [
+                "POL-012",
+                "POL-010",
+                "POL-002"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trans_num": "d3b0765b67cce71eef936d0c042fe2e9",
+      "expected": [
+        "POL-006"
+      ],
+      "expected_action": "BLOCK",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 19.8,
+          "cited": [
+            "POL-006"
+          ],
+          "llm_cited": [
+            "POL-006"
+          ],
+          "action": "BLOCK",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Find procedural guidance for score bands POL-001/POL-002, permitted customer information, customer contact, and documentation required in an analyst recommendation.",
+              "results": [
+                "POL-012",
+                "POL-002",
+                "POL-010"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 1,
+          "seconds": 9.5,
+          "cited": [
+            "POL-006"
+          ],
+          "llm_cited": [
+            "POL-006"
+          ],
+          "action": "BLOCK",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Find procedural guidance for fraud score bands (POL-001 and POL-002), permitted customer information, customer contact after a card-testing block, and required analyst recommendation documentation. Do not search condition policies.",
+              "results": [
+                "POL-001",
+                "POL-012",
+                "POL-002"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "seconds": 8.1,
+          "cited": [
+            "POL-006"
+          ],
+          "llm_cited": [
+            "POL-006"
+          ],
+          "action": "BLOCK",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Find procedural guidance for score bands (POL-001/POL-002), permitted customer information, customer contact after a card-testing block, and analyst documentation requirements. Do not retrieve condition policies.",
+              "results": [
+                "POL-012",
+                "POL-001",
+                "POL-010"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trans_num": "27987c5eaa8c8ef525948420badb19a8",
+      "expected": [
+        "POL-006"
+      ],
+      "expected_action": "BLOCK",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 8.5,
+          "cited": [
+            "POL-006"
+          ],
+          "llm_cited": [
+            "POL-006"
+          ],
+          "action": "BLOCK",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Find procedural policy guidance for score bands and recommendations, including which customer information may be used, how to contact the customer, and what an analyst recommendation must document. Do not retrieve condition policies.",
+              "results": [
+                "POL-012",
+                "POL-002",
+                "POL-010"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 1,
+          "seconds": 13.0,
+          "cited": [
+            "POL-006"
+          ],
+          "llm_cited": [
+            "POL-006"
+          ],
+          "action": "BLOCK",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Procedural guidance on score bands (POL-001/POL-002), permitted customer information, contacting the customer, and required recommendation documentation.",
+              "results": [
+                "POL-012",
+                "POL-002",
+                "POL-010"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "seconds": 8.4,
+          "cited": [
+            "POL-006"
+          ],
+          "llm_cited": [
+            "POL-006"
+          ],
+          "action": "BLOCK",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Need procedural guidance for fraud-score bands (POL-001/POL-002), permitted customer information, customer contact after a card-testing BLOCK recommendation, and documentation requirements. Do not search condition policies.",
+              "results": [
+                "POL-001",
+                "POL-012",
+                "POL-002"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trans_num": "584fdabeab5773761d19d29ae21654df",
+      "expected": [
+        "POL-003",
+        "POL-007",
+        "POL-008"
+      ],
+      "expected_action": "HOLD",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 7.5,
+          "cited": [
+            "POL-003",
+            "POL-007",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-007",
+            "POL-008"
+          ],
+          "action": "HOLD",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Find procedural guidance for model score bands and whether the fraud score changes action, permitted customer information, customer contact/confirmation process, and documentation requirements for recommendations.",
+              "results": [
+                "POL-012",
+                "POL-001",
+                "POL-002"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 1,
+          "seconds": 9.4,
+          "cited": [
+            "POL-003",
+            "POL-007",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-007",
+            "POL-008"
+          ],
+          "action": "HOLD",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Guidance for score bands, permissible customer information, contacting the customer, and documentation requirements for transaction fraud review. Do not search condition policies.",
+              "results": [
+                "POL-001",
+                "POL-012",
+                "POL-002"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "seconds": 9.4,
+          "cited": [
+            "POL-003",
+            "POL-007",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-007",
+            "POL-008"
+          ],
+          "action": "HOLD",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Find procedural guidance for transaction review score bands POL-001/POL-002, permitted customer information, customer contact method, and required analyst documentation. Do not search for condition policies.",
+              "results": [
+                "POL-012",
+                "POL-010",
+                "POL-002"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trans_num": "47675559d1779561c3bb17372b8f701c",
+      "expected": [
+        "POL-008"
+      ],
+      "expected_action": "APPROVE",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 7.8,
+          "cited": [
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-008"
+          ],
+          "action": "APPROVE",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Find procedural guidance for score bands POL-001 and POL-002, permitted customer information, customer contact, and documentation required for transaction review.",
+              "results": [
+                "POL-012",
+                "POL-002",
+                "POL-010"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 1,
+          "seconds": 7.9,
+          "cited": [
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-008"
+          ],
+          "action": "APPROVE",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Retrieve procedural guidance on score bands POL-001 and POL-002, permitted customer information, customer contact, and documentation required for transaction review recommendations.",
+              "results": [
+                "POL-012",
+                "POL-002",
+                "POL-010"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "seconds": 9.5,
+          "cited": [
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-008"
+          ],
+          "action": "APPROVE",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Find procedural guidance for score bands and recommendation documentation; only these informational areas, not condition policies.",
+              "results": [
+                "POL-012",
+                "POL-002",
+                "POL-010"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trans_num": "b868a48664b2d418e18a7644319e5254",
+      "expected": [
+        "POL-003",
+        "POL-008"
+      ],
+      "expected_action": "HOLD",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 8.6,
+          "cited": [
+            "POL-003",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-008"
+          ],
+          "action": "HOLD",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Find procedural guidance for score bands and handling uncertain model scores; permitted customer information; customer contact method; and what an analyst recommendation must document. Do not retrieve condition policies.",
+              "results": [
+                "POL-012",
+                "POL-010",
+                "POL-002"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 1,
+          "seconds": 7.7,
+          "cited": [
+            "POL-003",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-008"
+          ],
+          "action": "HOLD",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Procedural guidance for uncertain card-fraud review: model score bands and POL-001/POL-002, permitted customer information, customer contact/confirmation method, and documentation required for a recommendation. Do not search condition policies.",
+              "results": [
+                "POL-001",
+                "POL-012",
+                "POL-010"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "seconds": 8.1,
+          "cited": [
+            "POL-003",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-008"
+          ],
+          "action": "HOLD",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Procedural guidance for score bands and recommendation documentation, permitted customer information, and customer contact or confirmation process. Do not retrieve condition policies.",
+              "results": [
+                "POL-012",
+                "POL-010",
+                "POL-002"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trans_num": "0406b7069104fa3db6bd5bfef47cabee",
+      "expected": [
+        "POL-003",
+        "POL-004",
+        "POL-008"
+      ],
+      "expected_action": "HOLD",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 10.8,
+          "cited": [
+            "POL-003",
+            "POL-004",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-004",
+            "POL-008"
+          ],
+          "action": "HOLD",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Find score-band guidance for low model scores, permitted customer information, customer contact procedures, and required documentation for recommendations.",
+              "results": [
+                "POL-012",
+                "POL-002",
+                "POL-010"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 1,
+          "seconds": 9.0,
+          "cited": [
+            "POL-003",
+            "POL-004",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-004",
+            "POL-008"
+          ],
+          "action": "HOLD",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Find guidance for score bands POL-001/POL-002, permitted customer information, customer contact and documentation requirements for recommendation.",
+              "results": [
+                "POL-012",
+                "POL-002",
+                "POL-010"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "seconds": 10.2,
+          "cited": [
+            "POL-003",
+            "POL-004",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-004",
+            "POL-008"
+          ],
+          "action": "HOLD",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Find procedural guidance for score bands POL-001/POL-002, permitted customer information, customer contact methods, and documentation required for a transaction review. Do not retrieve condition policies.",
+              "results": [
+                "POL-012",
+                "POL-010",
+                "POL-002"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trans_num": "812266041b7e155404ad98541d321ae8",
+      "expected": [
+        "POL-003",
+        "POL-006",
+        "POL-008"
+      ],
+      "expected_action": "BLOCK",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 9.0,
+          "cited": [
+            "POL-003",
+            "POL-006",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-006",
+            "POL-008"
+          ],
+          "action": "BLOCK",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Find procedural guidance for fraud score bands POL-001/POL-002, permitted customer information, customer contact, and documentation requirements for a recommendation. Do not retrieve condition policies.",
+              "results": [
+                "POL-012",
+                "POL-001",
+                "POL-010"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 1,
+          "seconds": 9.6,
+          "cited": [
+            "POL-003",
+            "POL-006",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-006",
+            "POL-008"
+          ],
+          "action": "BLOCK",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Find procedural guidance for uncertain fraud-case score bands including POL-001/POL-002, allowed customer information, customer contact, and documentation requirements for recommendation.",
+              "results": [
+                "POL-012",
+                "POL-002",
+                "POL-001"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "seconds": 9.8,
+          "cited": [
+            "POL-003",
+            "POL-006",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-006",
+            "POL-008"
+          ],
+          "action": "BLOCK",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Find procedural guidance for score bands POL-001/POL-002, allowed customer information, customer contact, and documentation requirements for an investigator recommendation. Do not look up condition policies.",
+              "results": [
+                "POL-012",
+                "POL-002",
+                "POL-010"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trans_num": "6deac72edca122f8f7ef0c8ce89a4eda",
+      "expected": [
+        "POL-003",
+        "POL-004",
+        "POL-008"
+      ],
+      "expected_action": "HOLD",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 9.0,
+          "cited": [
+            "POL-003",
+            "POL-004",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-004",
+            "POL-008"
+          ],
+          "action": "HOLD",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Find procedural guidance for score bands and whether model score affects action, permitted customer information, customer contact/verification, and required documentation.",
+              "results": [
+                "POL-002",
+                "POL-012",
+                "POL-010"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 1,
+          "seconds": 9.3,
+          "cited": [
+            "POL-003",
+            "POL-004",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-004",
+            "POL-008"
+          ],
+          "action": "HOLD",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Find procedural guidance for score bands (POL-001 and POL-002), permitted customer information, customer contact/verification, and documentation required for a fraud recommendation. Do not search condition policies.",
+              "results": [
+                "POL-012",
+                "POL-010",
+                "POL-001"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "seconds": 9.5,
+          "cited": [
+            "POL-003",
+            "POL-004",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-004",
+            "POL-008"
+          ],
+          "action": "HOLD",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Find procedural guidance for model score bands and the recommended human analyst actions, permitted customer information, customer contact and verification method, and documentation requirements.",
+              "results": [
+                "POL-002",
+                "POL-010",
+                "POL-012"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trans_num": "4a307630d095436689ac7cf3aa41b052",
+      "expected": [
+        "POL-003",
+        "POL-004",
+        "POL-008"
+      ],
+      "expected_action": "HOLD",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 9.5,
+          "cited": [
+            "POL-003",
+            "POL-004",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-004",
+            "POL-008"
+          ],
+          "action": "HOLD",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Find procedural guidance for fraud score bands, what customer information may be used, customer contact/verification, and what an analyst recommendation must document. Condition policies are provided in the case and should not be searched.",
+              "results": [
+                "POL-012",
+                "POL-001",
+                "POL-002"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 1,
+          "seconds": 9.1,
+          "cited": [
+            "POL-003",
+            "POL-004",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-004",
+            "POL-008"
+          ],
+          "action": "HOLD",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Find procedural guidance for fraud score bands (POL-001/POL-002), permitted customer information, customer contact and documentation requirements for the analyst recommendation.",
+              "results": [
+                "POL-012",
+                "POL-002",
+                "POL-001"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "seconds": 10.5,
+          "cited": [
+            "POL-003",
+            "POL-004",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-004",
+            "POL-008"
+          ],
+          "action": "HOLD",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Guidance on uncertain model score bands (POL-001/POL-002), permitted customer information, customer contact method, and documentation requirements for a transaction review.",
+              "results": [
+                "POL-010",
+                "POL-002",
+                "POL-012"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trans_num": "af5e4b56b993dba20fa0c39dadbaa7ec",
+      "expected": [],
+      "expected_action": "APPROVE",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 8.4,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Score-band guidance for model score 0.064; permitted customer information; customer contact guidance; and documentation required for a transaction recommendation. Do not retrieve condition policies, which are provided in the case.",
+              "results": [
+                "POL-012",
+                "POL-002",
+                "POL-010"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 1,
+          "seconds": 13.1,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Guidance needed for uncertain fraud case: score bands and distinction for POL-001/POL-002; permitted customer information; customer contact procedure; required documentation for an analyst recommendation. Do not retrieve condition policies POL-003 to POL-009.",
+              "results": [
+                "POL-012",
+                "POL-001",
+                "POL-010"
+              ]
+            },
+            {
+              "query": "Retrieve exact score-band policy POL-002 (including any hold/review threshold), and customer-contact guidance applicable to a non-automatic recommendation. No condition policies.",
+              "results": [
+                "POL-012",
+                "POL-001",
+                "POL-011"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "seconds": 8.3,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Retrieve score bands for POL-001 and POL-002, permitted customer information, customer contact guidance, and documentation requirements for an uncertain transaction recommendation. Do not retrieve condition policies; they are supplied in the case.",
+              "results": [
+                "POL-012",
+                "POL-010",
+                "POL-002"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trans_num": "add0decfbe3fe7d3b3d26c0af6149a72",
+      "expected": [
+        "POL-003"
+      ],
+      "expected_action": "HOLD",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 9.5,
+          "cited": [
+            "POL-003"
+          ],
+          "llm_cited": [
+            "POL-003"
+          ],
+          "action": "HOLD",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Find the applicable score-band procedure for model score 0.036, rules on permitted customer information, customer contact, and what an analyst recommendation must document. Do not search condition policies; these are provided in the case.",
+              "results": [
+                "POL-002",
+                "POL-012",
+                "POL-001"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 1,
+          "seconds": 11.7,
+          "cited": [
+            "POL-003"
+          ],
+          "llm_cited": [
+            "POL-003"
+          ],
+          "action": "HOLD",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Find procedural guidance on model score bands, permitted customer information, customer contact method, and documentation requirements for fraud review recommendations.",
+              "results": [
+                "POL-012",
+                "POL-010",
+                "POL-001"
+              ]
+            },
+            {
+              "query": "Find the procedure for contacting a customer to confirm a purchase on HOLD, and what customer contact details may be used. Also clarify whether the model score 0.036 changes the HOLD action, and documentation requirements.",
+              "results": [
+                "POL-011",
+                "POL-012",
+                "POL-001"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "seconds": 8.4,
+          "cited": [
+            "POL-003"
+          ],
+          "llm_cited": [
+            "POL-003"
+          ],
+          "action": "HOLD",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Find score bands and recommendation guidance for uncertain card transaction, including permitted customer information, customer confirmation/contact process, and documentation requirements. Need POL-001/POL-002 guidance.",
+              "results": [
+                "POL-012",
+                "POL-011",
+                "POL-001"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trans_num": "b70b9ac2c35038b654ec4016bee3479b",
+      "expected": [],
+      "expected_action": "APPROVE",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 8.2,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Find procedural guidance for model score bands POL-001/POL-002, permitted customer information, customer contact, and documentation requirements. Do not search condition policies.",
+              "results": [
+                "POL-012",
+                "POL-010",
+                "POL-002"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 1,
+          "seconds": 7.1,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Find procedural guidance for fraud score bands and how to interpret model score, permitted customer information, customer contact, and documentation required in recommendations.",
+              "results": [
+                "POL-001",
+                "POL-012",
+                "POL-002"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "seconds": 7.5,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Guidance for uncertain fraud cases: score bands and procedural recommendation requirements; permitted customer information; customer contact procedure.",
+              "results": [
+                "POL-012",
+                "POL-001",
+                "POL-010"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trans_num": "e343db8193fac341cc23997d4eb71be9",
+      "expected": [
+        "POL-003",
+        "POL-007",
+        "POL-008"
+      ],
+      "expected_action": "HOLD",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 9.6,
+          "cited": [
+            "POL-003",
+            "POL-007",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-007",
+            "POL-008"
+          ],
+          "action": "HOLD",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Need procedural guidance for score bands POL-001/POL-002, permissible customer information, customer contact approach, and documentation requirements for a fraud recommendation. Condition policies are provided in case.",
+              "results": [
+                "POL-012",
+                "POL-002",
+                "POL-001"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 1,
+          "seconds": 7.8,
+          "cited": [
+            "POL-003",
+            "POL-007",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-007",
+            "POL-008"
+          ],
+          "action": "HOLD",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Need procedural guidance for score bands POL-001/POL-002, permissible customer information, customer contact, and documentation requirements for a card transaction review. Do not search condition policies.",
+              "results": [
+                "POL-012",
+                "POL-002",
+                "POL-001"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "seconds": 8.5,
+          "cited": [
+            "POL-003",
+            "POL-007",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-007",
+            "POL-008"
+          ],
+          "action": "HOLD",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Procedural guidance for uncertain fraud review: score bands and whether the model score affects action, permitted customer information, customer contact/confirmation process, and documentation required. Condition policy outcomes are already provided in the case.",
+              "results": [
+                "POL-001",
+                "POL-002",
+                "POL-012"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trans_num": "36aacb20f2603beb3192f4f2fd562a27",
+      "expected": [],
+      "expected_action": "APPROVE",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 8.0,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Guidance for score bands including low/uncertain fraud score; information permitted for analysis; customer contact procedure; analyst documentation requirements for recommendations.",
+              "results": [
+                "POL-002",
+                "POL-012",
+                "POL-001"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 1,
+          "seconds": 8.1,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Provide score-band guidance for model fraud score 0.031, permitted customer information, customer-contact procedure, and documentation requirements for recommending an action.",
+              "results": [
+                "POL-001",
+                "POL-002",
+                "POL-012"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "seconds": 8.0,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "For investigation recommendation procedure: score bands and whether model score affects action, permitted customer information, customer contact guidance, and documentation requirements. Condition policies are provided in the case and must not be searched.",
+              "results": [
+                "POL-002",
+                "POL-012",
+                "POL-010"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trans_num": "95c3189e2ca7906eb8650c875c04bd06",
+      "expected": [
+        "POL-003"
+      ],
+      "expected_action": "HOLD",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 8.6,
+          "cited": [
+            "POL-003"
+          ],
+          "llm_cited": [
+            "POL-003"
+          ],
+          "action": "HOLD",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Guidance for uncertain transaction review: score bands and how to treat model fraud score, permitted customer information, customer confirmation/contact, and recommendation documentation requirements.",
+              "results": [
+                "POL-001",
+                "POL-002",
+                "POL-012"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 1,
+          "seconds": 7.8,
+          "cited": [
+            "POL-003"
+          ],
+          "llm_cited": [
+            "POL-003"
+          ],
+          "action": "HOLD",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Find guidance for model score bands (POL-001/POL-002), permitted customer information, customer contact, and documentation required for recommendation. Do not retrieve condition policies.",
+              "results": [
+                "POL-012",
+                "POL-010",
+                "POL-002"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "seconds": 7.8,
+          "cited": [
+            "POL-003"
+          ],
+          "llm_cited": [
+            "POL-003"
+          ],
+          "action": "HOLD",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Procedural guidance for uncertain card-fraud review: score bands POL-001 and POL-002; permitted customer information; customer contact and confirmation procedures; and what a recommendation must document.",
+              "results": [
+                "POL-001",
+                "POL-012",
+                "POL-002"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trans_num": "742084bb7e5b5cc59ba353a14b5cbe0b",
+      "expected": [],
+      "expected_action": "APPROVE",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 7.2,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Find procedural guidance for fraud recommendation score bands, permitted customer information, customer contact, and required documentation; do not look up condition policies.",
+              "results": [
+                "POL-012",
+                "POL-001",
+                "POL-010"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 1,
+          "seconds": 12.4,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Procedural guidance for uncertain card-fraud case: score bands POL-001/POL-002, permitted customer information, customer contact, and what the recommendation must document.",
+              "results": [
+                "POL-001",
+                "POL-012",
+                "POL-010"
+              ]
+            },
+            {
+              "query": "Find exact fraud score thresholds and instructions for scores below/within review bands (POL-001 and POL-002), plus customer contact procedure for a non-block recommendation.",
+              "results": [
+                "POL-001",
+                "POL-002",
+                "POL-012"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "seconds": 8.8,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Find procedural guidance for score bands POL-001/POL-002, permitted customer information, customer contact, and documentation requirements for a transaction investigation.",
+              "results": [
+                "POL-002",
+                "POL-012",
+                "POL-010"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trans_num": "01bba07ed378f1bab33c23c564b1f106",
+      "expected": [
+        "POL-003",
+        "POL-007",
+        "POL-008"
+      ],
+      "expected_action": "HOLD",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 8.5,
+          "cited": [
+            "POL-003",
+            "POL-007",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-007",
+            "POL-008"
+          ],
+          "action": "HOLD",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Find procedural guidance for score bands and recommendation actions, permitted customer information, how to contact the customer for confirmation, and what the analyst recommendation must document.",
+              "results": [
+                "POL-012",
+                "POL-002",
+                "POL-001"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 1,
+          "seconds": 9.4,
+          "cited": [
+            "POL-003",
+            "POL-007",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-007",
+            "POL-008"
+          ],
+          "action": "HOLD",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Find procedural guidance for fraud score bands including POL-001/POL-002, permitted customer information, customer contact and documentation requirements for recommendations.",
+              "results": [
+                "POL-012",
+                "POL-001",
+                "POL-002"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "seconds": 10.1,
+          "cited": [
+            "POL-003",
+            "POL-007",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-007",
+            "POL-008"
+          ],
+          "action": "HOLD",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Guidance on score bands for model score 0.462 and recommendation procedures: permissible customer information, customer contact to confirm purchase, and documentation requirements. Do not search condition policies.",
+              "results": [
+                "POL-002",
+                "POL-012",
+                "POL-010"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trans_num": "3e8d88203c0584354a62b45d65a2bcd2",
+      "expected": [
+        "POL-003"
+      ],
+      "expected_action": "HOLD",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 8.1,
+          "cited": [
+            "POL-003"
+          ],
+          "llm_cited": [
+            "POL-003"
+          ],
+          "action": "HOLD",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Provide procedural guidance for score bands POL-001/POL-002, what customer information may be used, customer contact method, and documentation required for recommendations. Do not provide condition policies.",
+              "results": [
+                "POL-012",
+                "POL-002",
+                "POL-010"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 1,
+          "seconds": 8.8,
+          "cited": [
+            "POL-003"
+          ],
+          "llm_cited": [
+            "POL-003"
+          ],
+          "action": "HOLD",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Need procedural guidance for score bands including POL-001/POL-002, permissible customer information, customer contact process, and required documentation for an uncertain transaction recommendation.",
+              "results": [
+                "POL-002",
+                "POL-012",
+                "POL-001"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "seconds": 11.1,
+          "cited": [
+            "POL-003"
+          ],
+          "llm_cited": [
+            "POL-003"
+          ],
+          "action": "HOLD",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Find procedural guidance for score bands POL-001 and POL-002, permitted customer information, customer contact methods, and documentation requirements for a fraud-review recommendation.",
+              "results": [
+                "POL-012",
+                "POL-001",
+                "POL-002"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trans_num": "504cbbf03cfe5292a66d14df2dbb0b9c",
+      "expected": [
+        "POL-003",
+        "POL-008"
+      ],
+      "expected_action": "HOLD",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 12.1,
+          "cited": [
+            "POL-003",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-008"
+          ],
+          "action": "HOLD",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Find procedural guidance for model score bands (POL-001, POL-002), permitted customer information, customer contact methods, and documentation required for a transaction-fraud recommendation. Do not search for condition policies.",
+              "results": [
+                "POL-012",
+                "POL-010",
+                "POL-001"
+              ]
+            },
+            {
+              "query": "Clarify fraud score band guidance including POL-002 and what action is recommended for score 0.042; also customer contact process for HOLD confirmation.",
+              "results": [
+                "POL-001",
+                "POL-002",
+                "POL-011"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 1,
+          "seconds": 7.9,
+          "cited": [
+            "POL-003",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-008"
+          ],
+          "action": "HOLD",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Guidance for score bands (POL-001/POL-002), permitted customer information, customer contact, and documentation requirements. Do not search condition policies.",
+              "results": [
+                "POL-012",
+                "POL-010",
+                "POL-002"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "seconds": 11.3,
+          "cited": [
+            "POL-003",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-008"
+          ],
+          "action": "HOLD",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Find procedural guidance for fraud score bands (POL-001, POL-002), permitted customer information, customer contact, and documentation required for a transaction recommendation. Do not search condition policies.",
+              "results": [
+                "POL-012",
+                "POL-001",
+                "POL-010"
+              ]
+            },
+            {
+              "query": "Clarify POL-001 automatic-block fraud score threshold and POL-002 score-band guidance, plus customer confirmation/contact procedure for a HOLD. Prior search supplied POL-012 evidence/audit and POL-010 protected-attributes, but not score thresholds or contact details.",
+              "results": [
+                "POL-001",
+                "POL-002",
+                "POL-012"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
