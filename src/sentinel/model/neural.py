@@ -66,16 +66,20 @@ def train_mlp(
     learning_rate: float = 1e-3,
     patience: int = 3,
     seed: int = 42,
+    model_options: dict | None = None,
 ) -> tuple[FraudMLP, list[dict]]:
     """Train with early stopping on validation PR-AUC; return the best model and the history.
 
-    Each split is (numeric inputs, category codes, labels).
+    Each split is (numeric inputs, category codes, labels). model_options go to FraudMLP
+    (embedding_dim, hidden, dropout).
     """
     torch.manual_seed(seed)
     generator = torch.Generator().manual_seed(seed)
-    numeric, category, labels = (torch.from_numpy(a) for a in train)
+    numeric, category, labels = (
+        torch.from_numpy(np.array(a)) for a in train
+    )  # copies: pandas arrays are read-only
     labels = labels.float()
-    model = FraudMLP(numeric.shape[1], n_categories)
+    model = FraudMLP(numeric.shape[1], n_categories, **(model_options or {}))
     positives = float(labels.sum())
     pos_weight = torch.tensor((len(labels) - positives) / max(positives, 1.0))
     loss_fn = nn.BCEWithLogitsLoss(pos_weight=pos_weight)

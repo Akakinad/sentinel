@@ -28,6 +28,17 @@ from sentinel.model.train import RANDOM_SEED, TARGET_COL
 RESULTS_DIR = PROJECT_ROOT / "evals" / "results"
 PARTS = ("train", "validate", "test")
 NUMERIC = [c for c in FEATURE_COLUMNS if c != CATEGORY_COL]
+# A small, bounded tuning sweep; the winner is chosen on validation PR-AUC only.
+MLP_SETUPS = {
+    "A": {"learning_rate": 1e-3, "patience": 3, "model_options": {"hidden": (128, 64)}},
+    "B": {"learning_rate": 1e-3, "patience": 5, "model_options": {"hidden": (256, 128, 64)}},
+    "C": {"learning_rate": 3e-4, "patience": 5, "model_options": {"hidden": (128, 64)}},
+    "D": {
+        "learning_rate": 3e-4,
+        "patience": 5,
+        "model_options": {"hidden": (256, 128), "dropout": 0.2},
+    },
+}
 
 
 def evaluate(labels: np.ndarray, scores: np.ndarray, budget: float, micros: float) -> dict:
@@ -63,17 +74,36 @@ def main() -> None:
     lgb_us = microseconds_per_row(lambda: booster.predict(test[FEATURE_COLUMNS]), len(test))
     budget = float((lgb_scores >= metadata["low_threshold"]).mean())
 
-    print("3/4 MLP: preprocessing fitted on train only, then training with early stopping ...")
+    print("3/4 MLP: preprocessing fitted on train only, then trying each setup ...")
     prep = fit_prep(parts["train"], NUMERIC)
     inputs = {p: prep.transform(parts[p]) for p in PARTS}
-    start = time.perf_counter()
-    model, history = train_mlp(
-        (*inputs["train"], labels["train"]),
-        (*inputs["validate"], labels["validate"]),
-        len(prep.categories),
-        seed=RANDOM_SEED,
-    )
-    train_seconds = time.perf_counter() - start
+    sweep = []
+    for name, setup in MLP_SETUPS.items():
+        start = time.perf_counter()
+        trained, trained_history = train_mlp(
+            (*inputs["train"], labels["train"]),
+            (*inputs["validate"], labels["validate"]),
+            len(prep.categories),
+            seed=RANDOM_SEED,
+            learning_rate=setup["learning_rate"],
+            patience=setup["patience"],
+            model_options=setup["model_options"],
+        )
+        seconds = time.perf_counter() - start
+        best_val = max(h["val_pr_auc"] for h in trained_history)
+        print(f"    setup {name}: validation PR-AUC {best_val:.4f}, {len(trained_history)} epochs")
+        sweep.append(
+            {
+                "setup": name,
+                "val_pr_auc": round(best_val, 4),
+                "epochs": len(trained_history),
+                "train_seconds": round(seconds, 1),
+                "model": trained,
+                "history": trained_history,
+            }
+        )
+    chosen = max(sweep, key=lambda s: s["val_pr_auc"])  # chosen on validation only
+    model, history, train_seconds = chosen["model"], chosen["history"], chosen["train_seconds"]
     mlp_scores = predict(model, *inputs["test"])
     mlp_us = microseconds_per_row(lambda: predict(model, *inputs["test"]), len(test))
 
@@ -97,7 +127,7 @@ def main() -> None:
     for metric in results["lightgbm"]:
         print(f"{metric:30} {results['lightgbm'][metric]:>10} {results['mlp'][metric]:>10}")
     print(
-        f"\nMLP: {mlp_training['epochs_run']} epochs, best epoch {mlp_training['best_epoch']}, "
+        f"\nMLP setup {chosen['setup']}: {mlp_training['epochs_run']} epochs, best epoch {mlp_training['best_epoch']}, "
         f"validation PR-AUC {mlp_training['best_val_pr_auc']}, "
         f"trained in {mlp_training['train_seconds']} s on one CPU thread"
     )
@@ -106,12 +136,9 @@ def main() -> None:
         mlflow.log_params(
             {
                 "review_budget": round(budget, 5),
-                "mlp_hidden": "128-64",
-                "mlp_embedding_dim": 8,
-                "mlp_dropout": 0.1,
+                "mlp_setup": chosen["setup"],
+                "mlp_setups": json.dumps(MLP_SETUPS),
                 "mlp_batch_size": 4096,
-                "mlp_learning_rate": 1e-3,
-                "mlp_patience": 3,
                 "mlp_threads": 1,
                 "seed": RANDOM_SEED,
             }
@@ -122,7 +149,14 @@ def main() -> None:
 
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     out = RESULTS_DIR / f"{datetime.now():%Y%m%d-%H%M}_model_comparison.json"
-    record = {"budget": budget, "results": results, "mlp_training": mlp_training}
+    sweep_summary = [{k: v for k, v in s.items() if k not in ("model", "history")} for s in sweep]
+    record = {
+        "budget": budget,
+        "results": results,
+        "mlp_setup": chosen["setup"],
+        "mlp_training": mlp_training,
+        "sweep": sweep_summary,
+    }
     out.write_text(json.dumps({**record, "history": history}, indent=2))
     print(f"MLflow run {run.info.run_id}; saved {out.relative_to(PROJECT_ROOT)}")
 
