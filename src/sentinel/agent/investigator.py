@@ -34,6 +34,7 @@ KNOWN_POLICY_IDS = {p.policy_id for p in POLICIES}
 DECIDED_POLICIES = {f"POL-00{n}" for n in range(1, 10)}  # zone and condition checks
 SEARCHABLE_POLICIES = KNOWN_POLICY_IDS - DECIDED_POLICIES  # found by search
 SEARCH_RESULTS = 3
+REQUEST_TIMEOUT_SECONDS = 120  # a hung OpenAI request fails instead of blocking forever
 
 
 @dataclass
@@ -54,6 +55,7 @@ investigator = Agent(
     instructions=AGENT.instructions,
     retries=AGENT.retries,
     defer_model_check=True,  # create the OpenAI client at the first run, not at import
+    model_settings={"timeout": REQUEST_TIMEOUT_SECONDS},
 )
 
 
