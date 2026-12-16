@@ -50,8 +50,8 @@ def predict(model: FraudMLP, numeric: np.ndarray, category: np.ndarray) -> np.nd
     with torch.no_grad():
         for start in range(0, len(numeric), 65_536):
             end = start + 65_536
-            batch_numeric = torch.from_numpy(numeric[start:end])
-            batch_category = torch.from_numpy(category[start:end])
+            batch_numeric = torch.from_numpy(np.array(numeric[start:end]))
+            batch_category = torch.from_numpy(np.array(category[start:end]))
             scores.append(torch.sigmoid(model(batch_numeric, batch_category)).numpy())
     return np.concatenate(scores)
 
