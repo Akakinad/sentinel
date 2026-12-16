@@ -1,0 +1,1220 @@
+{
+  "created": "2026-12-16T08:56:02",
+  "model": "gpt-6-luna",
+  "agent_version": "ab8cbab9d163",
+  "git_commit": "770966e",
+  "cases_file": "evals/gold_cases.csv",
+  "runs_per_case": 3,
+  "summary": {
+    "runs_ok": 45,
+    "runs_failed": 0,
+    "policy_recall": 1.0,
+    "llm_policy_recall": 1.0,
+    "policy_precision": 1.0,
+    "llm_policy_precision": 1.0,
+    "action_accuracy": 1.0,
+    "stable_cases": "15/15",
+    "per_policy_recall": {
+      "POL-003": "27/27",
+      "POL-004": "9/9",
+      "POL-006": "12/12",
+      "POL-007": "15/15",
+      "POL-008": "24/24"
+    },
+    "llm_per_policy_recall": {
+      "POL-003": "27/27",
+      "POL-004": "9/9",
+      "POL-006": "12/12",
+      "POL-007": "15/15",
+      "POL-008": "24/24"
+    },
+    "actions_expected_vs_given": {
+      "APPROVE -> APPROVE": 18,
+      "BLOCK -> BLOCK": 12,
+      "HOLD -> HOLD": 15
+    }
+  },
+  "cases": [
+    {
+      "trans_num": "3b7c2e0642a93162b762e06b1f619a88",
+      "expected": [
+        "POL-003",
+        "POL-007",
+        "POL-008"
+      ],
+      "expected_action": "HOLD",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 11.2,
+          "cited": [
+            "POL-003",
+            "POL-007",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-007",
+            "POL-008"
+          ],
+          "action": "HOLD",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Procedural guidance on information permitted for fraud review, customer contact for transaction confirmation, and documentation required in analyst recommendations.",
+              "results": [
+                "POL-012",
+                "POL-010",
+                "POL-011"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 1,
+          "seconds": 9.1,
+          "cited": [
+            "POL-003",
+            "POL-007",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-007",
+            "POL-008"
+          ],
+          "action": "HOLD",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Procedural guidance on information permitted for card-fraud investigation, contacting customer for purchase confirmation, and documentation required in the analyst recommendation.",
+              "results": [
+                "POL-012",
+                "POL-010",
+                "POL-011"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "seconds": 9.5,
+          "cited": [
+            "POL-003",
+            "POL-007",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-007",
+            "POL-008"
+          ],
+          "action": "HOLD",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Procedural guidance for permitted customer information, how to contact the customer to confirm a purchase, and what an analyst recommendation must document.",
+              "results": [
+                "POL-012",
+                "POL-010",
+                "POL-011"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trans_num": "c41ee8fafceb3d02a63ef5f5a988f5f2",
+      "expected": [
+        "POL-003",
+        "POL-007",
+        "POL-008"
+      ],
+      "expected_action": "HOLD",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 9.8,
+          "cited": [
+            "POL-003",
+            "POL-007",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-007",
+            "POL-008"
+          ],
+          "action": "HOLD",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Procedural guidance on permitted customer information, customer contact and required documentation for a transaction fraud recommendation.",
+              "results": [
+                "POL-012",
+                "POL-010",
+                "POL-011"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 1,
+          "seconds": 9.3,
+          "cited": [
+            "POL-003",
+            "POL-007",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-007",
+            "POL-008"
+          ],
+          "action": "HOLD",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Procedural guidance on permitted customer information, customer contact methods, and documentation requirements for a transaction recommendation.",
+              "results": [
+                "POL-010",
+                "POL-012",
+                "POL-011"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "seconds": 9.6,
+          "cited": [
+            "POL-003",
+            "POL-007",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-007",
+            "POL-008"
+          ],
+          "action": "HOLD",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Procedural guidance for what customer information may be used in fraud review, how to contact a customer to confirm a transaction, and what a recommendation must document.",
+              "results": [
+                "POL-012",
+                "POL-010",
+                "POL-011"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trans_num": "e985c1b0e669a1ffb36340e26aae1db1",
+      "expected": [],
+      "expected_action": "APPROVE",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 7.9,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Procedural guidance for fraud recommendation: permitted customer information, customer contact process, and documentation requirements. Do not retrieve system-decided condition or score-band policies.",
+              "results": [
+                "POL-012",
+                "POL-010",
+                "POL-011"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 1,
+          "seconds": 8.8,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Find procedural guidance on permitted customer information, customer contact, and what the recommendation must document.",
+              "results": [
+                "POL-012",
+                "POL-010",
+                "POL-011"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "seconds": 8.7,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Procedural guidance for card-fraud investigation recommendations: permitted customer information, whether/how to contact the customer, and what the analyst recommendation must document.",
+              "results": [
+                "POL-012",
+                "POL-010",
+                "POL-011"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trans_num": "e4cbf0662f78420f9ab1d2f54b436cdb",
+      "expected": [],
+      "expected_action": "APPROVE",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 8.2,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Procedural guidance on what customer information may be used, how to contact the customer, and what an analyst recommendation must document.",
+              "results": [
+                "POL-012",
+                "POL-010",
+                "POL-011"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 1,
+          "seconds": 7.8,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Procedural guidance on permissible customer information, customer contact methods, and what a transaction recommendation must document.",
+              "results": [
+                "POL-010",
+                "POL-012",
+                "POL-011"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "seconds": 8.0,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Procedural guidance on what customer information may be used, how to contact the customer, and what an investigation recommendation must document.",
+              "results": [
+                "POL-012",
+                "POL-010",
+                "POL-011"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trans_num": "c15f9e64da13f66c6889cd4a6c59c57b",
+      "expected": [
+        "POL-003",
+        "POL-006",
+        "POL-008"
+      ],
+      "expected_action": "BLOCK",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 10.4,
+          "cited": [
+            "POL-003",
+            "POL-006",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-006",
+            "POL-008"
+          ],
+          "action": "BLOCK",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Procedural guidance for fraud case recommendations: permitted customer information, customer contact and documentation requirements.",
+              "results": [
+                "POL-012",
+                "POL-010",
+                "POL-011"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 1,
+          "seconds": 8.5,
+          "cited": [
+            "POL-003",
+            "POL-006",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-006",
+            "POL-008"
+          ],
+          "action": "BLOCK",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Procedural guidance for fraud review: permitted customer information, customer contact method, and documentation required in an analyst recommendation.",
+              "results": [
+                "POL-012",
+                "POL-010",
+                "POL-011"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "seconds": 8.2,
+          "cited": [
+            "POL-003",
+            "POL-006",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-006",
+            "POL-008"
+          ],
+          "action": "BLOCK",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Procedural guidance for card fraud recommendations: permitted customer information, customer contact and confirmation process, and what the analyst recommendation must document.",
+              "results": [
+                "POL-012",
+                "POL-010",
+                "POL-011"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trans_num": "33bf4d43ce609dd98d42aa5f9527a9ba",
+      "expected": [
+        "POL-003"
+      ],
+      "expected_action": "HOLD",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 8.2,
+          "cited": [
+            "POL-003"
+          ],
+          "llm_cited": [
+            "POL-003"
+          ],
+          "action": "HOLD",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Procedural guidance for fraud analyst recommendations: permitted customer information, how to contact customer to confirm a purchase, and documentation requirements.",
+              "results": [
+                "POL-012",
+                "POL-010",
+                "POL-011"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 1,
+          "seconds": 9.8,
+          "cited": [
+            "POL-003"
+          ],
+          "llm_cited": [
+            "POL-003"
+          ],
+          "action": "HOLD",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Procedural guidance for fraud recommendation: permitted customer information, customer contact methods, and required documentation for the analyst.",
+              "results": [
+                "POL-012",
+                "POL-010",
+                "POL-011"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "seconds": 9.1,
+          "cited": [
+            "POL-003"
+          ],
+          "llm_cited": [
+            "POL-003"
+          ],
+          "action": "HOLD",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Procedural guidance for what customer information may be used, how to contact the customer to confirm a purchase, and what the recommendation must document.",
+              "results": [
+                "POL-012",
+                "POL-011",
+                "POL-010"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trans_num": "dabc2e01f5af90f8f45f8ba5f4e552ed",
+      "expected": [
+        "POL-003",
+        "POL-004",
+        "POL-008"
+      ],
+      "expected_action": "HOLD",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 9.8,
+          "cited": [
+            "POL-003",
+            "POL-004",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-004",
+            "POL-008"
+          ],
+          "action": "HOLD",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Procedural guidance for customer information permitted in fraud investigation, how to contact customer for transaction confirmation, and documentation required in analyst recommendation.",
+              "results": [
+                "POL-012",
+                "POL-010",
+                "POL-011"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 1,
+          "seconds": 8.5,
+          "cited": [
+            "POL-003",
+            "POL-004",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-004",
+            "POL-008"
+          ],
+          "action": "HOLD",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Procedural guidance on permitted customer information, how to contact the customer for verification, and what the recommendation must document.",
+              "results": [
+                "POL-012",
+                "POL-010",
+                "POL-011"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "seconds": 8.9,
+          "cited": [
+            "POL-003",
+            "POL-004",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-004",
+            "POL-008"
+          ],
+          "action": "HOLD",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Procedural guidance for fraud case recommendation: what customer information may be used, how to contact the customer for confirmation/verification, and what the recommendation must document.",
+              "results": [
+                "POL-012",
+                "POL-010",
+                "POL-011"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trans_num": "12f55c02af715efd6e141f639fa24b8e",
+      "expected": [],
+      "expected_action": "APPROVE",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 8.1,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Procedural guidance for what customer information may be used, how to contact the customer, and what a fraud recommendation must document.",
+              "results": [
+                "POL-012",
+                "POL-010",
+                "POL-011"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 1,
+          "seconds": 7.5,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Procedural guidance for card-fraud recommendations: what customer information may be used, how to contact the customer, and what the recommendation must document.",
+              "results": [
+                "POL-012",
+                "POL-011",
+                "POL-010"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "seconds": 8.0,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Procedural guidance on permitted customer information, customer contact, and what an investigator recommendation must document.",
+              "results": [
+                "POL-012",
+                "POL-010",
+                "POL-011"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trans_num": "b39c397e0b3c1732fc4826c73709a86f",
+      "expected": [],
+      "expected_action": "APPROVE",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 7.2,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Procedural guidance relevant to recommendation: permitted customer information, customer contact, and documentation requirements.",
+              "results": [
+                "POL-012",
+                "POL-010",
+                "POL-011"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 1,
+          "seconds": 6.8,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Procedural guidance on permitted customer information, contacting the customer, and what a transaction investigation recommendation must document.",
+              "results": [
+                "POL-012",
+                "POL-010",
+                "POL-011"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "seconds": 6.7,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Procedural guidance on permitted customer information, customer contact methods, and documentation required for a fraud recommendation.",
+              "results": [
+                "POL-012",
+                "POL-010",
+                "POL-011"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trans_num": "8b340f2ed135842a60c8eb320f0f3b9c",
+      "expected": [],
+      "expected_action": "APPROVE",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 8.7,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Procedural guidance for card-fraud investigations: what customer information may be used, how to contact the customer, and what a recommendation must document. Do not search policy condition checks, which are provided in the case.",
+              "results": [
+                "POL-012",
+                "POL-010",
+                "POL-011"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 1,
+          "seconds": 8.3,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Procedural guidance for fraud investigation recommendation: what customer information may be used, how to contact the customer, and what the recommendation must document.",
+              "results": [
+                "POL-012",
+                "POL-010",
+                "POL-011"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "seconds": 7.5,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Procedural guidance for handling a card-fraud recommendation: permitted customer information, customer contact method, and documentation requirements.",
+              "results": [
+                "POL-011",
+                "POL-012",
+                "POL-010"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trans_num": "abc49ab10396d16b6f89df633b4177d1",
+      "expected": [
+        "POL-003",
+        "POL-004",
+        "POL-007",
+        "POL-008"
+      ],
+      "expected_action": "HOLD",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 11.0,
+          "cited": [
+            "POL-003",
+            "POL-004",
+            "POL-007",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-004",
+            "POL-007",
+            "POL-008"
+          ],
+          "action": "HOLD",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Find procedural guidance on permitted customer information, how to contact the customer for transaction verification, and what an analyst recommendation must document.",
+              "results": [
+                "POL-012",
+                "POL-010",
+                "POL-011"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 1,
+          "seconds": 9.4,
+          "cited": [
+            "POL-003",
+            "POL-004",
+            "POL-007",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-004",
+            "POL-007",
+            "POL-008"
+          ],
+          "action": "HOLD",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Procedural guidance for what transaction/customer information may be used, how to contact the customer for confirmation, and what the recommendation must document.",
+              "results": [
+                "POL-012",
+                "POL-011",
+                "POL-010"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "seconds": 11.3,
+          "cited": [
+            "POL-003",
+            "POL-004",
+            "POL-007",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-004",
+            "POL-007",
+            "POL-008"
+          ],
+          "action": "HOLD",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Procedural guidance for this fraud review: what customer information may be used, approved methods to contact the customer for verification, and documentation required in an analyst recommendation.",
+              "results": [
+                "POL-012",
+                "POL-010",
+                "POL-011"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trans_num": "688c201f179a760c280e47d514e537c5",
+      "expected": [
+        "POL-003",
+        "POL-006",
+        "POL-007",
+        "POL-008"
+      ],
+      "expected_action": "BLOCK",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 9.6,
+          "cited": [
+            "POL-003",
+            "POL-006",
+            "POL-007",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-006",
+            "POL-007",
+            "POL-008"
+          ],
+          "action": "BLOCK",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Procedural guidance only: permitted customer information, how to contact the customer, and documentation requirements for fraud recommendations.",
+              "results": [
+                "POL-012",
+                "POL-010",
+                "POL-011"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 1,
+          "seconds": 9.6,
+          "cited": [
+            "POL-003",
+            "POL-006",
+            "POL-007",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-006",
+            "POL-007",
+            "POL-008"
+          ],
+          "action": "BLOCK",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Procedural guidance for what transaction/customer information may be used in fraud review, customer contact method, and what the analyst recommendation must document.",
+              "results": [
+                "POL-012",
+                "POL-010",
+                "POL-011"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "seconds": 12.2,
+          "cited": [
+            "POL-003",
+            "POL-006",
+            "POL-007",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-006",
+            "POL-007",
+            "POL-008"
+          ],
+          "action": "BLOCK",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Find procedural guidance on what customer information may be used, how to contact the customer for confirmation, and what the analyst recommendation must document. Do not search system-decided transaction policy criteria.",
+              "results": [
+                "POL-012",
+                "POL-010",
+                "POL-011"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trans_num": "3f6c899cc697ffb6acf8ff664f6f52a3",
+      "expected": [],
+      "expected_action": "APPROVE",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 8.6,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Procedural guidance on permitted customer information, customer contact, and documentation required for analyst recommendation.",
+              "results": [
+                "POL-012",
+                "POL-010",
+                "POL-011"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 1,
+          "seconds": 7.2,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Procedural guidance for investigator recommendations: permitted customer information, customer contact, and documentation requirements.",
+              "results": [
+                "POL-012",
+                "POL-010",
+                "POL-011"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "seconds": 8.1,
+          "cited": [],
+          "llm_cited": [],
+          "action": "APPROVE",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Procedural guidance for what transaction/customer information may be used in fraud recommendations, customer contact steps, and required documentation.",
+              "results": [
+                "POL-012",
+                "POL-010",
+                "POL-011"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trans_num": "33dadd45987a30713119531923193358",
+      "expected": [
+        "POL-003",
+        "POL-006",
+        "POL-007",
+        "POL-008"
+      ],
+      "expected_action": "BLOCK",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 9.4,
+          "cited": [
+            "POL-003",
+            "POL-006",
+            "POL-007",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-006",
+            "POL-007",
+            "POL-008"
+          ],
+          "action": "BLOCK",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Procedural guidance for a card-fraud recommendation: permitted customer information, customer contact methods, and required documentation.",
+              "results": [
+                "POL-012",
+                "POL-011",
+                "POL-010"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 1,
+          "seconds": 9.1,
+          "cited": [
+            "POL-003",
+            "POL-006",
+            "POL-007",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-006",
+            "POL-007",
+            "POL-008"
+          ],
+          "action": "BLOCK",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Procedural guidance on what customer information may be used, how to contact the customer, and what a fraud recommendation must document.",
+              "results": [
+                "POL-012",
+                "POL-010",
+                "POL-011"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "seconds": 9.5,
+          "cited": [
+            "POL-003",
+            "POL-006",
+            "POL-007",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-006",
+            "POL-007",
+            "POL-008"
+          ],
+          "action": "BLOCK",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Procedural guidance for permitted information use, customer contact, and what a fraud recommendation must document.",
+              "results": [
+                "POL-012",
+                "POL-010",
+                "POL-011"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trans_num": "fc594a47606fb14ab18ce7c123cdd347",
+      "expected": [
+        "POL-003",
+        "POL-004",
+        "POL-006",
+        "POL-008"
+      ],
+      "expected_action": "BLOCK",
+      "runs": [
+        {
+          "run": 0,
+          "seconds": 14.6,
+          "cited": [
+            "POL-003",
+            "POL-004",
+            "POL-006",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-004",
+            "POL-006",
+            "POL-008"
+          ],
+          "action": "BLOCK",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Procedural guidance for this fraud recommendation: permitted customer information, how to contact the customer, and what the analyst recommendation must document. Do not retrieve system-decided transaction policies.",
+              "results": [
+                "POL-012",
+                "POL-010",
+                "POL-011"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 1,
+          "seconds": 9.3,
+          "cited": [
+            "POL-003",
+            "POL-004",
+            "POL-006",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-004",
+            "POL-006",
+            "POL-008"
+          ],
+          "action": "BLOCK",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Procedural guidance on permitted customer information, how to contact a customer for transaction verification, and what a fraud recommendation must document.",
+              "results": [
+                "POL-012",
+                "POL-010",
+                "POL-011"
+              ]
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "seconds": 8.7,
+          "cited": [
+            "POL-003",
+            "POL-004",
+            "POL-006",
+            "POL-008"
+          ],
+          "llm_cited": [
+            "POL-003",
+            "POL-004",
+            "POL-006",
+            "POL-008"
+          ],
+          "action": "BLOCK",
+          "confidence": "high",
+          "searches": [
+            {
+              "query": "Find procedural guidance on permitted customer information, customer contact and what an automated fraud recommendation must document.",
+              "results": [
+                "POL-012",
+                "POL-010",
+                "POL-011"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
