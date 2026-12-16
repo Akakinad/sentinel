@@ -72,7 +72,7 @@ def api(monkeypatch, tmp_path, history_db, make_tx):
     clients: list[TestClient] = []
 
     def start(score: float, investigation_fails: bool = False) -> TestClient:
-        async def fake_ainvestigate(conn, tx, model_score, features, index_dir):
+        async def fake_ainvestigate(conn, tx, model_score, features, index_dir, rule=None):
             calls.append(tx["trans_num"])
             if investigation_fails:
                 raise RuntimeError("LLM unavailable")

@@ -31,8 +31,8 @@ AGENT_DIR = Path(__file__).parent
 TOOL_DESCRIPTIONS = {
     "get_customer_history": "The customer's purchases in the 30 days before this transaction.",
     "search_policies": (
-        "Find procedural guidance: score bands, permitted customer information, "
-        "customer contact and documentation. Condition policies are in the case."
+        "Find procedural guidance: permitted customer information, customer contact "
+        "and documentation. Policies decided by the system are in the case."
     ),
 }
 

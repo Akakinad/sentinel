@@ -162,7 +162,7 @@ def format_policy_context(checks: list[PolicyCheck], policies: list[Policy]) -> 
     by_id = {p.policy_id: p for p in policies}
     met = [c for c in checks if c.met]
     unmet = [c for c in checks if not c.met]
-    lines = ["Condition policies that are met (computed by the system; cite every one):"]
+    lines = ["Policies decided by the system that apply (cite every one):"]
     if not met:
         lines.append("- none")
     for check in met:
@@ -173,7 +173,31 @@ def format_policy_context(checks: list[PolicyCheck], policies: list[Policy]) -> 
             f"  Why it is met: {check.detail}",
         ]
     lines.append(
-        "Condition policies checked and not met (do not cite; mention relevant ones in the summary):"
+        "Policies decided by the system that do not apply (do not cite; mention relevant ones in the summary):"
     )
     lines += [f"- {c.policy_id} not met: {c.detail}" for c in unmet]
     return "\n".join(lines)
+
+
+def zone_checks(score: float, rule: str | None) -> list[PolicyCheck]:
+    """POL-001 and POL-002, decided by why the case reached the investigator.
+
+    The agent only investigates cases in the investigate zone, so POL-001 (automatic
+    block) never applies. POL-002 applies when the score put the case there, not when a
+    guardrail rule raised it from the approve zone.
+    """
+    in_band = rule is None
+    return [
+        PolicyCheck(
+            "POL-001",
+            False,
+            f"not automatically blocked: score {score:.3f} is below the block threshold",
+        ),
+        PolicyCheck(
+            "POL-002",
+            in_band,
+            f"score {score:.3f} is in the investigation band"
+            if in_band
+            else f"raised by guardrail rule {rule}; score {score:.3f} is below the investigation band",
+        ),
+    ]

@@ -75,7 +75,12 @@ def main() -> None:
                         f"rescored {result['score']:.6f} but decided on {stored_score:.6f}"
                     )
                 report = investigate(
-                    read_conn, tx, result["score"], result["features"], POLICY_INDEX_DIR
+                    read_conn,
+                    tx,
+                    result["score"],
+                    result["features"],
+                    POLICY_INDEX_DIR,
+                    rule=result["rule"],
                 )
                 with write_conn:
                     save_report(write_conn, trans_num, report.model_dump_json(), MODEL_NAME)

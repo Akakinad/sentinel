@@ -1,8 +1,9 @@
 """The investigator agent, built from its AgentDefinition (see agent/version.py).
 
-Policies reach the agent through two channels. Condition policies (POL-003 to POL-009)
-are decided by code: the met ones are put into the prompt in full. Every other policy
-(score bands and procedural guidance) is found by search.
+Policies reach the agent through two channels. Policies decided by code, the zone
+policies (POL-001, POL-002) and the condition policies (POL-003 to POL-009), are put
+into the prompt in full when they apply. Procedural guidance (POL-010 to POL-012) is
+found by search.
 """
 
 import sqlite3
@@ -18,6 +19,7 @@ from sentinel.agent.policy_checks import (
     align_citations,
     check_policies,
     format_policy_context,
+    zone_checks,
 )
 from sentinel.agent.schema import Investigation, RiskReport, Search
 from sentinel.agent.tools import clean_merchant, customer_history_summary, policy_search
@@ -29,8 +31,8 @@ load_dotenv()
 MODEL_NAME = AGENT.model
 POLICIES = load_policies(POLICY_MANUAL_PATH)
 KNOWN_POLICY_IDS = {p.policy_id for p in POLICIES}
-CONDITION_POLICIES = {f"POL-00{n}" for n in range(3, 10)}  # decided by check_policies
-SEARCHABLE_POLICIES = KNOWN_POLICY_IDS - CONDITION_POLICIES  # found by search
+DECIDED_POLICIES = {f"POL-00{n}" for n in range(1, 10)}  # zone and condition checks
+SEARCHABLE_POLICIES = KNOWN_POLICY_IDS - DECIDED_POLICIES  # found by search
 SEARCH_RESULTS = 3
 
 
@@ -125,20 +127,30 @@ def _to_report(
 
 
 def investigate(
-    conn: sqlite3.Connection, tx: dict, score: float, features: dict, index_dir: Path
+    conn: sqlite3.Connection,
+    tx: dict,
+    score: float,
+    features: dict,
+    index_dir: Path,
+    rule: str | None = None,
 ) -> RiskReport:
     """Run the agent on one case (scripts)."""
-    checks = check_policies(conn, tx)
+    checks = check_policies(conn, tx) + zone_checks(score, rule)
     deps = _case_context(conn, tx, index_dir)
     result = investigator.run_sync(case_prompt(tx, score, features, checks), deps=deps)
     return _to_report(result.output, tx, score, checks, deps.searches)
 
 
 async def ainvestigate(
-    conn: sqlite3.Connection, tx: dict, score: float, features: dict, index_dir: Path
+    conn: sqlite3.Connection,
+    tx: dict,
+    score: float,
+    features: dict,
+    index_dir: Path,
+    rule: str | None = None,
 ) -> RiskReport:
     """Run the agent on one case (notebooks and the async API)."""
-    checks = check_policies(conn, tx)
+    checks = check_policies(conn, tx) + zone_checks(score, rule)
     deps = _case_context(conn, tx, index_dir)
     result = await investigator.run(case_prompt(tx, score, features, checks), deps=deps)
     return _to_report(result.output, tx, score, checks, deps.searches)

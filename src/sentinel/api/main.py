@@ -67,7 +67,12 @@ async def score(transaction: Transaction, request: Request) -> ScoreResponse:
         if result["zone"] == "investigate":
             try:
                 report = await ainvestigate(
-                    conn, tx, result["score"], result["features"], POLICY_INDEX_DIR
+                    conn,
+                    tx,
+                    result["score"],
+                    result["features"],
+                    POLICY_INDEX_DIR,
+                    rule=result["rule"],
                 )
             except Exception as exc:  # the score must still reach the caller
                 logger.exception("Investigation failed for %s", tx["trans_num"])

@@ -66,7 +66,9 @@ def run_case(conn, booster, metadata, case: dict, runs: int) -> list[dict]:
     for i in range(runs):
         start = time.perf_counter()
         try:
-            report = investigate(conn, tx, scored["score"], scored["features"], POLICY_INDEX_DIR)
+            report = investigate(
+                conn, tx, scored["score"], scored["features"], POLICY_INDEX_DIR, rule=scored["rule"]
+            )
         except Exception as exc:  # a failed run is recorded, not fatal
             results.append({"run": i, "error": f"{type(exc).__name__}: {exc}"})
             continue
