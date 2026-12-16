@@ -69,3 +69,15 @@ def enable_agent_tracing() -> None:
 
     _use_experiment(AGENT_EXPERIMENT)
     mlflow.pydantic_ai.autolog()
+
+
+COMPARISON_EXPERIMENT = "sentinel-model-comparison"
+
+
+@contextmanager
+def comparison_run() -> Iterator[mlflow.ActiveRun]:
+    """An MLflow run in the model-comparison experiment, tagged with the Git state."""
+    _use_experiment(COMPARISON_EXPERIMENT)
+    tags = {"git_commit": git_commit(), "git_dirty": str(git_dirty())}
+    with mlflow.start_run(tags=tags) as run:
+        yield run
