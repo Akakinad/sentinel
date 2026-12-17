@@ -4,6 +4,7 @@ import os
 import uuid
 from datetime import date, datetime
 
+import altair as alt
 import httpx
 import pandas as pd
 import streamlit as st
@@ -180,9 +181,20 @@ if submitted:
         st.caption(
             "Why this score: the strongest pushes on the model's score (+ toward fraud, - away)"
         )
-        pushes = pd.DataFrame(explanation["top"]).set_index("feature")
-        st.bar_chart(pushes["shap"])
-        st.dataframe(pushes)
+        pushes = pd.DataFrame(explanation["top"])
+        pushes["value"] = pushes["value"].map(lambda v: round(v, 2) if isinstance(v, float) else v)
+        # Keep the strongest-first order, and colour by direction: red toward fraud.
+        chart = (
+            alt.Chart(pushes)
+            .mark_bar()
+            .encode(
+                x=alt.X("feature:N", sort=None, title=None),
+                y=alt.Y("shap:Q", title="push on the score"),
+                color=alt.condition("datum.shap > 0", alt.value("#e45756"), alt.value("#4c78a8")),
+            )
+        )
+        st.altair_chart(chart)
+        st.dataframe(pushes.set_index("feature"))
 
     with st.expander("Features used by the model"):
         st.json(result["features"])
