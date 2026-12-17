@@ -26,6 +26,9 @@ METADATA = {
 }
 
 
+API_KEY = "test-key"
+
+
 class FixedScore:
     """A stand-in model that gives every transaction the same score."""
 
@@ -82,7 +85,8 @@ def api(monkeypatch, tmp_path, history_db, make_tx):
         monkeypatch.setattr(main, "POLICY_INDEX_DIR", tmp_path)
         monkeypatch.setattr(main, "load_model", lambda model_dir: (FixedScore(score), METADATA))
         monkeypatch.setattr(main, "ainvestigate", fake_ainvestigate)
-        client = TestClient(main.app)
+        monkeypatch.setenv("SENTINEL_API_KEY", API_KEY)
+        client = TestClient(main.app, headers={"X-API-Key": API_KEY})
         client.__enter__()  # runs the startup (lifespan), like a real server
         clients.append(client)
         return client
@@ -216,3 +220,31 @@ def test_a_stored_report_is_returned(api):
 
 def test_an_unknown_report_is_404(api):
     assert api.start(0.01).get("/reports/no-such-id").status_code == 404
+
+
+# API key
+
+
+def test_a_request_without_the_key_is_rejected_but_health_stays_open(api):
+    client = api.start(0.01)
+    del client.headers["X-API-Key"]
+    assert client.get("/stats").status_code == 401
+    assert client.get("/health").status_code == 200
+
+
+def test_a_wrong_key_is_rejected(api):
+    client = api.start(0.01)
+    assert client.get("/stats", headers={"X-API-Key": "wrong"}).status_code == 401
+
+
+def test_score_needs_the_key_too(api, make_tx):
+    client = api.start(0.5)
+    response = client.post("/score", json=tx_json(make_tx), headers={"X-API-Key": "wrong"})
+    assert response.status_code == 401
+    assert api.calls == []  # rejected before any investigation (no OpenAI cost)
+
+
+def test_without_a_configured_key_the_api_fails_closed(api, monkeypatch):
+    client = api.start(0.01)
+    monkeypatch.delenv("SENTINEL_API_KEY")
+    assert client.get("/stats").status_code == 503

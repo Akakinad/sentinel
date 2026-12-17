@@ -7,8 +7,12 @@ from datetime import date, datetime
 import httpx
 import pandas as pd
 import streamlit as st
+from dotenv import load_dotenv
 
+load_dotenv()
 API_URL = os.environ.get("SENTINEL_API_URL", "http://127.0.0.1:8000")
+# Sent with every API call; read from the environment (.env), never shown in the UI.
+HEADERS = {"X-API-Key": os.environ.get("SENTINEL_API_KEY", "")}
 CATEGORIES = [
     "entertainment",
     "food_dining",
@@ -73,14 +77,14 @@ st.caption("Real-time fraud scoring with an AI investigator")
 
 def api_get(path: str, **params):
     """GET an API endpoint and return its JSON; raise if the call fails."""
-    response = httpx.get(f"{API_URL}{path}", params=params, timeout=10)
+    response = httpx.get(f"{API_URL}{path}", params=params, headers=HEADERS, timeout=10)
     response.raise_for_status()
     return response.json()
 
 
 def api_post(path: str, payload: dict, timeout: float = 60):
     """POST JSON to an API endpoint; investigations can take several seconds."""
-    response = httpx.post(f"{API_URL}{path}", json=payload, timeout=timeout)
+    response = httpx.post(f"{API_URL}{path}", json=payload, headers=HEADERS, timeout=timeout)
     response.raise_for_status()
     return response.json()
 

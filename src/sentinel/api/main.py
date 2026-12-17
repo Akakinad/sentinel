@@ -5,11 +5,12 @@ from contextlib import asynccontextmanager
 from typing import Literal
 
 import pandas as pd
-from fastapi import FastAPI, HTTPException, Query, Request
+from fastapi import Depends, FastAPI, HTTPException, Query, Request
 
 from sentinel.agent.investigator import ainvestigate
 from sentinel.agent.schema import RiskReport
 from sentinel.agent.tools import open_read_only
+from sentinel.api.auth import require_api_key
 from sentinel.api.schemas import Decision, ScoreResponse, Transaction
 from sentinel.data_sources import HISTORY_DB_PATH, MODEL_DIR, POLICY_INDEX_DIR
 from sentinel.model.artifacts import load_model
@@ -55,7 +56,7 @@ def health(request: Request) -> dict:
     }
 
 
-@app.post("/score", response_model=ScoreResponse)
+@app.post("/score", response_model=ScoreResponse, dependencies=[Depends(require_api_key)])
 async def score(transaction: Transaction, request: Request) -> ScoreResponse:
     """Score one transaction; investigate it with the agent if it lands in the middle band."""
     tx = transaction.model_dump()
@@ -91,7 +92,7 @@ async def score(transaction: Transaction, request: Request) -> ScoreResponse:
     )
 
 
-@app.get("/decisions", response_model=list[Decision])
+@app.get("/decisions", response_model=list[Decision], dependencies=[Depends(require_api_key)])
 def decisions(
     limit: int = Query(50, ge=1, le=500),
     zone: Literal["approve", "investigate", "block"] | None = None,
@@ -115,7 +116,7 @@ def decisions(
     ]
 
 
-@app.get("/stats")
+@app.get("/stats", dependencies=[Depends(require_api_key)])
 def stats() -> dict:
     """Decision counts per zone, counted in the database, and the share sent to the LLM."""
     conn = open_read_only(HISTORY_DB_PATH)
@@ -134,7 +135,7 @@ def stats() -> dict:
     }
 
 
-@app.get("/reports/{trans_num}", response_model=RiskReport)
+@app.get("/reports/{trans_num}", response_model=RiskReport, dependencies=[Depends(require_api_key)])
 def get_report(trans_num: str) -> RiskReport:
     """The stored investigation report for one transaction."""
     conn = open_read_only(HISTORY_DB_PATH)
