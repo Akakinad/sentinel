@@ -22,6 +22,7 @@ services:
               "--server.address", "0.0.0.0", "--server.port", "8501"]
     environment:
       SENTINEL_API_URL: http://api:8000
+      SENTINEL_API_KEY: ${SENTINEL_API_KEY:?SENTINEL_API_KEY must be set in .env}
     ports:
       - "127.0.0.1:8501:8501"
     depends_on:
