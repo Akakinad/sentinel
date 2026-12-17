@@ -6,6 +6,7 @@ API handles whatever they return. Nothing here reads models/, data/ or calls Ope
 
 from types import SimpleNamespace
 
+import numpy as np
 import pytest
 from fastapi.testclient import TestClient
 
@@ -35,7 +36,9 @@ class FixedScore:
     def __init__(self, score: float):
         self.score = score
 
-    def predict(self, rows):
+    def predict(self, rows, pred_contrib=False):
+        if pred_contrib:  # no push from any feature, and a zero base value
+            return np.zeros((1, rows.shape[1] + 1))
         return [self.score]
 
 
@@ -248,3 +251,13 @@ def test_without_a_configured_key_the_api_fails_closed(api, monkeypatch):
     client = api.start(0.01)
     monkeypatch.delenv("SENTINEL_API_KEY")
     assert client.get("/stats").status_code == 503
+
+
+# Explanation
+
+
+def test_a_score_comes_with_its_explanation(api, make_tx):
+    body = api.start(0.01).post("/score", json=tx_json(make_tx)).json()
+    explanation = body["explanation"]
+    assert len(explanation["top"]) == 5
+    assert {"feature", "value", "shap"} <= explanation["top"][0].keys()

@@ -175,6 +175,15 @@ if submitted:
         message += f" · raised by rule: {result['rule']}"
     zone_box[result["zone"]](message)
 
+    explanation = result.get("explanation")
+    if explanation:
+        st.caption(
+            "Why this score: the strongest pushes on the model's score (+ toward fraud, - away)"
+        )
+        pushes = pd.DataFrame(explanation["top"]).set_index("feature")
+        st.bar_chart(pushes["shap"])
+        st.dataframe(pushes)
+
     with st.expander("Features used by the model"):
         st.json(result["features"])
 

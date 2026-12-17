@@ -50,6 +50,21 @@ class Transaction(BaseModel):
         return value
 
 
+class FeatureContribution(BaseModel):
+    """How much one feature pushed this score: + toward fraud, - away (log-odds)."""
+
+    feature: str
+    value: float | int | str | None = None
+    shap: float
+
+
+class Explanation(BaseModel):
+    """SHAP values: the base value plus every feature's push add up to the raw score."""
+
+    base_value: float
+    top: list[FeatureContribution]
+
+
 class ScoreResponse(BaseModel):
     """The model's verdict, plus the agent's report for the investigate band."""
 
@@ -58,6 +73,7 @@ class ScoreResponse(BaseModel):
     zone: str
     rule: str | None = None
     features: dict
+    explanation: Explanation | None = None
     report: RiskReport | None = None
     investigation_error: str | None = None
 

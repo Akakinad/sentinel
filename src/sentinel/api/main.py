@@ -87,6 +87,7 @@ async def score(transaction: Transaction, request: Request) -> ScoreResponse:
         zone=result["zone"],
         rule=result["rule"],
         features=json_safe(result["features"]),
+        explanation=result["explanation"],
         report=report,
         investigation_error=error,
     )
