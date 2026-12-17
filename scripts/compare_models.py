@@ -149,7 +149,12 @@ def main() -> None:
         mlflow.log_metrics({f"mlp_{key}": value for key, value in mlp_training.items()})
         # The MLP needs its preprocessing (fitted on 2019) to be usable later.
         mlflow.log_dict(dataclasses.asdict(prep), "mlp_preprocessing.json")
-        mlflow.pytorch.log_model(model, name="mlp", registered_model_name=REGISTERED_MODEL)
+        mlflow.pytorch.log_model(
+            model,
+            name="mlp",
+            registered_model_name=REGISTERED_MODEL,
+            serialization_format="pickle",  # pt2 cannot trace our two-input network
+        )
 
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     out = RESULTS_DIR / f"{datetime.now():%Y%m%d-%H%M}_model_comparison.json"
