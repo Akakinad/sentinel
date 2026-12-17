@@ -8,6 +8,7 @@ Usage:
     uv run --group compare python scripts/compare_models.py
 """
 
+import dataclasses
 import json
 import time
 from datetime import datetime
@@ -22,7 +23,7 @@ from sentinel.model.artifacts import load_model
 from sentinel.model.neural import predict, train_mlp
 from sentinel.model.split import split_by_time
 from sentinel.model.tabular_prep import CATEGORY_COL, fit_prep
-from sentinel.model.tracking import comparison_run
+from sentinel.model.tracking import REGISTERED_MODEL, comparison_run
 from sentinel.model.train import RANDOM_SEED, TARGET_COL
 
 RESULTS_DIR = PROJECT_ROOT / "evals" / "results"
@@ -146,6 +147,9 @@ def main() -> None:
         for name, metrics in results.items():
             mlflow.log_metrics({f"{name}_{key}": value for key, value in metrics.items()})
         mlflow.log_metrics({f"mlp_{key}": value for key, value in mlp_training.items()})
+        # The MLP needs its preprocessing (fitted on 2019) to be usable later.
+        mlflow.log_dict(dataclasses.asdict(prep), "mlp_preprocessing.json")
+        mlflow.pytorch.log_model(model, name="mlp", registered_model_name=REGISTERED_MODEL)
 
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     out = RESULTS_DIR / f"{datetime.now():%Y%m%d-%H%M}_model_comparison.json"
