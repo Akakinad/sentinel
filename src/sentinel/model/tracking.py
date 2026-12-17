@@ -17,6 +17,7 @@ MLFLOW_DIR = PROJECT_ROOT / "mlruns"
 TRACKING_URI = f"sqlite:///{MLFLOW_DIR / 'mlflow.db'}"
 EXPERIMENT = "sentinel-fraud-model"
 AGENT_EXPERIMENT = "sentinel-agent-traces"
+REGISTERED_MODEL = "sentinel-fraud-model"  # Model Registry entry for every candidate
 METRICS = ["validation_pr_auc", "test_pr_auc", "best_iteration", "low_threshold", "high_threshold"]
 
 
@@ -55,12 +56,17 @@ def training_run() -> Iterator[mlflow.ActiveRun]:
         yield run
 
 
-def log_results(params: dict, metadata: dict, model_dir: Path) -> None:
-    """Record the settings, metrics and model files of the active run."""
+def log_results(params: dict, metadata: dict, model_dir: Path, booster=None) -> None:
+    """Record the settings, metrics and model files of the active run.
+
+    With a booster, also log it as an MLflow model and register a new version of it.
+    """
     mlflow.log_params(params)
     mlflow.log_param("trained_on", metadata["trained_on"])
     mlflow.log_metrics({name: metadata[name] for name in METRICS})
     mlflow.log_artifacts(str(model_dir), artifact_path="model")
+    if booster is not None:
+        mlflow.lightgbm.log_model(booster, name="lightgbm", registered_model_name=REGISTERED_MODEL)
 
 
 def enable_agent_tracing() -> None:

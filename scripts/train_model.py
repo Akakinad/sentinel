@@ -55,7 +55,7 @@ def main() -> None:
 
         print("6/6 Recording the results in MLflow ...")
         params = {**BASE_PARAMS, "random_seed": RANDOM_SEED, "large_amount": large_amount}
-        log_results(params, metadata, MODEL_DIR)
+        log_results(params, metadata, MODEL_DIR, booster)
 
     print(f"Done. Saved to {MODEL_DIR}, MLflow run {run.info.run_id}")
     for key in (
