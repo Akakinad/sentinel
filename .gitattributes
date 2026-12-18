@@ -1,0 +1,3 @@
+# Notebooks are exploration and documentation, not the application:
+# leave them out of GitHub's language statistics.
+notebooks/** linguist-documentation
