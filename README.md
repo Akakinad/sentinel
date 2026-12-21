@@ -4,7 +4,7 @@
 
 Real-time fraud risk scoring with an AI investigator agent.
 
-https://github.com/user-attachments/assets/06a070a2-bd7e-4422-98e1-2e212f7fb325
+https://github.com/user-attachments/assets/298af40d-e1d5-4c43-9a2e-1ef41f857ddf
 
 **In the demo:** a $2,451 purchase that the model scores as safe (0.0073). A large-amount guardrail sends it to investigation anyway, SHAP shows what drove the score, and an LLM agent recommends a HOLD, citing the bank policies that apply.
 
