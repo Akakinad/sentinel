@@ -15,7 +15,7 @@ from sentinel.api.schemas import Decision, ScoreResponse, Transaction
 from sentinel.data_sources import HISTORY_DB_PATH, MODEL_DIR, POLICY_INDEX_DIR
 from sentinel.model.artifacts import load_model
 from sentinel.scoring import score_transaction
-from sentinel.storage.history import DECISIONS_TABLE, REPORTS_TABLE, load_report
+from sentinel.storage.history import DECISIONS_TABLE, REPORTS_TABLE, load_report, table_exists
 
 logger = logging.getLogger("sentinel.api")
 
@@ -98,17 +98,25 @@ def decisions(
     limit: int = Query(50, ge=1, le=500),
     zone: Literal["approve", "investigate", "block"] | None = None,
 ) -> list[Decision]:
-    """The most recent decisions, newest first, optionally filtered by zone."""
-    query = f"SELECT * FROM {DECISIONS_TABLE}"
-    params: list = []
-    if zone is not None:
-        query += " WHERE zone = ?"
-        params.append(zone)
-    query += " ORDER BY trans_date_trans_time DESC LIMIT ?"
-    params.append(limit)
+    """The most recent decisions, newest first, optionally filtered by zone.
 
+    Each decision says whether it has a stored investigation report.
+    """
     conn = open_read_only(HISTORY_DB_PATH)
     try:
+        if table_exists(conn, REPORTS_TABLE):
+            query = (
+                f"SELECT d.*, r.trans_num IS NOT NULL AS investigated FROM {DECISIONS_TABLE} d "
+                f"LEFT JOIN {REPORTS_TABLE} r ON r.trans_num = d.trans_num"
+            )
+        else:
+            query = f"SELECT d.*, 0 AS investigated FROM {DECISIONS_TABLE} d"
+        params: list = []
+        if zone is not None:
+            query += " WHERE d.zone = ?"
+            params.append(zone)
+        query += " ORDER BY d.trans_date_trans_time DESC LIMIT ?"
+        params.append(limit)
         rows = pd.read_sql_query(query, conn, params=params)
     finally:
         conn.close()

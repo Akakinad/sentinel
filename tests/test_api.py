@@ -13,10 +13,12 @@ from fastapi.testclient import TestClient
 from sentinel.agent.schema import RiskReport
 from sentinel.api import main
 from sentinel.storage.history import (
+    REPORTS_TABLE,
     ensure_decisions_table,
     ensure_reports_table,
     record_decision,
     save_report,
+    table_exists,
 )
 
 METADATA = {
@@ -190,6 +192,32 @@ def test_decisions_can_be_filtered_by_zone(api, make_tx):
     )
     body = api.start(0.01).get("/decisions", params={"zone": "approve"}).json()
     assert [d["zone"] for d in body] == ["approve"]
+
+
+def test_decisions_say_which_cases_have_a_report(api, make_tx):
+    seed_decisions(
+        api.conn,
+        make_tx,
+        [
+            ("2020-07-02 09:00:00", "investigate", None),
+            ("2020-07-03 09:00:00", "investigate", None),
+        ],
+    )
+    reported = make_tx("2020-07-02 09:00:00", 100.0, n=0)["trans_num"]
+    ensure_reports_table(api.conn)
+    save_report(api.conn, reported, fake_report(reported).model_dump_json(), "fake")
+    api.conn.commit()
+    body = api.start(0.01).get("/decisions").json()
+    assert [d["investigated"] for d in body] == [False, True]
+    assert body[1]["trans_num"] == reported
+
+
+def test_decisions_work_before_any_report_exists(api, make_tx):
+    # A fresh database has no reports table yet; the read-only API must not crash.
+    seed_decisions(api.conn, make_tx, [("2020-07-02 09:00:00", "investigate", None)])
+    assert not table_exists(api.conn, REPORTS_TABLE)
+    body = api.start(0.01).get("/decisions").json()
+    assert [d["investigated"] for d in body] == [False]
 
 
 # /stats

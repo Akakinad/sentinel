@@ -152,6 +152,14 @@ def record_decision(
 REPORTS_TABLE = "reports"
 
 
+def table_exists(conn: sqlite3.Connection, name: str) -> bool:
+    """Whether a table exists, so read-only callers can skip one that was never created."""
+    row = conn.execute(
+        "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?", (name,)
+    ).fetchone()
+    return row is not None
+
+
 def ensure_reports_table(conn: sqlite3.Connection) -> None:
     """Create the reports table if it does not exist yet."""
     conn.execute(

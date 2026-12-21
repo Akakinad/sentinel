@@ -89,3 +89,4 @@ class Decision(BaseModel):
     zone: str
     scored_at: str
     rule: str | None = None
+    investigated: bool = False

@@ -219,7 +219,9 @@ else:
         ]: f"{case['trans_date_trans_time']} · ${case['amt']:,.2f} · score {case['score']:.3f}"
         for case in cases
     }
-    chosen = st.selectbox("Case", list(labels), format_func=labels.get)
+    # Open on the newest investigated case, so a report shows first.
+    first_report = next((i for i, case in enumerate(cases) if case.get("investigated")), 0)
+    chosen = st.selectbox("Case", list(labels), index=first_report, format_func=labels.get)
     try:
         show_report(api_get(f"/reports/{chosen}"))
     except httpx.HTTPStatusError as error:
