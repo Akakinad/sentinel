@@ -1,5 +1,7 @@
 # Sentinel
 
+[![CI](https://github.com/Akakinad/sentinel/actions/workflows/ci.yml/badge.svg)](https://github.com/Akakinad/sentinel/actions/workflows/ci.yml)
+
 Real-time fraud risk scoring with an AI investigator agent.
 
 https://github.com/user-attachments/assets/06a070a2-bd7e-4422-98e1-2e212f7fb325
@@ -41,7 +43,7 @@ flowchart LR
 | AI investigator evals | **1.0 on every metric**, gold set (15 cases × 3 runs) and held-out set (25 cases × 3 runs) |
 | Retrieval experiment | hybrid search (BM25 + RRF) found 151 of 192 needed policies vs 163 for dense search, so it was rejected |
 | Drift | December alarm (PSI 0.905) traced to holiday shopping: 0.003 against December 2019 |
-| Tests | 98 locally; CI runs all but the 3 PyTorch tests on every push (PyTorch stays out of CI to keep it fast) |
+| Tests | 100 locally; CI runs all but the 3 PyTorch tests on every push (PyTorch stays out of CI to keep it fast) |
 
 ## Design decisions
 
